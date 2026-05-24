@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Ground truth for drehem_extract.py accuracy testing",
-    "last_updated": "2026-04-01",
+    "last_updated": "2026-05-24",
     "sources": {
       "manual_translation": "Manually translated in puzrish-dagan-vault/Ga maar vertalen/",
       "cdli": "CDLI transliteration + philological consensus",
@@ -23,9 +23,7 @@
       "divine_recipients"
     ]
   },
-
   "tablets": [
-
     {
       "id": "100189",
       "designation": "AAS 211",
@@ -47,7 +45,6 @@
         "divine_recipients": []
       }
     },
-
     {
       "id": "100190",
       "designation": "AAS 212",
@@ -69,7 +66,6 @@
         "divine_recipients": null
       }
     },
-
     {
       "id": "100191",
       "designation": "AAS 213",
@@ -91,7 +87,6 @@
         "divine_recipients": []
       }
     },
-
     {
       "id": "100211",
       "designation": "ActSocHun Or 5-12, 156 2",
@@ -113,7 +108,6 @@
         "divine_recipients": []
       }
     },
-
     {
       "id": "104083",
       "designation": "AUCT 2, 265",
@@ -135,7 +129,6 @@
         "divine_recipients": null
       }
     },
-
     {
       "id": "104731",
       "designation": "AuOr 10, 087 1",
@@ -157,7 +150,6 @@
         "divine_recipients": null
       }
     },
-
     {
       "id": "123441",
       "designation": "OIP 115, 271",
@@ -179,7 +171,6 @@
         "divine_recipients": null
       }
     },
-
     {
       "id": "123561",
       "designation": "OIP 115, 272",
@@ -201,7 +192,6 @@
         "divine_recipients": null
       }
     },
-
     {
       "id": "100215",
       "designation": "Aegyptus 17, 053 070",
@@ -223,7 +213,6 @@
         "divine_recipients": null
       }
     },
-
     {
       "id": "100218",
       "designation": "Aegyptus 17, 056 101",
@@ -245,7 +234,6 @@
         "divine_recipients": []
       }
     },
-
     {
       "id": "100222",
       "designation": "Aegyptus 17, 059 156",
@@ -267,7 +255,6 @@
         "divine_recipients": []
       }
     },
-
     {
       "id": "100268",
       "designation": "Aegyptus 29, 107, 35",
@@ -289,7 +276,6 @@
         "divine_recipients": []
       }
     },
-
     {
       "id": "123484",
       "designation": "OIP 115, 001",
@@ -311,7 +297,6 @@
         "divine_recipients": null
       }
     },
-
     {
       "id": "123329",
       "designation": "OIP 115, 003",
@@ -333,7 +318,6 @@
         "divine_recipients": null
       }
     },
-
     {
       "id": "123525",
       "designation": "OIP 115, 028",
@@ -353,6 +337,206 @@
         "destination": null,
         "destination_category": null,
         "divine_recipients": null
+      }
+    },
+    {
+      "id": "123240",
+      "designation": "OIP 115, 079",
+      "source": "manual_translation",
+      "note": "zi-ga expenditure: multi-day disbursement from Šulgi-simtum archive. Days 1–4 within month 7. No single source/receiver. Animals go to kitchen (e2-muhaldim), siskur2 offerings, Allatum, Ninsun, and sheep pen (ga2-udu). Tests zi-ga recognition and multi-destination handling.",
+      "expected": {
+        "transaction_type": "expenditure",
+        "source": null,
+        "receiver": null,
+        "commissioner": null,
+        "total_animals": 23,
+        "source_office": null,
+        "receiver_office": null,
+        "month_number": 7,
+        "regnal_year": 42,
+        "ruler": "Šulgi",
+        "destination": "e2-muhaldim",
+        "destination_category": "kitchen",
+        "divine_recipients": [
+          "{d}al-la-tum",
+          "{d}nin-sun2"
+        ]
+      }
+    },
+    {
+      "id": "123243",
+      "designation": "OIP 115, 085",
+      "source": "manual_translation",
+      "note": "mu-kux delivery + i3-dab5: Me-eštar (Akkadian name me-esz18-dar) delivers 2 lambs for Šulgi-simtum. Ur-Lugal-edinka receives. Tests Akkadian name recognition and mu-kux source detection.",
+      "expected": {
+        "transaction_type": "transfer",
+        "receiver": "ur-{d}lugal-edin-ka",
+        "commissioner": null,
+        "total_animals": 2,
+        "source_office": null,
+        "receiver_office": null,
+        "month_number": 11,
+        "regnal_year": 45,
+        "ruler": "Šulgi",
+        "destination": null,
+        "destination_category": null,
+        "divine_recipients": [],
+        "deliverer": "me-esz18-dar"
+      }
+    },
+    {
+      "id": "106245",
+      "designation": "BIN 03, 438",
+      "source": "manual_translation",
+      "note": "ki PN-ta + i3-dab5 transfer: 4 sheep from Narām-Adad to Duga (scribe, confirmed by seal). Seal reads 'du11-ga dub-sar / dumu lu2-{d}nin-gir2-su / sipa na-gab2-tum'. Tests ki...ta source extraction and name-on-seal confirmation.",
+      "expected": {
+        "transaction_type": "transfer",
+        "source": "na-ra-am-{d}iszkur",
+        "receiver": "du11-ga",
+        "commissioner": null,
+        "total_animals": 4,
+        "source_office": null,
+        "receiver_office": null,
+        "month_number": 10,
+        "regnal_year": 1,
+        "ruler": "Šū-Suen",
+        "destination": null,
+        "destination_category": null,
+        "divine_recipients": []
+      }
+    },
+    {
+      "id": "123839",
+      "designation": "OIP 121, 109",
+      "source": "manual_translation",
+      "note": "mu-kux delivery with multiple deliverers (Bēlī-dan ugula-géš2-da, ensi2 Šuruppak, Ur-tur nu-bànda3, Girinīʼisa nu-bànda3). Abba-saga receives (i3-dab5). Intermediary: Nūr-Suen (dub-sar). Scribal total on left edge = 22; extractor undercounts due to damaged obverse lines. Tests damaged-line animal counting and mu-kux multi-source.",
+      "expected": {
+        "transaction_type": "transfer",
+        "source": null,
+        "receiver": "ab-ba-sa6-ga",
+        "commissioner": null,
+        "total_animals": 22,
+        "source_office": null,
+        "receiver_office": "Chief Official",
+        "month_number": 12,
+        "regnal_year": 8,
+        "ruler": "Amar-Suen",
+        "destination": null,
+        "destination_category": null,
+        "divine_recipients": []
+      }
+    },
+    {
+      "id": "200533",
+      "designation": "Fs Lipinski 215 Kerr 1",
+      "source": "manual_translation",
+      "note": "Large mu-kux delivery: 12 Amorite (mar-tu-me) herders from Bad3{ki} deliver small livestock (gukkal, udu, udu a-lum, masz2, gesz-du3 breeders), plus 3 Sumerian officials. Abba-saga receives (i3-dab5). Scribal total 44. Tests: mu-kux + i3-dab5 on same line parsing, non-Sumerian herder names, udu a-lum as single animal type, {d}nansze in title (en {d}nansze) should NOT be extracted as divine recipient.",
+      "expected": {
+        "transaction_type": "transfer",
+        "source": null,
+        "receiver": "ab-ba-sa6-ga",
+        "commissioner": null,
+        "total_animals": 44,
+        "source_office": null,
+        "receiver_office": "Chief Official",
+        "month_number": 6,
+        "regnal_year": 5,
+        "ruler": "Amar-Suen",
+        "destination": null,
+        "destination_category": null,
+        "divine_recipients": []
+      }
+    },
+    {
+      "id": "134882",
+      "designation": "TRU 118",
+      "source": "manual_translation",
+      "note": "mu-kux delivery + i3-dab5 transfer: multiple ensi2 and private deliverers to Na-sa6. Intercalary month 11 (iti diri ezem-me-ki-gal2 us2-sa). Pregnant animals (sila4 nu2-a, masz2 nu2-a) — unborn young NOT counted separately. szeg9-bar-munus = female wild sheep/deer. 20 animals total.",
+      "expected": {
+        "transaction_type": "transfer",
+        "source": null,
+        "receiver": "na-sa6",
+        "commissioner": null,
+        "total_animals": 20,
+        "source_office": null,
+        "receiver_office": "Chief Official",
+        "month_number": null,
+        "regnal_year": 47,
+        "ruler": "Šulgi",
+        "destination": null,
+        "destination_category": null,
+        "divine_recipients": []
+      }
+    },
+    {
+      "id": "467618",
+      "designation": "OrNS 81, 288-290 10",
+      "source": "manual_translation",
+      "note": "Complex offering/expenditure tablet from Nalu (ki na-lu5-ta). Multiple divine recipients across Nippur cult: Enlil, Ninlil, Šuzianna, Duku, Ninurta, Ninsun, Ninisina, Pabilsag. Quality grades: saga (1st), 3-kam us2 (3rd), gu4-e-us2-sa (2nd/grass-fed). Two maszkim sections: a-tu sagi + ARAD2-mu. kux(KWU147)-ra = brought in. e2-uz-ga = secluded royal quarters. 44 animals.",
+      "expected": {
+        "transaction_type": "expenditure",
+        "source": "na-lu",
+        "receiver": null,
+        "commissioner": null,
+        "total_animals": 44,
+        "source_office": "Disbursal-Tummal",
+        "receiver_office": null,
+        "month_number": 11,
+        "regnal_year": 9,
+        "ruler": "Amar-Suen",
+        "destination": null,
+        "destination_category": null,
+        "divine_recipients": [
+          "{d}en-lil2",
+          "{d}nin-lil2",
+          "{d}szu-zi-an-na",
+          "{d}nin-urta",
+          "{d}nin-sun2",
+          "{d}nin-isin2{si}-na",
+          "{d}pa-bil3-sag"
+        ]
+      }
+    },
+    {
+      "id": "126402",
+      "designation": "PDT 2, 1063",
+      "source": "manual_translation",
+      "note": "mu-kux delivery + i3-dab5 transfer: multiple ensi2 deliverers (Kuara, Girsu, Adab) and private individuals to Na-sa6. Simple transfer tablet, clean ATF. 15 animals. Accession year of Amar-Suen (mu {d}amar-{d}suen lugal = AS 1).",
+      "expected": {
+        "transaction_type": "transfer",
+        "source": null,
+        "receiver": "na-sa6",
+        "commissioner": null,
+        "total_animals": 15,
+        "source_office": null,
+        "receiver_office": "Chief Official",
+        "month_number": 3,
+        "regnal_year": 1,
+        "ruler": "Amar-Suen",
+        "destination": null,
+        "destination_category": null,
+        "divine_recipients": []
+      }
+    },
+    {
+      "id": "391017",
+      "designation": "BPOA 7, 2555",
+      "source": "manual_translation",
+      "note": "zi-ga expenditure of birds (uz-tur ducklings, tu-gur4 pigeons) from Abiliya. Includes a-ra2 X-kam repeated delivery counting (3 deliveries of pigeons: 4+5+1=10), ba-usz2-usz2 plural dead animals (1 duckling + 3 pigeons died, brought to palace), and nig2-gu7 nin-ga2 (food for the queen). 17 birds total.",
+      "expected": {
+        "transaction_type": "expenditure",
+        "source": "a2-bi2-li2-a",
+        "receiver": null,
+        "commissioner": null,
+        "total_animals": 17,
+        "source_office": null,
+        "receiver_office": null,
+        "month_number": 2,
+        "regnal_year": 39,
+        "ruler": "Šulgi",
+        "destination": null,
+        "destination_category": null,
+        "divine_recipients": []
       }
     }
   ]

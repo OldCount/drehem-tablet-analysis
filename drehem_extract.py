@@ -40,6 +40,8 @@ OFFICIAL_TITLES = [
     "aga3-us2", "kuruszda", "ensi2", "lu2-kin-gi4-a",
     "szagina", "nu-banda3", "ugula", "szar2-ra-ab-du",
     "sza3-tam", "sipa", "unu3", "nagar",
+    "muszen-du3", "aszgab", "ad-KID", "szidim",
+    "lu2-asz-lak", "sagi",
 ]
 
 # Officials → office mapping (based on Tsouparopoulou 2013 and Liu)
@@ -88,6 +90,7 @@ OFFICIALS_TO_OFFICE = {
     # ── Disbursal Office – Tummal Branch (D) ─────────────────────────────────
     "asz-ni-u3":               ("D", "Disbursal-Tummal"),     # Ašniu,       Š.39–Š.44
     "na-lu":                   ("D", "Disbursal-Tummal"),     # Nalu,        Š.44; also Nippur/Ur (see conflict note)
+    "na-lu5":                  ("D", "Disbursal-Tummal"),     # variant spelling of Nalu
     "en-dingir-gu":            ("D", "Disbursal-Tummal"),     # En-dingirgu, Š.45–AS.09
     "en-lil2-zi-sza3-gal":     ("D", "Disbursal-Tummal"),     # Enlil-zi-ša-ĝal (ATF uncertain)
     "{d}szul-gi-si-sa2":       ("D", "Disbursal-Tummal"),     # Šulgi-sisa   (ATF uncertain)
@@ -143,6 +146,12 @@ OFFICIALS_TO_OFFICE = {
     "lu2-kal-la":              ("X", "DeadAnimals-Hides"),    # Lukalla,      ŠS.04–ŠS.09
 }
 
+# ATF spelling variants → canonical name used in OFFICIALS_TO_OFFICE
+NAME_VARIANTS = {
+    "na-lu5":        "na-lu",
+    "me-esz18-dar":  "me-esz18-dar",   # Akkadian; no normalization needed but recognized
+}
+
 # Known deities that appear as recipients in offering texts
 KNOWN_DEITIES = {
     "{d}en-lil2", "{d}nin-lil2", "{d}nanna", "{d}inanna",
@@ -153,6 +162,11 @@ KNOWN_DEITIES = {
     "{d}be-la-at-suh-ner", "{d}be-la-at-dar-ra-ba-an",
     "an-nu-ni-tum", "{d}ul-ma-szi-tum", "{d}na-na-a",
     "{d}ha-ia3", "{d}me-ki-gal2",
+    "{d}al-la-tum", "{d}szu-zi-an-na",
+    "{d}nin-isin2-na", "{d}nin-isin2{si}-na",
+    "{d}pa-bil3-sag",
+    "{d}isztar", "{d}nin-e2-gal",
+    "{d}szara2-kam",
 }
 
 # Destination / purpose categories
@@ -293,6 +307,7 @@ ANIMAL_TERMS = {
     "amar-gu4":      "bull calf",
     "amar ab2":      "heifer calf",
     # Sheep
+    "udu masz2":     "sheep and goats",
     "udu":           "sheep",
     "udu-nita2":     "ram",
     "u8":            "ewe",
@@ -428,6 +443,7 @@ ANIMAL_QUALIFIERS = {
     "amar":      "young",
     "masz":      "twin",
     "nu2-a":     "mating/lying down",
+    "us2":       "second-quality",
     "gu4-e-us2-sa": "ox-fed",
     "szu-gid2":  "inspected",
     "kin-gi4-a": "returned/extispicy",
@@ -437,7 +453,11 @@ ANIMAL_QUALIFIERS = {
 # Section-header terms: when a line has no numeral and consists of
 # ANIMAL + one of these, it's a section label (e.g. "udu ba-usz2" = "dead sheep section"),
 # NOT an implicit count=1 animal entry.
-SECTION_HEADER_MARKERS = {"ba-usz2", "ba-ug7", "i3-ti-la"}
+SECTION_HEADER_MARKERS = {
+    "ba-usz2", "ba-ug7", "i3-ti-la",
+    "esz3-esz3-kam",    # "of the ešeš-festival" — section label, not animal entry
+    "esz3-esz3",
+}
 
 # Numeral parsing: ATF uses N(disz) = N, N(u) = N*10, N(gesz2) = N*60
 # disz@t is a variant of disz (rotated sign) with same value
@@ -706,7 +726,7 @@ def extract_content_lines(transliteration: str) -> list[str]:
 # Transaction type extraction
 # ---------------------------------------------------------------------------
 
-def extract_transaction_type(lines: list[str]) -> str:
+def extract_transaction_type(lines: list[str], transliteration: str = "") -> str:
     """Identify primary transaction type from content lines."""
     # Primary transaction keywords, checked against the last lines first
     primary_keywords = {
@@ -757,6 +777,28 @@ def extract_transaction_type(lines: list[str]) -> str:
     if "u3-tu-da" in full_text:
         return "birth_record"
 
+    # Check @left edge for zi-ga (expenditure notation placed on tablet edge)
+    if transliteration:
+        in_left = False
+        for raw_line in transliteration.split("\n"):
+            line = raw_line.strip()
+            if line.lower() == "@left":
+                in_left = True
+                continue
+            if in_left:
+                if line.startswith("@") or line.startswith("&"):
+                    break
+                cleaned = strip_atf_damage(line)
+                if "zi-ga" in cleaned:
+                    return "expenditure"
+
+    # ki PN-ta without explicit ba-zi: expenditure when combined with divine
+    # recipients or destination markers (common in offering disbursements)
+    has_ki_ta = bool(re.search(r"ki\s+.+-ta(?:\s|$)", full_text))
+    has_divine = any("{d}" in l for l in lines if not re.match(r"^(mu|iti)\s", strip_atf_damage(l)))
+    if has_ki_ta and has_divine:
+        return "expenditure"
+
     return ""
 
 
@@ -773,11 +815,23 @@ def strip_case_suffix(name: str) -> str:
     return name
 
 
+def normalize_atf_name(name: str) -> str:
+    """Normalize known ATF spelling variants to canonical forms."""
+    return NAME_VARIANTS.get(name, name)
+
+
 def extract_title_from_line(text: str) -> str:
-    """Check if a line contains an official title after a person name."""
+    """Check if a line contains an official title after a person name.
+    Requires title to appear as a complete token (not as part of a longer word
+    like muszen-du3-e-ne)."""
     for title in OFFICIAL_TITLES:
-        if title in text:
-            return title
+        idx = text.find(title)
+        if idx < 0:
+            continue
+        end = idx + len(title)
+        if end < len(text) and text[end] not in (" ", "\t"):
+            continue
+        return title
     return ""
 
 
@@ -827,6 +881,8 @@ def extract_persons(lines: list[str]) -> list[Person]:
         dab_match = re.search(r"^(.+?)\s+i3-dab5", cleaned)
         if dab_match:
             name = dab_match.group(1).strip()
+            # Strip mu-kux(DU) prefix when both mu-kux and i3-dab5 on same line
+            name = re.sub(r"^mu-kux(?:\(DU\))?\s+", "", name)
             title = extract_title_from_line(name)
             if title:
                 name = name[:name.index(title)].strip()
@@ -871,15 +927,30 @@ def extract_persons(lines: list[str]) -> list[Person]:
             persons.append(Person(name=name, role="sealer"))
 
         # mu-kux(DU) PN or mu-kux PN → deliverer (when person name follows)
+        # But NOT when i3-dab5 follows (that makes PN the receiver, not deliverer)
         mukux_match = re.search(r"mu-kux(?:\(DU\))?\s+(.+)", cleaned)
         if mukux_match:
             name = mukux_match.group(1).strip()
-            if not any(name.startswith(kw) for kw in ["lugal", "iti", "mu "]):
-                # Strip title if present
+            if "i3-dab5" in name:
+                pass  # handled by i3-dab5 extraction above
+            elif not any(name.startswith(kw) for kw in ["lugal", "iti", "mu "]):
                 title = extract_title_from_line(name)
                 if title:
                     name = name[:name.index(title)].strip()
                 persons.append(Person(name=name, role="deliverer", title=title))
+        elif re.match(r"^mu-kux(?:\(DU\))?\s*$", cleaned) and i > 0:
+            # mu-kux(DU) alone on line: deliverer is on previous line
+            prev = strip_atf_damage(lines[i - 1])
+            if not any(kw in prev for kw in [
+                "ki ", "giri3", "maszkim", "iti ", "mu ", "ba-zi",
+                "szu ba-ti", "i3-dab5", "ba-usz2", "ba-ug7",
+            ]) and not NUMERAL_PATTERN.search(prev):
+                name = prev.strip()
+                title = extract_title_from_line(name)
+                if title:
+                    name = name[:name.index(title)].strip()
+                if name:
+                    persons.append(Person(name=name, role="deliverer", title=title))
 
         # sza3-bi-ta marks sub-disbursement section (structural marker, not person)
 
@@ -909,6 +980,35 @@ def extract_persons(lines: list[str]) -> list[Person]:
                 name=name, role="source", title=title,
                 name_type="bala-official",
             ))
+
+    # Multi-deliverer pattern: in delivery tablets, lines with PN + professional
+    # title (but no role marker) between animal entries are implicit deliverers.
+    # E.g. "20 small birds / ur-{d}ba-ba6 muszen-du3 / 20 small birds / ..."
+    is_delivery = any("mu-kux" in strip_atf_damage(l) for l in lines)
+    if is_delivery:
+        existing_names = {p.name for p in persons}
+        for i, line in enumerate(lines):
+            cleaned = strip_atf_damage(line)
+            # Skip lines with role markers (already handled above)
+            if any(kw in cleaned for kw in [
+                "ki ", "giri3", "maszkim", "szu ba-ti", "i3-dab5",
+                "ba-zi", "mu-kux", "iti ", "mu ", "kiszib3", "bala",
+            ]):
+                continue
+            # Skip lines with numerals (animal entries)
+            if NUMERAL_PATTERN.search(cleaned):
+                continue
+            # Check if line ends with a known professional title
+            title = extract_title_from_line(cleaned)
+            if title:
+                name = cleaned[:cleaned.index(title)].strip()
+                if name and name not in existing_names:
+                    persons.append(Person(name=name, role="deliverer", title=title))
+                    existing_names.add(name)
+
+    # Normalize known ATF spelling variants
+    for p in persons:
+        p.name = normalize_atf_name(p.name)
 
     return persons
 
@@ -1266,9 +1366,8 @@ def extract_destination(lines: list[str]) -> tuple[str, str]:
         if dest_match:
             dest = dest_match.group(1)
             if dest not in ["kur mar-tu"]:
-                raw = dest + "-sze3"
                 category = DESTINATION_CATEGORIES.get(dest, "")
-                return raw, category
+                return dest, category
 
         # "sza3 PLACE" = "in PLACE" (location marker)
         sza3_match = re.search(r"sza3\s+([\w{}-]+)", cleaned)
@@ -1310,6 +1409,10 @@ def _is_standalone_deity(deity: str, line: str) -> bool:
         # Allow "ezem-{d}" and "e2-{d}" as valid deity contexts (festivals, temples)
         if not before_ok and before.endswith(("ezem-", "e2-", "sza3-")):
             before_ok = True
+
+        # "en {d}DN" = high priest/priestess of DN — a title, not a recipient
+        if before_ok and before.rstrip().endswith("en"):
+            before_ok = False
 
         # Check if followed by name-building suffix (theophoric suffix)
         after_ok = (len(after) == 0 or after[0] in (" ", "\t"))
@@ -1598,7 +1701,7 @@ def extract_tablet(
         result.ruler, result.regnal_year, result.month_number = parse_date_of_origin(date_of_origin)
         return result
 
-    result.transaction_type = extract_transaction_type(lines)
+    result.transaction_type = extract_transaction_type(lines, transliteration)
     result.persons = extract_persons(lines)
     normalize_persons(result.persons)
     result.animals, result.has_summary_line, result.has_sza3_bi_ta = extract_animals(lines)

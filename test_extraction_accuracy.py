@@ -243,9 +243,9 @@ SNAPSHOT_FILE = RESULTS_DIR / "regression_snapshot.json"
 
 # Transaction type aliases: these label changes are NOT regressions.
 TYPE_ALIASES: dict[str, str] = {
-    "receipt":     "to accept",
+    "receipt":     "receipt",
     "to accept":   "receipt",
-    "szu ba-ti":   "to accept",
+    "szu ba-ti":   "receipt",
 }
 
 
