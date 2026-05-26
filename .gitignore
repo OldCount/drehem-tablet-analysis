@@ -36,4 +36,6 @@ benchmark/
 
 # Old GitHub Actions workflows (not currently used)
 .github/
+
+# Session logs (kept locally)
 logs/
