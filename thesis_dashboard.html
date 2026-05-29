@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puzris-Dagan Statistical Analysis Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f1117; color: #e1e4e8; line-height: 1.5; }
+  .header { background: linear-gradient(135deg, #1a1f2e, #2d1b3d); padding: 32px 40px; border-bottom: 2px solid #30363d; }
+  .header h1 { font-size: 28px; font-weight: 600; color: #f0f6fc; margin-bottom: 8px; }
+  .header p { color: #8b949e; font-size: 15px; }
+  .stats-bar { display: flex; gap: 24px; padding: 20px 40px; background: #161b22; border-bottom: 1px solid #21262d; flex-wrap: wrap; }
+  .stat-card { background: #1c2129; border: 1px solid #30363d; border-radius: 8px; padding: 16px 20px; min-width: 180px; }
+  .stat-card .label { font-size: 12px; color: #8b949e; text-transform: uppercase; letter-spacing: 0.5px; }
+  .stat-card .value { font-size: 28px; font-weight: 700; color: #58a6ff; margin-top: 4px; }
+  .stat-card .sub { font-size: 12px; color: #6e7681; margin-top: 2px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 20px 40px; }
+  .grid-full { grid-column: 1 / -1; }
+  .card { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 24px; }
+  .card h2 { font-size: 16px; font-weight: 600; color: #f0f6fc; margin-bottom: 4px; }
+  .card .subtitle { font-size: 13px; color: #8b949e; margin-bottom: 16px; }
+  .card canvas { max-height: 400px; }
+  .benchmark-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .benchmark-table th { text-align: left; padding: 8px 12px; border-bottom: 2px solid #30363d; color: #8b949e; font-weight: 600; }
+  .benchmark-table td { padding: 8px 12px; border-bottom: 1px solid #21262d; }
+  .benchmark-table tr:hover { background: #1c2129; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+  .badge-green { background: #0d4429; color: #3fb950; }
+  .badge-yellow { background: #4a3a00; color: #d29922; }
+  .badge-red { background: #4a1818; color: #f85149; }
+  .heatmap { display: grid; grid-template-columns: auto repeat(12, 1fr); gap: 2px; font-size: 11px; }
+  .heatmap .label { padding: 4px 8px; text-align: right; color: #8b949e; white-space: nowrap; }
+  .heatmap .cell { padding: 4px 6px; text-align: center; border-radius: 3px; font-weight: 500; }
+  .hm-low { background: #0d1117; color: #484f58; }
+  .hm-avg { background: #1c2129; color: #8b949e; }
+  .hm-high { background: #1a3a2a; color: #3fb950; }
+  .hm-peak { background: #0d4429; color: #56d364; font-weight: 700; }
+  .section-title { padding: 24px 40px 8px; font-size: 20px; font-weight: 600; color: #f0f6fc; }
+  .section-sub { padding: 0 40px 16px; font-size: 14px; color: #8b949e; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>Puzris-Dagan Livestock Archive: Statistical Analysis</h1>
+  <p>Computational analysis of 16,848 tablets from the CDLI corpus &bull; Cross-referenced with Sigrist (1992), Tsouparopoulou (2013), Sallaberger (1993), Liu (2017/2021)</p>
+</div>
+
+<div class="stats-bar">
+  <div class="stat-card">
+    <div class="label">Total Tablets</div>
+    <div class="value">16,848</div>
+    <div class="sub">CDLI Drehem sub-corpus</div>
+  </div>
+  <div class="stat-card">
+    <div class="label">Animals Identified</div>
+    <div class="value">2,094,497</div>
+    <div class="sub">From animals_detail parsing</div>
+  </div>
+  <div class="stat-card">
+    <div class="label">Avg/Peak Year</div>
+    <div class="value">81,698</div>
+    <div class="sub">Sigrist: ~77,000</div>
+  </div>
+  <div class="stat-card">
+    <div class="label">Small Rum. : Cattle</div>
+    <div class="value">8.4 : 1</div>
+    <div class="sub">Sigrist: ~10:1</div>
+  </div>
+  <div class="stat-card">
+    <div class="label">Unique Deities</div>
+    <div class="value">31</div>
+    <div class="sub">As divine recipients</div>
+  </div>
+  <div class="stat-card">
+    <div class="label">Ur-nigar Tablets</div>
+    <div class="value">1,047</div>
+    <div class="sub">Tsouparopoulou: >800</div>
+  </div>
+</div>
+
+<!-- Section 1: Archive Lifecycle -->
+<div class="section-title">1. Archive Lifecycle</div>
+<div class="section-sub">Year-by-year tablet counts and animal throughput across four reigns</div>
+<div class="grid">
+  <div class="card grid-full">
+    <h2>Annual Tablet Count & Animal Throughput</h2>
+    <div class="subtitle">Peak: AS.05 = 1,343 tablets; S.48 = 407,097 animals. Archive effectively ends IS.02.</div>
+    <canvas id="yearChart" height="120"></canvas>
+  </div>
+</div>
+
+<!-- Section 2: Animal Composition -->
+<div class="section-title">2. Animal Composition</div>
+<div class="section-sub">2.09 million animals classified into broad categories</div>
+<div class="grid">
+  <div class="card">
+    <h2>Broad Animal Groups</h2>
+    <div class="subtitle">Ovine dominates at 70.8%. Small ruminants:cattle = 8.4:1 (Sigrist: 10:1)</div>
+    <canvas id="animalPie"></canvas>
+  </div>
+  <div class="card">
+    <h2>Ruler Distribution</h2>
+    <div class="subtitle">Our corpus vs Liu (2021) Harvard subset. Amar-Suen dominates both.</div>
+    <canvas id="rulerChart"></canvas>
+  </div>
+</div>
+
+<!-- Section 3: Festival Calendar -->
+<div class="section-title">3. Festival Calendar Alignment</div>
+<div class="section-sub">Deity offering patterns vs Sallaberger (1993) Nippur cultic calendar</div>
+<div class="grid">
+  <div class="card grid-full">
+    <h2>Deity x Month Heatmap (ratio to deity's own average)</h2>
+    <div class="subtitle">Values >1.3 marked as peaks. 10 of 14 Sallaberger predictions confirmed.</div>
+    <div class="heatmap" id="deityHeatmap"></div>
+  </div>
+  <div class="card">
+    <h2>Enlil & Ninlil Monthly Profile</h2>
+    <div class="subtitle">Peak: Month 8 (Tummal) and Month 12 (year-end). Trough: Month 10.</div>
+    <canvas id="enlilChart"></canvas>
+  </div>
+  <div class="card">
+    <h2>Inanna & Nanna Monthly Profile</h2>
+    <div class="subtitle">Inanna peaks Month 10 (ezem-an-na). Nanna peaks Month 12.</div>
+    <canvas id="inannaChart"></canvas>
+  </div>
+</div>
+
+<!-- Section 4: Quality Analysis -->
+<div class="section-title">4. Offering Quality: Niga (Fattened) Animals</div>
+<div class="section-sub">Novel finding: inverse relationship between volume and quality percentage</div>
+<div class="grid">
+  <div class="card grid-full">
+    <h2>Niga Percentage by Divine Recipient</h2>
+    <div class="subtitle">Nusku receives 28.5% fattened animals vs Nanna at 6.3%. Higher niga% = more prestigious offering.</div>
+    <canvas id="nigaChart" height="100"></canvas>
+  </div>
+</div>
+
+<!-- Section 5: Bureau & Destinations -->
+<div class="section-title">5. Administrative Structure</div>
+<div class="grid">
+  <div class="card">
+    <h2>Bureau Distribution (4-bureau model)</h2>
+    <div class="subtitle">Chief Official (C) handles 51.5% of assigned tablets</div>
+    <canvas id="bureauChart"></canvas>
+  </div>
+  <div class="card">
+    <h2>Destination Categories</h2>
+    <div class="subtitle">Kitchen (e2-muhaldim) is the top specific destination</div>
+    <canvas id="destChart"></canvas>
+  </div>
+  <div class="card">
+    <h2>Transaction Types</h2>
+    <div class="subtitle">Transfer (i3-dab5) dominates at 41.9%, then expenditure (ba-zi) at 29.9%</div>
+    <canvas id="txChart"></canvas>
+  </div>
+  <div class="card">
+    <h2>Monthly Tablet Distribution</h2>
+    <div class="subtitle">Peak months: 9 and 12. Low season: months 2-5.</div>
+    <canvas id="monthChart"></canvas>
+  </div>
+</div>
+
+<!-- Section 6: Literature Benchmarks -->
+<div class="section-title">6. Literature Benchmark Validation</div>
+<div class="section-sub">14 published claims tested against our computational extraction</div>
+<div class="grid">
+  <div class="card grid-full">
+    <table class="benchmark-table">
+      <thead>
+        <tr><th>#</th><th>Published Claim</th><th>Source</th><th>Our Result</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>~77,000 animals/year throughput</td><td>Sigrist 1992</td><td>81,698/year (peak years)</td><td><span class="badge badge-green">Confirmed</span></td></tr>
+        <tr><td>2</td><td>Cattle:sheep ratio ~1:10</td><td>Sigrist 1992</td><td>8.4:1 (whole corpus)</td><td><span class="badge badge-green">Close match</span></td></tr>
+        <tr><td>3</td><td>Ur-nigar in >800 documents</td><td>Tsouparopoulou 2013</td><td>1,047 tablets</td><td><span class="badge badge-green">Confirmed</span></td></tr>
+        <tr><td>4</td><td>Amar-Suen dominates (~51.5%)</td><td>Liu 2021</td><td>48.1% (full CDLI)</td><td><span class="badge badge-green">Confirmed</span></td></tr>
+        <tr><td>5</td><td>Ninurta peaks Month 2</td><td>Sallaberger 1993</td><td>1.63x avg (peak month)</td><td><span class="badge badge-green">Strong confirm</span></td></tr>
+        <tr><td>6</td><td>Inanna peaks Month 10</td><td>Sallaberger 1993</td><td>1.40x avg (peak month)</td><td><span class="badge badge-green">Strong confirm</span></td></tr>
+        <tr><td>7</td><td>Enlil/Ninlil peak Month 8</td><td>Sallaberger 1993</td><td>Enlil 1.49x, Ninlil 1.57x</td><td><span class="badge badge-green">Strong confirm</span></td></tr>
+        <tr><td>8</td><td>Enlil/Ninlil peak Month 12</td><td>Sallaberger 1993</td><td>Enlil 1.51x (peak), Ninlil 1.45x</td><td><span class="badge badge-green">Strong confirm</span></td></tr>
+        <tr><td>9</td><td>Nanna peak Month 12</td><td>Sallaberger 1993</td><td>1.45x avg (peak month)</td><td><span class="badge badge-green">Strong confirm</span></td></tr>
+        <tr><td>10</td><td>Nanna elevated Month 9</td><td>Sallaberger 1993</td><td>1.35x avg</td><td><span class="badge badge-green">Confirmed</span></td></tr>
+        <tr><td>11</td><td>Erin deliveries months V-XII</td><td>Sigrist 1992</td><td>71.4% in months VII-XII</td><td><span class="badge badge-green">Confirmed</span></td></tr>
+        <tr><td>12</td><td>Inanna elevated Month 6</td><td>Sallaberger 1993</td><td>1.17x (above avg, not peak)</td><td><span class="badge badge-yellow">Partial</span></td></tr>
+        <tr><td>13</td><td>Enlil peak Month 1</td><td>Sallaberger 1993</td><td>1.08x (near average)</td><td><span class="badge badge-red">Not confirmed</span></td></tr>
+        <tr><td>14</td><td>Enlil peak Month 7</td><td>Sallaberger 1993</td><td>0.69x (below average)</td><td><span class="badge badge-red">Contradicted</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div style="padding: 40px; text-align: center; color: #484f58; font-size: 12px;">
+  Generated from drehem_extracted.csv (16,848 tablets) &bull; 
+  Patrick Verschoor, ONOS Bachelor's Thesis 2026
+</div>
+
+<script>
+Chart.defaults.color = '#8b949e';
+Chart.defaults.borderColor = '#21262d';
+const monthLabels = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+
+// ---- Year chart ----
+new Chart(document.getElementById('yearChart'), {
+  type: 'bar',
+  data: {
+    labels: ["\u0160.26", "\u0160.27", "\u0160.28", "\u0160.29", "\u0160.30", "\u0160.31", "\u0160.32", "\u0160.33", "\u0160.34", "\u0160.35", "\u0160.36", "\u0160.37", "\u0160.38", "\u0160.39", "\u0160.40", "\u0160.41", "\u0160.42", "\u0160.43", "\u0160.44", "\u0160.45", "\u0160.46", "\u0160.47", "\u0160.48", "AS.01", "AS.02", "AS.03", "AS.04", "AS.05", "AS.06", "AS.07", "AS.08", "AS.09", "AS.10", "\u0160S.01", "\u0160S.02", "\u0160S.03", "\u0160S.04", "\u0160S.05", "\u0160S.06", "\u0160S.07", "\u0160S.08", "\u0160S.09", "IS.01", "IS.02", "IS.03", "IS.04", "IS.07", "IS.08"],
+    datasets: [
+      {
+        label: 'Tablets',
+        data: [2, 3, 4, 14, 17, 21, 44, 54, 34, 52, 44, 47, 68, 95, 115, 122, 140, 318, 461, 437, 928, 954, 440, 675, 756, 617, 1038, 1343, 848, 777, 917, 512, 1, 410, 465, 434, 306, 233, 171, 310, 268, 410, 360, 214, 22, 4, 1, 1],
+        backgroundColor: '#388bfd80',
+        borderColor: '#388bfd',
+        borderWidth: 1,
+        yAxisID: 'y'
+      },
+      {
+        label: 'Animals (certain)',
+        data: [0, 15, 568, 646, 247, 235, 159, 7638, 457, 10902, 209, 179, 572, 1714, 15652, 15904, 21094, 23237, 26833, 26534, 77983, 202758, 407097, 22312, 70670, 33596, 78499, 216804, 39494, 33638, 56323, 66603, 0, 10251, 23905, 21982, 36081, 11714, 16964, 16247, 16239, 26513, 8783, 6534, 76, 1, 0, 0],
+        type: 'line',
+        borderColor: '#f0883e',
+        backgroundColor: '#f0883e40',
+        fill: true,
+        tension: 0.3,
+        pointRadius: 2,
+        yAxisID: 'y1'
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    interaction: { mode: 'index', intersect: false },
+    scales: {
+      y: { position: 'left', title: { display: true, text: 'Tablets' } },
+      y1: { position: 'right', title: { display: true, text: 'Animals' }, grid: { drawOnChartArea: false } }
+    }
+  }
+});
+
+// ---- Animal composition pie ----
+new Chart(document.getElementById('animalPie'), {
+  type: 'doughnut',
+  data: {
+    labels: ["Ovine", "Caprine", "Bovine", "Wild game", "Other"],
+    datasets: [{ data: [1482097, 299099, 213447, 18283, 81571], 
+                  backgroundColor: ['#388bfd','#f0883e','#3fb950','#d29922','#8b949e'] }]
+  },
+  options: { plugins: { legend: { position: 'right' } } }
+});
+
+// ---- Ruler comparison ----
+new Chart(document.getElementById('rulerChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Sulgi', 'Amar-Suen', 'Su-Suen', 'Ibbi-Suen'],
+    datasets: [
+      { label: 'Our corpus (%)', data: [28.4, 48.1, 19.5, 3.9], backgroundColor: '#388bfd80' },
+      { label: 'Liu Harvard (%)', data: [17.6, 55.8, 21.4, 5.2], backgroundColor: '#f0883e80' }
+    ]
+  },
+  options: { scales: { y: { beginAtZero: true, title: { display: true, text: '%' } } } }
+});
+
+// ---- Enlil/Ninlil monthly ----
+new Chart(document.getElementById('enlilChart'), {
+  type: 'line',
+  data: {
+    labels: monthLabels,
+    datasets: [
+      { label: 'Enlil', data: [1.08, 1.11, 0.91, 0.9, 0.84, 0.79, 0.69, 1.49, 1.09, 0.55, 1.02, 1.51], borderColor: '#388bfd', tension: 0.3, fill: false },
+      { label: 'Ninlil', data: [1.04, 1.12, 0.91, 0.93, 0.77, 0.86, 0.72, 1.57, 1.04, 0.55, 1.04, 1.45], borderColor: '#bc8cff', tension: 0.3, fill: false },
+      { label: 'Ninurta', data: [0.91, 1.63, 0.65, 0.72, 0.52, 0.91, 0.78, 0.98, 1.17, 1.11, 1.24, 1.37], borderColor: '#3fb950', tension: 0.3, fill: false },
+      { label: 'Average (1.0)', data: [1,1,1,1,1,1,1,1,1,1,1,1], borderColor: '#484f58', borderDash: [5,5], pointRadius: 0 }
+    ]
+  },
+  options: { scales: { y: { title: { display: true, text: 'Ratio to avg' }, min: 0.4 } } }
+});
+
+// ---- Inanna/Nanna monthly ----
+new Chart(document.getElementById('inannaChart'), {
+  type: 'line',
+  data: {
+    labels: monthLabels,
+    datasets: [
+      { label: 'Inanna', data: [1.14, 0.88, 0.79, 0.69, 0.79, 1.17, 0.83, 1.02, 1.07, 1.4, 1.07, 1.14], borderColor: '#f0883e', tension: 0.3, fill: false },
+      { label: 'Nanna', data: [1.21, 0.69, 0.41, 0.62, 0.97, 1.38, 1.07, 0.97, 1.35, 1.21, 0.66, 1.45], borderColor: '#d29922', tension: 0.3, fill: false },
+      { label: 'Ninsun', data: [0.91, 1.28, 0.75, 0.68, 0.75, 0.91, 1.28, 0.6, 0.98, 1.74, 0.98, 1.13], borderColor: '#f85149', tension: 0.3, fill: false },
+      { label: 'Average (1.0)', data: [1,1,1,1,1,1,1,1,1,1,1,1], borderColor: '#484f58', borderDash: [5,5], pointRadius: 0 }
+    ]
+  },
+  options: { scales: { y: { title: { display: true, text: 'Ratio to avg' }, min: 0.3 } } }
+});
+
+// ---- Niga chart ----
+const nigaData = [{"deity": "nusku", "total": 6796, "niga_pct": 28.5}, {"deity": "nin urta", "total": 9798, "niga_pct": 24.6}, {"deity": "nin sun2", "total": 13845, "niga_pct": 17.2}, {"deity": "nin lil2", "total": 37269, "niga_pct": 16.1}, {"deity": "inanna", "total": 38071, "niga_pct": 14.5}, {"deity": "en lil2", "total": 45354, "niga_pct": 13.5}, {"deity": "be la at suh ner", "total": 3443, "niga_pct": 12.5}, {"deity": "na na a", "total": 7592, "niga_pct": 10.5}, {"deity": "szara2", "total": 8992, "niga_pct": 8.8}, {"deity": "utu", "total": 15968, "niga_pct": 8.7}, {"deity": "nanna", "total": 81553, "niga_pct": 6.3}, {"deity": "nin hur sag", "total": 133277, "niga_pct": 1.7}];
+new Chart(document.getElementById('nigaChart'), {
+  type: 'bar',
+  data: {
+    labels: nigaData.map(d => d.deity),
+    datasets: [
+      { label: 'Niga %', data: nigaData.map(d => d.niga_pct), backgroundColor: '#f0883e80', borderColor: '#f0883e', borderWidth: 1, yAxisID: 'y' },
+      { label: 'Total animals', data: nigaData.map(d => d.total), type: 'line', borderColor: '#388bfd', yAxisID: 'y1', pointRadius: 4, tension: 0 }
+    ]
+  },
+  options: {
+    scales: {
+      y: { position: 'left', title: { display: true, text: 'Niga %' }, beginAtZero: true },
+      y1: { position: 'right', title: { display: true, text: 'Total animals' }, grid: { drawOnChartArea: false } }
+    }
+  }
+});
+
+// ---- Bureau chart ----
+const bureauLabels = ["Chief Official (C)", "Disbursal (D)", "Shepherds (S)", "Dead Animals (X)"];
+const bureauValues = [5132, 3148, 960, 608];
+new Chart(document.getElementById('bureauChart'), {
+  type: 'doughnut',
+  data: {
+    labels: bureauLabels,
+    datasets: [{ data: bureauValues, backgroundColor: ['#388bfd','#f0883e','#3fb950','#f85149'] }]
+  },
+  options: { plugins: { legend: { position: 'bottom' } } }
+});
+
+// ---- Destination chart ----
+const destLabels = ["kitchen", "city", "palace", "warehouse", "sacred-site", "soldiers", "dogs", "runners"];
+const destValues = [516, 362, 271, 154, 135, 31, 27, 24];
+new Chart(document.getElementById('destChart'), {
+  type: 'bar',
+  data: {
+    labels: destLabels,
+    datasets: [{ data: destValues, backgroundColor: '#3fb95080', borderColor: '#3fb950', borderWidth: 1 }]
+  },
+  options: { indexAxis: 'y', scales: { x: { beginAtZero: true } } }
+});
+
+// ---- Transaction type chart ----
+const txLabels = ["transfer", "expenditure", "receipt", "delivery", "regular_offering", "royal_delivery", "sub_disbursement"];
+const txValues = [5882, 4202, 2768, 826, 90, 81, 71];
+new Chart(document.getElementById('txChart'), {
+  type: 'bar',
+  data: {
+    labels: txLabels,
+    datasets: [{ data: txValues, backgroundColor: '#bc8cff80', borderColor: '#bc8cff', borderWidth: 1 }]
+  },
+  options: { indexAxis: 'y', scales: { x: { beginAtZero: true } } }
+});
+
+// ---- Monthly distribution ----
+const monthValues = [1264, 1102, 1129, 1164, 1158, 1254, 1175, 1385, 1519, 1277, 1350, 1581];
+new Chart(document.getElementById('monthChart'), {
+  type: 'bar',
+  data: {
+    labels: monthLabels,
+    datasets: [{ data: monthValues, backgroundColor: '#d2992280', borderColor: '#d29922', borderWidth: 1 }]
+  },
+  options: { scales: { y: { beginAtZero: true } } }
+});
+
+// ---- Deity x Month heatmap ----
+(function() {
+  const container = document.getElementById('deityHeatmap');
+  const deities = ["Enlil", "Ninlil", "Inanna", "Nanna", "Utu", "Ninurta", "Ninsun", "{d}na-na-a"];
+  const ratios = [[1.08, 1.11, 0.91, 0.9, 0.84, 0.79, 0.69, 1.49, 1.09, 0.55, 1.02, 1.51], [1.04, 1.12, 0.91, 0.93, 0.77, 0.86, 0.72, 1.57, 1.04, 0.55, 1.04, 1.45], [1.14, 0.88, 0.79, 0.69, 0.79, 1.17, 0.83, 1.02, 1.07, 1.4, 1.07, 1.14], [1.21, 0.69, 0.41, 0.62, 0.97, 1.38, 1.07, 0.97, 1.35, 1.21, 0.66, 1.45], [1.38, 0.92, 0.69, 0.98, 0.75, 1.21, 1.21, 0.98, 1.27, 0.87, 0.75, 0.98], [0.91, 1.63, 0.65, 0.72, 0.52, 0.91, 0.78, 0.98, 1.17, 1.11, 1.24, 1.37], [0.91, 1.28, 0.75, 0.68, 0.75, 0.91, 1.28, 0.6, 0.98, 1.74, 0.98, 1.13], [0.93, 0.42, 1.01, 0.76, 1.18, 1.1, 1.01, 0.34, 1.18, 1.44, 1.27, 1.35]];
+  
+  // Header row
+  container.innerHTML = '<div class="label"></div>';
+  monthLabels.forEach(m => { container.innerHTML += `<div class="cell" style="font-weight:600;color:#f0f6fc">${m}</div>`; });
+  
+  deities.forEach((deity, i) => {
+    container.innerHTML += `<div class="label">${deity}</div>`;
+    ratios[i].forEach(r => {
+      let cls = 'hm-low';
+      if (r >= 1.3) cls = 'hm-peak';
+      else if (r >= 1.1) cls = 'hm-high';
+      else if (r >= 0.9) cls = 'hm-avg';
+      container.innerHTML += `<div class="cell ${cls}">${r.toFixed(2)}</div>`;
+    });
+  });
+})();
+</script>
+</body>
+</html>

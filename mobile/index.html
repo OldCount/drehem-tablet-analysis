@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0a0e18">
+  <meta name="description" content="Puzriš-Dagan tablet visualizer — offline mobile edition">
+  <title>Drehem Visualizer</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x12038;</text></svg>">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0e18'/><text x='50' y='65' text-anchor='middle' font-size='60'>&#x12038;</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700;800&family=Noto+Serif:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mobile.css">
+</head>
+
+<body>
+  <div class="app" id="app">
+    <div class="header">
+      <button class="btn small" id="btnToggleSidebar" title="Toggle tablet list">&#9776;</button>
+      <h1><span class="cuneiform-accent">&#x12038;</span> Drehem <span>Visualizer</span></h1>
+      <div class="header-controls">
+        <button class="btn small" id="btnStats" title="Corpus overview" data-en="Overview"
+          data-nl="Overzicht">Overview</button>
+        <button class="btn small" id="btnTimeline" title="Officials & timeline (T)" data-en="Timeline"
+          data-nl="Tijdlijn">Timeline</button>
+        <button class="btn small" id="btnAnimals" title="Animals timeline (A)" data-en="Animals"
+          data-nl="Dieren">Animals</button>
+        <button class="btn primary" id="btnRandom" data-en='Random <kbd class="kbd">R</kbd>'
+          data-nl='Willekeurig <kbd class="kbd">R</kbd>'>Random <kbd class="kbd">R</kbd></button>
+        <button class="btn small" id="btnPrev">&larr;</button>
+        <button class="btn small" id="btnNext">&rarr;</button>
+        <button class="btn small active" id="btnLang" title="Toggle English / Dutch translations">EN</button>
+        <button class="btn small" id="btnColorblind" title="Toggle colorblind mode">CB</button>
+        <button class="btn small" id="btnHelp">?</button>
+      </div>
+    </div>
+
+    <div class="sidebar" id="sidebar">
+      <div class="pinned-section" id="pinnedSection" style="display:none;">
+        <h3>Pinned</h3>
+        <div class="pinned-list" id="pinnedList"></div>
+      </div>
+      <div class="sidebar-header">
+        <h2 data-en="Tablets" data-nl="Tabletten">Tablets</h2>
+        <div class="search-box" style="margin-bottom:12px;width:100%;"><input type="text" id="searchInput"
+            placeholder="Search ID (e.g. P200031)..." style="width:100%;" /></div>
+        <div class="filter-row" id="txFilters">
+          <span class="filter-chip active" data-tx="">All</span>
+          <span class="filter-chip" data-tx="delivery">delivery</span>
+          <span class="filter-chip" data-tx="expenditure">expenditure</span>
+          <span class="filter-chip" data-tx="transfer">transfer</span>
+          <span class="filter-chip" data-tx="receipt">receipt</span>
+        </div>
+        <div class="filter-row" id="confFilters">
+          <span class="filter-chip active" data-conf="">Any</span>
+          <span class="filter-chip" data-conf="high">high</span>
+          <span class="filter-chip" data-conf="medium">med</span>
+          <span class="filter-chip" data-conf="low">low</span>
+        </div>
+        <div class="sidebar-count" id="sidebarCount"></div>
+      </div>
+      <div class="tablet-list-wrap">
+        <div class="tablet-list" id="tabletList">
+          <div class="loading">
+            <div class="spinner"></div> Loading...
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="main" id="mainContent">
+      <div class="welcome" id="welcomeScreen">
+        <div class="welcome-cuneiform">&#x12000; &#x12038; &#x120FB; &#x12197;</div>
+        <h2><span>Puzri&#353;-Dagan</span> Tablet Visualizer</h2>
+        <p class="subtitle" id="welcomeSubtitle">Automated extraction and semantic annotation of Ur III administrative
+          tablets from the Drehem corpus</p>
+        <div class="welcome-actions">
+          <button class="btn primary" onclick="document.getElementById('btnRandom').click()"
+            data-en='Explore Random Tablet <kbd class="kbd">R</kbd>'
+            data-nl='Verken Willekeurig Tablet <kbd class="kbd">R</kbd>'>Explore Random Tablet <kbd
+              class="kbd">R</kbd></button>
+          <button class="btn" onclick="Router.goto({view:'stats'})" data-en='Corpus Overview <kbd class="kbd">O</kbd>'
+            data-nl='Corpus Overzicht <kbd class="kbd">O</kbd>'>Corpus Overview <kbd class="kbd">O</kbd></button>
+        </div>
+        <div class="welcome-stats" id="welcomeStats"></div>
+        <div style="margin-top:20px;">
+          <button class="btn primary" id="btnDownloadAll" onclick="startOfflineDownload()" style="padding:12px 32px;font-size:16px;border-radius:8px;">Download All Data for Offline</button>
+          <div id="downloadProgress" style="margin-top:8px;font-size:12px;color:var(--text-dim);"></div>
+        </div>
+        <div class="install-prompt" id="installPrompt" style="display:none;">
+          <button class="btn" id="btnInstall">Install App</button>
+          <p style="font-size:11px;color:var(--text-dim);margin-top:6px;">Add to home screen for offline use</p>
+        </div>
+        <div id="offlineStatus" style="margin-top:12px;font-size:11px;color:var(--text-dim);"></div>
+        <div
+          style="margin-top:40px;font-size:11px;color:var(--text-dim);opacity:0.6;animation: fadeInUp 0.6s ease-out 0.8s both;">
+          Data and dictionaries courtesy of <a href="http://oracc.museum.upenn.edu" target="_blank"
+            style="color:inherit">ORACC</a>, <a href="https://cdli.mpiwg-berlin.mpg.de" target="_blank"
+            style="color:inherit">CDLI</a>, and <a href="http://bdtns.filol.csic.es" target="_blank"
+            style="color:inherit">BDTNS</a>.
+          <br>Mobile edition — data cached locally.
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="rightPanel">
+      <div class="empty-state" style="height:auto;padding:40px 16px;">
+        <p style="font-size:12px;color:var(--text-dim);" data-en="Select a tablet to see extraction results"
+          data-nl="Selecteer een tablet om de extractieresultaten te bekijken">Select a tablet to see extraction results
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <svg class="connection-svg" id="connectionSvg"></svg>
+  <div class="tooltip" id="tooltip">
+    <div class="tt-role"></div>
+    <div class="tt-value"></div>
+    <div class="tt-en"></div>
+    <div class="tt-nl"></div>
+  </div>
+  <div class="backdrop" id="backdrop"></div>
+  <div class="drill-down" id="drillDown"><span class="close-btn" id="drillClose">&times;</span>
+    <h3 id="drillTitle"></h3>
+    <div id="drillContent"></div>
+  </div>
+  <div class="img-modal" id="imgModal"><img id="imgModalSrc" /></div>
+  <div class="help-modal" id="helpModal">
+    <div class="help-content">
+      <h3>Keyboard Shortcuts</h3>
+      <div class="shortcut-row"><span>Random tablet</span><span><kbd class="kbd">R</kbd></span></div>
+      <div class="shortcut-row"><span>Next / Previous</span><span><kbd class="kbd">&rarr;</kbd> <kbd
+            class="kbd">&larr;</kbd></span></div>
+      <div class="shortcut-row"><span>Toggle sidebar</span><span><kbd class="kbd">S</kbd></span></div>
+      <div class="shortcut-row"><span>Corpus overview</span><span><kbd class="kbd">O</kbd></span></div>
+      <div class="shortcut-row"><span>Officials timeline</span><span><kbd class="kbd">T</kbd></span></div>
+      <div class="shortcut-row"><span>Animals timeline</span><span><kbd class="kbd">A</kbd></span></div>
+      <div class="shortcut-row"><span>Focus search</span><span><kbd class="kbd">/</kbd></span></div>
+      <div class="shortcut-row"><span>Clear / close</span><span><kbd class="kbd">Esc</kbd></span></div>
+      <div class="shortcut-row"><span>Colorblind mode</span><span><kbd class="kbd">C</kbd></span></div>
+      <div style="margin-top:14px;font-size:11px;color:var(--text-dim);">
+        Click animal groups to expand per-line details. Click extraction items to isolate source lines. Hover tokens for
+        translations.
+      </div>
+    </div>
+  </div>
+
+  <script src="data-layer.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Patch: prevent Router.apply('home') from clearing the welcome screen
+    (function() {
+      const _origApply = Router.apply.bind(Router);
+      Router.apply = async function(state) {
+        if (state.view === 'home' && document.getElementById('welcomeScreen')) {
+          const app = document.getElementById('app');
+          if (app) app.classList.remove('timeline-mode', 'animals-mode');
+          currentTabletId = null;
+          return;
+        }
+        return _origApply(state);
+      };
+    })();
+  </script>
+  <script>
+    // Mobile: close sidebar on tablet selection and backdrop tap
+    (function() {
+      const app = document.getElementById('app');
+      const isMobile = () => window.innerWidth <= 900;
+
+      // Close sidebar when a tablet is clicked on mobile
+      document.getElementById('tabletList').addEventListener('click', () => {
+        if (isMobile()) app.classList.remove('sidebar-open');
+      });
+
+      // Close sidebar when tapping outside it (the ::after pseudo-backdrop)
+      app.addEventListener('click', (e) => {
+        if (!isMobile() || !app.classList.contains('sidebar-open')) return;
+        const sidebar = document.getElementById('sidebar');
+        if (!sidebar.contains(e.target) && !e.target.closest('#btnToggleSidebar')) {
+          app.classList.remove('sidebar-open');
+        }
+      });
+    })();
+  </script>
+  <script>
+    async function startOfflineDownload() {
+      const btn = document.getElementById('btnDownloadAll');
+      const prog = document.getElementById('downloadProgress');
+      btn.disabled = true;
+      btn.textContent = 'Downloading...';
+      prog.textContent = 'Starting download...';
+      try {
+        await downloadAllChunks((loaded, total) => {
+          const pct = Math.round(loaded / total * 100);
+          prog.textContent = `${loaded} / ${total} chunks (${pct}%)`;
+          btn.textContent = `Downloading... ${pct}%`;
+        });
+        btn.textContent = 'All data cached!';
+        btn.style.background = '#22c55e';
+        prog.textContent = 'App works fully offline now. ~12 MB downloaded.';
+      } catch (e) {
+        btn.textContent = 'Retry Download';
+        btn.disabled = false;
+        prog.textContent = 'Download failed: ' + e.message;
+      }
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').then(reg => {
+        console.log('SW registered');
+        reg.addEventListener('updatefound', () => {
+          const w = reg.installing;
+          w.addEventListener('statechange', () => {
+            if (w.state === 'activated') {
+              document.getElementById('offlineStatus').textContent = 'Cached for offline use';
+            }
+          });
+        });
+      });
+    }
+
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installPrompt').style.display = '';
+    });
+    document.getElementById('btnInstall').addEventListener('click', () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(() => {
+          document.getElementById('installPrompt').style.display = 'none';
+          deferredPrompt = null;
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>

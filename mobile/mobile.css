@@ -1,0 +1,298 @@
+/* Mobile-specific overrides for the Drehem Visualizer PWA */
+
+/* Safe area insets for notched phones */
+body {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* Prevent text selection on UI chrome */
+.header, .sidebar-header, .filter-row, .btn {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Touch-friendly tap targets */
+.btn, .filter-chip, .tablet-item {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.filter-chip {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+/* Mobile layout: stack panels vertically */
+@media (max-width: 900px) {
+  .app {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .header {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 12px;
+    flex-shrink: 0;
+  }
+
+  .header h1 {
+    font-size: 16px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .header-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .header-controls .btn {
+    font-size: 11px;
+    padding: 6px 10px;
+    min-height: 36px;
+  }
+
+  .header-controls .btn.primary {
+    flex: 1;
+    max-width: 140px;
+  }
+
+  /* Sidebar becomes a slide-over drawer */
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 85vw;
+    max-width: 360px;
+    z-index: 200;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .app.sidebar-open .sidebar {
+    transform: translateX(0);
+  }
+
+  /* Backdrop when sidebar is open */
+  .app.sidebar-open::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 199;
+  }
+
+  /* Main content takes remaining space */
+  .main {
+    width: 100%;
+    flex: 1;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Right panel stacks below main on mobile */
+  .panel {
+    position: relative;
+    width: 100%;
+    max-height: none;
+    border-left: none;
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+    overflow-y: visible;
+  }
+
+  /* Welcome screen adjustments */
+  .welcome {
+    padding: 30px 16px;
+  }
+
+  .welcome-cuneiform {
+    font-size: 32px;
+  }
+
+  .welcome h2 {
+    font-size: 20px;
+  }
+
+  .welcome-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .welcome-actions .btn {
+    width: 100%;
+  }
+
+  .welcome-stats {
+    flex-wrap: wrap;
+  }
+
+  /* Tablet header */
+  .tablet-header {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .tablet-links {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* Token display */
+  .transliteration {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .token {
+    padding: 2px 4px;
+    font-size: 12px;
+  }
+
+  /* Legend */
+  .legend {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .legend-item {
+    font-size: 10px;
+  }
+
+  /* Stats view */
+  .big-stats {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .big-stat {
+    flex: 1;
+    min-width: 80px;
+  }
+
+  /* Timeline & animals views */
+  .app.timeline-mode .main,
+  .app.animals-mode .main {
+    padding: 8px;
+  }
+
+  /* Drill-down modal */
+  .drill-down {
+    width: 95vw;
+    max-width: none;
+    max-height: 85vh;
+    left: 2.5vw;
+    right: 2.5vw;
+    transform: none;
+  }
+
+  /* Tooltip */
+  .tooltip {
+    max-width: 80vw;
+    font-size: 12px;
+  }
+
+  /* Help modal */
+  .help-content {
+    width: 90vw;
+    max-width: none;
+  }
+}
+
+/* Small phone adjustments */
+@media (max-width: 480px) {
+  .header h1 {
+    font-size: 14px;
+  }
+
+  .header h1 span {
+    display: none;
+  }
+
+  .header-controls .btn.small {
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+
+  .header-controls kbd {
+    display: none;
+  }
+
+  .transliteration {
+    font-size: 12px;
+  }
+
+  .token {
+    font-size: 11px;
+  }
+}
+
+/* Install prompt styling */
+.install-prompt {
+  margin-top: 20px;
+  text-align: center;
+  animation: fadeInUp 0.6s ease-out 0.6s both;
+}
+
+.install-prompt .btn {
+  background: var(--accent);
+  color: #fff;
+  padding: 12px 32px;
+  font-size: 16px;
+  border-radius: 8px;
+}
+
+/* Offline indicator */
+.offline-badge {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  background: var(--surface-2);
+  color: var(--text-dim);
+  font-size: 10px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  z-index: 300;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+body.is-offline .offline-badge {
+  opacity: 1;
+}
+
+/* Smooth scrolling for tablets list */
+.tablet-list-wrap {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent double-tap zoom on interactive elements */
+.btn, .filter-chip, .tablet-item, .token {
+  touch-action: manipulation;
+}
+
+/* Loading state for chunks */
+.chunk-loading {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-dim);
+}
+
+.chunk-loading .spinner {
+  margin: 0 auto 12px;
+}
