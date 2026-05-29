@@ -5,7 +5,7 @@
     "sources": {
       "manual_translation": "Manually translated in puzrish-dagan-vault/Ga maar vertalen/",
       "cdli": "CDLI transliteration + philological consensus",
-      "edge_case": "Documented edge case from CLAUDE.md — known-hard patterns"
+      "edge_case": "Documented edge case from project notes — known-hard patterns"
     },
     "fields_tested": [
       "transaction_type",

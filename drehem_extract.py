@@ -968,7 +968,7 @@ def extract_persons(lines: list[str]) -> list[Person]:
                 title = extract_title_from_line(name)
                 if title:
                     name = name[:name.index(title)].strip()
-                if name and not any(name.startswith(kw) for kw in ["ki ", "iti", "mu ", "bala"]):
+                if name and not any(name.startswith(kw) for kw in ["ki ", "iti", "mu ", "bala", "u4 "]):
                     persons.append(Person(name=name, role="source", title=title))
 
         # bala PN ensi2 → official providing animals from rotating bala office
@@ -1359,17 +1359,85 @@ def extract_destination(lines: list[str]) -> tuple[str, str]:
     """
     Extract destination and its category.
     Returns (raw_destination, category).
+
+    Handles compound destinations like ``e2-udu-niga-sze3`` by greedily
+    matching the longest known DESTINATION_CATEGORIES key first, then
+    falling back to the last hyphenated segment before ``-sze3``.
+
+    Filters out false positives:
+    - Animal terms and qualifiers (niga, u8, udu, ab2, etc.)
+    - Deity names (already captured as divine_recipients)
+    - Year-name elements (asz = "one" in year formulae)
+    - ``mu X-sze3`` patterns (purpose "for X", not destination)
     """
+    # Build exclusion set: animal terms, qualifiers, known deities, and
+    # other tokens that should never be treated as destinations.
+    _dest_exclude = set()
+    _dest_exclude.update(ANIMAL_TERMS.keys())
+    _dest_exclude.update(ANIMAL_QUALIFIERS.keys())
+    _dest_exclude.update(KNOWN_DEITIES)
+    # Common false positives that are not destinations
+    _dest_exclude.update({
+        "asz",           # numeral "one" in year names
+        "gesz",          # numeral (×60) or wood
+        "kur",           # mountain / foreign land (too generic alone)
+        "ki",            # place (structural marker, not a destination)
+        # Note: bare "e2-sze3" (= "to the house") is rare (3×) but legitimate
+        "mar-tu",        # Amorite (ethnic term, not a destination)
+        "kur mar-tu",    # legacy exclusion
+        "an-na",         # genitive of An (sky god) — deity context, not a destination
+        "an",            # sky / the god An — too ambiguous alone
+        "-ra-ne",        # grammatical suffix, not a destination
+    })
+
     for line in lines:
         cleaned = strip_atf_damage(line)
-        dest_match = re.search(r"([\w{}-]+)-sze3", cleaned)
-        if dest_match:
-            dest = dest_match.group(1)
-            if dest not in ["kur mar-tu"]:
-                category = DESTINATION_CATEGORIES.get(dest, "")
-                return dest, category
+        cleaned_lower = cleaned.lower()
 
-        # "sza3 PLACE" = "in PLACE" (location marker)
+        # Skip year-name lines — "mu ... asz-sze3 ..." etc.
+        if cleaned_lower.lstrip().startswith("mu ") and not cleaned_lower.lstrip().startswith("mu-"):
+            # Year-name lines often contain asz-sze3, which is not a destination.
+            # But "mu-kux(DU)" is a transaction verb, not a year name.
+            continue
+
+        # --- Strategy 1: Try to match a known DESTINATION_CATEGORIES key + -sze3 ---
+        # Sort by length descending so "e2-udu-niga" beats "niga"
+        for known_dest in sorted(DESTINATION_CATEGORIES.keys(), key=len, reverse=True):
+            if f"{known_dest}-sze3" in cleaned_lower:
+                return known_dest, DESTINATION_CATEGORIES[known_dest]
+
+        # --- Strategy 2: Greedy compound match ---
+        # Capture everything before -sze3 that forms a compound (e.g. "e2 lu2-{d}nin-szubur szabra an-na-sze3")
+        # Use a wider regex to capture multi-word phrases ending in -sze3
+        sze3_match = re.search(r"((?:[\w{}\[\]#|]+[\s-])*[\w{}\[\]#|]+)-sze3", cleaned)
+        if sze3_match:
+            full_dest = sze3_match.group(1).strip()
+            # Extract the immediate token before -sze3 (the simple regex match)
+            simple_match = re.search(r"([\w{}-]+)-sze3", cleaned)
+            simple_dest = simple_match.group(1) if simple_match else full_dest
+
+            # Skip "mu X-sze3" purpose patterns (e.g. "mu u8-sze3" = "for ewes")
+            before_dest = cleaned[:sze3_match.start()].rstrip()
+            if before_dest.endswith("mu"):
+                continue
+
+            # Skip if the simple token is an excluded term
+            if simple_dest.lower() in _dest_exclude:
+                # But check if there's a compound destination starting with e2
+                if full_dest.lower().startswith("e2"):
+                    # Compound temple/house destination
+                    category = DESTINATION_CATEGORIES.get(full_dest.lower(), "temple/house")
+                    return full_dest, category
+                continue
+
+            # Skip if simple token is a deity (avoids double-counting with divine_recipients)
+            if any(simple_dest.lower().startswith(d) for d in KNOWN_DEITIES):
+                continue
+
+            category = DESTINATION_CATEGORIES.get(simple_dest.lower(), "")
+            return simple_dest, category
+
+        # --- Strategy 3: "sza3 PLACE" = "in PLACE" (location marker) ---
         sza3_match = re.search(r"sza3\s+([\w{}-]+)", cleaned)
         if sza3_match:
             place = sza3_match.group(1).strip()
@@ -1377,11 +1445,10 @@ def extract_destination(lines: list[str]) -> tuple[str, str]:
             if category:
                 return f"sza3 {place}", category
 
-        # "DEST ba-an-kux" = "brought into DEST" (palace delivery etc.)
+        # --- Strategy 4: "DEST ba-an-kux" = "brought into DEST" ---
         kux_match = re.search(r"([\w{}-]+)\s+ba-an-kux", cleaned)
         if kux_match:
             dest = kux_match.group(1).strip()
-            # Strip common suffixes like -la
             dest_base = re.sub(r"-la$", "", dest)
             category = DESTINATION_CATEGORIES.get(dest, "") or DESTINATION_CATEGORIES.get(dest_base, "")
             if category:

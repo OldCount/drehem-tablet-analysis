@@ -6,7 +6,7 @@ Tests the extraction pipeline against hand-verified ground truth.
 
 Three test suites:
   1. GOLD STANDARD  — manually translated tablets from the Obsidian vault
-  2. EDGE CASES     — documented difficult patterns from CLAUDE.md
+  2. EDGE CASES     — documented difficult patterns from the project notes
   3. REGRESSION     — 100 high-confidence corpus tablets (catches silent regressions)
 
 Usage:

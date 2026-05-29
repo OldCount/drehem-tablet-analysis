@@ -226,6 +226,7 @@ tablet_a,tablet_b,designation_a,designation_b,ruler,regnal_year,month,day,total_
 115440,499217,"MVN 08, 049",01.IS.67,Amar-Suen,4,9,15,3,transfer,expenditure,1,0,date|quantity|source,3
 115463,407576,"MVN 08, 072","HSS 68, 605",Amar-Suen,6,11,13,1,transfer,transfer,1,0,date|quantity|source,3
 115985,320671,"MVN 10, 218","Nisaba 08, 227",Amar-Suen,6,10,12,8,receipt,receipt,0,1,date|quantity|receiver,3
+116190,131565,"MVN 11, 177","TCL 02, 4686",Amar-Suen,3,6,2,31,transfer,transfer,0,1,date|quantity|receiver,3
 117156,126454,"MVN 13, 384","PDT 2, 1119",Šū-Suen,1,12,10,10,transfer,expenditure,1,0,date|quantity|source,3
 117172,201107,"MVN 13, 400","Princeton 2, 109",Šū-Suen,1,5,25,3,expenditure,expenditure,1,0,date|quantity|source,3
 118392,123325,"MVN 15, 112","OIP 115, 307",Šulgi,46,4,13,1,receipt,receipt,0,1,date|quantity|receiver,3

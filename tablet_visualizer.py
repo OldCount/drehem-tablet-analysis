@@ -266,6 +266,79 @@ DESTINATION_TERMS = {
 }
 
 DEITY_PREFIX = "{d}"
+
+# Theophoric prefixes: personal names starting with these + {d}DN are NOT deities
+# e.g. ur-{d}namma, lu2-{d}nanna, puzur4-{d}en-lil2
+THEOPHORIC_PREFIXES = (
+    "ur-", "lu2-", "geme2-", "arad2-", "szu-",
+    "puzur4-", "nu-ur2-", "dingir-", "a-hu-", "dan-",
+    "igi-", "ib-ni-", "a-ba-", "ku3-", "kal-",
+    "ma-num2-ki-",
+)
+
+# Deified king stems: names starting with {d} that are kings, not gods
+# e.g. {d}szul-gi-iri-mu, {d}amar-{d}suen, {d}szu-{d}suen
+DEIFIED_KING_STEMS = (
+    "{d}szul-gi", "{d}amar-", "{d}szu-{d}suen",
+    "{d}nanna-ma-an-si", "{d}suen-",
+    "{d}ur-{d}namma",
+)
+
+# Known deities (mirrors KNOWN_DEITIES from drehem_extract.py)
+KNOWN_DEITIES_VIS = {
+    "{d}en-lil2", "{d}nin-lil2", "{d}nanna", "{d}inanna",
+    "{d}utu", "{d}nusku", "{d}nin-urta", "{d}nin-gir2-su",
+    "{d}ba-ba6", "{d}szara2", "{d}nin-sun2", "{d}nin-gal",
+    "{d}da-gan", "{d}nin-tin-ug5-ga", "{d}nansze",
+    "{d}iszkur", "{d}nin-a-zu", "{d}nin-hur-sag",
+    "{d}be-la-at-suh-ner", "{d}be-la-at-dar-ra-ba-an",
+    "an-nu-ni-tum", "{d}ul-ma-szi-tum", "{d}na-na-a",
+    "{d}ha-ia3", "{d}me-ki-gal2",
+    "{d}al-la-tum", "{d}szu-zi-an-na",
+    "{d}nin-isin2-na", "{d}nin-isin2{si}-na",
+    "{d}pa-bil3-sag",
+    "{d}isztar", "{d}nin-e2-gal",
+    "{d}szara2-kam",
+}
+
+
+def _is_theophoric_name(token: str) -> bool:
+    """Check if a {d}-containing token is a theophoric personal name, not a standalone deity.
+
+    Returns True if the token is a personal name (should NOT be classified as deity).
+    Mirrors _is_standalone_deity() logic from drehem_extract.py.
+    """
+    t = token.lower().replace("[", "").replace("]", "").replace("#", "").replace("?", "")
+
+    # 1) Theophoric prefix: ur-{d}namma, lu2-{d}nanna, puzur4-{d}en-lil2
+    for prefix in THEOPHORIC_PREFIXES:
+        if t.startswith(prefix) and DEITY_PREFIX in t[len(prefix):]:
+            return True
+
+    # 2) Deified king stems: {d}szul-gi-iri-mu, {d}amar-{d}suen, {d}szu-{d}suen
+    for stem in DEIFIED_KING_STEMS:
+        if t.startswith(stem):
+            return True
+
+    # 3) "en {d}DN" pattern (high priest/priestess title, not a deity)
+    if t.startswith("en ") and DEITY_PREFIX in t:
+        return True
+
+    # 4) Token has {d} but also has a hyphenated element BEFORE {d} that isn't
+    #    a known temple/festival prefix (e2-, ezem-, sza3-)
+    d_idx = t.find(DEITY_PREFIX)
+    if d_idx > 0:
+        before = t[:d_idx]
+        # Temple/festival contexts are legitimate deity references
+        if before.endswith(("e2-", "ezem-", "sza3-")):
+            return False
+        # Anything else hyphenated before {d} is likely theophoric
+        if before.endswith("-"):
+            return True
+
+    return False
+
+
 ALL_OFFICIALS = set(k.lower() for k in OFFICIALS_TO_OFFICE)
 
 QUALIFIERS = {
@@ -684,20 +757,40 @@ def annotate_tablet(tablet_id, transliteration, date_of_origin=""):
                 detail = STRUCTURAL_KEYWORDS[token_clean]
 
             elif DEITY_PREFIX in token:
-                # First check if it's actually a known personal name that happens to be theophoric
+                # Step 1: ORACC dictionary says it's a personal name
                 oracc = _oracc_lookup(token_clean)
                 if oracc and oracc.get("pos") == "PN":
                     role = "person"
                     detail = oracc.get("canonical", token_clean)
+                # Step 2: Year-name context (mu {d}szu-{d}suen ...)
                 elif cleaned_lower.startswith("mu ") and any(
                     t.get("role") == "structural_keyword" and t.get("detail") == "year_marker"
                     for t in annotated_tokens
                 ):
                     role = "year_text"
                     detail = "year name element"
-                else:
+                # Step 3: Theophoric personal name (ur-{d}namma, {d}szul-gi-iri-mu, etc.)
+                elif _is_theophoric_name(token_clean):
+                    role = "person"
+                    detail = "theophoric personal name"
+                # Step 4: Known deity from the authoritative list
+                elif token_clean.lower() in KNOWN_DEITIES_VIS or any(
+                    token_clean.lower().startswith(d) for d in KNOWN_DEITIES_VIS
+                ):
                     role = "deity"
                     detail = "divine name"
+                # Step 5: Unknown {d}-prefixed token — classify as deity if it starts
+                # with {d} directly (bare divine name), person otherwise
+                elif token_clean.lower().startswith(DEITY_PREFIX):
+                    # Starts with {d} but not in known list and not theophoric —
+                    # likely a lesser-known deity or divine element
+                    role = "deity"
+                    detail = "divine name (unverified)"
+                else:
+                    # Contains {d} but doesn't start with it and isn't theophoric —
+                    # likely a compound personal name we missed
+                    role = "person"
+                    detail = "possible theophoric name"
 
             elif token_clean in MEASURE_TERMS:
                 if token_clean == "ga" and any(a.animal in cleaned_lower for a in result.animals):
@@ -738,23 +831,32 @@ def annotate_tablet(tablet_id, transliteration, date_of_origin=""):
                 detail = "broken/illegible"
 
             if role == "unknown":
-                # ORACC dictionary fallback: recognize personal/geographic/divine names
-                oracc = _oracc_lookup(token_clean)
-                if oracc and oracc.get("pos") == "PN":
-                    role = "person"
-                    detail = oracc.get("canonical", token_clean)
-                elif oracc and oracc.get("pos") == "DN":
-                    role = "deity"
-                    detail = oracc.get("canonical", token_clean)
-                elif oracc and oracc.get("pos") in ("GN", "SN"):
-                    role = "structural_keyword"
-                    detail = f"place: {oracc.get('canonical', token_clean)}"
+                # First check the ORACC glossary for common Sumerian words — these
+                # should never be overridden by PN/DN lookups from the name dictionary.
+                # Words like e2 ("house"), lugal ("king"), ki ("place") have rare PN
+                # attestations that create false positives.
+                glossary_lookup = _load_oracc_glossary()
+                if token_clean in glossary_lookup:
+                    entry = glossary_lookup[token_clean]
+                    role = "glossary_term"
+                    detail = entry.get("meaning", "known term")
+                elif token_clean in TRANSLATIONS:
+                    # Known Sumerian vocabulary from our translation table
+                    role = "glossary_term"
+                    en_t, _ = TRANSLATIONS[token_clean]
+                    detail = en_t
                 else:
-                    glossary_lookup = _load_oracc_glossary()
-                    if token_clean in glossary_lookup:
-                        entry = glossary_lookup[token_clean]
-                        role = "glossary_term"
-                        detail = entry.get("meaning", "known term")
+                    # ORACC dictionary fallback: recognize personal/geographic/divine names
+                    oracc = _oracc_lookup(token_clean)
+                    if oracc and oracc.get("pos") == "PN":
+                        role = "person"
+                        detail = oracc.get("canonical", token_clean)
+                    elif oracc and oracc.get("pos") == "DN":
+                        role = "deity"
+                        detail = oracc.get("canonical", token_clean)
+                    elif oracc and oracc.get("pos") in ("GN", "SN"):
+                        role = "structural_keyword"
+                        detail = f"place: {oracc.get('canonical', token_clean)}"
                     else:
                         role = "text"
 
