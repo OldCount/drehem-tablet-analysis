@@ -1629,10 +1629,17 @@ def extract_divine_recipients(
         if _is_year_name_continuation(cleaned):
             continue
 
+        # KNOWN_DEITIES is a set, so iterating it directly would append
+        # deities in an order that varies per Python process (hash
+        # randomization). Sort matches by their position in the line
+        # instead: deterministic, and it preserves the tablet's own order.
+        found_on_line = []
         for deity in KNOWN_DEITIES:
             if deity in cleaned and deity not in person_names:
                 if _is_standalone_deity(deity, cleaned):
-                    recipients.append(deity)
+                    found_on_line.append((cleaned.index(deity), deity))
+        for _, deity in sorted(found_on_line):
+            recipients.append(deity)
 
     return list(dict.fromkeys(recipients))
 
