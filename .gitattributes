@@ -1,0 +1,6 @@
+# Normalize line endings across macOS/Windows checkouts.
+* text=auto
+
+# Shell scripts must keep LF: bash on macOS and Git Bash choke on CRLF.
+*.sh text eol=lf
+*.command text eol=lf
