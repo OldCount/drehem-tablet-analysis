@@ -116,16 +116,19 @@ Month  Enlil  Ninlil  Inanna  Nanna  Ninurta   Utu   Nusku  Ninsun
 |   - Generic D | 378 | 3.8% |
 |   - Nippur/Ur | 92 | 0.9% |
 |   - Royal Court | 44 | 0.4% |
-| Shepherds Office (S) total | 962 | 9.8% |
+| Shepherds Office (S) total | 955 | 9.7% |
 |   - Lu-Ningirsu family | 545 | 5.5% |
 |   - Generic S | 237 | 2.4% |
 |   - Enlila family | 173 | 1.8% |
 | Dead Animals Office (X) | 607 | 6.2% |
 |   - Kitchen | 575 | 5.8% |
 |   - Hides | 32 | 0.3% |
+| Samengestelde labels (meerdere kantoren, "; ") | 104 | 1.1% |
 
 **Total assigned: 9,848 / 16,848 (58.5%)**
 The 41.5% unassigned tablets likely contain officials not in our mapping or are too damaged for official identification.
+
+> **Correctie 10-06-2026:** de oorspronkelijke S-totaalrij vermeldde 962 (9,8%), een optelfout: de eigen subrijen tellen op tot 545+237+173 = 955 (9,7%). Bovendien liet de tabel de 104 tabletten met samengestelde kantoorlabels buiten de vier groepen, waardoor de kolom tot 99% optelde; de rij hierboven maakt dat expliciet. De scriptie (v6, tabel 2) gebruikt een telling die alle 9.848 tabletten toewijst via de eerste kantoorprefix in het label: C 5.132 (52,1%), D 3.148 (32,0%), S 960 (9,7%), X 608 (6,2%). Herleiding en reproductiecode: `logs/2026-06-10_tabel2_urnigar_herkomst.md`.
 
 ### 2e. Destination Categories
 

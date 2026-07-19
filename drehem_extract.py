@@ -12,6 +12,7 @@ Parses ATF-format transliterations to identify:
 
 import re
 import csv
+import json
 from pathlib import Path
 from dataclasses import dataclass, field
 
@@ -24,9 +25,7 @@ except ImportError:
     _HAS_NAME_DICT = False
 
 
-# ---------------------------------------------------------------------------
-# Constants: known terms from Puzrish-Dagan administrative corpus
-# ---------------------------------------------------------------------------
+
 
 TRANSACTION_PATTERNS = {
     "szu ba-ti":   "to accept",
@@ -205,6 +204,85 @@ DESTINATION_CATEGORIES = {
     "tummal{ki}":       "sacred-site",  # Tummal
     "tummal":           "sacred-site",
 }
+
+# ---------------------------------------------------------------------------
+# Deity animal allocation: year-name filtering and sacred places
+# ---------------------------------------------------------------------------
+
+# Verbal forms that mark a line as (part of) a year name even when it does not
+# start with "mu". Year formulae frequently wrap onto a following line
+# ("mu us2-sa e2 {d}szara2 / umma{ki}-ka mu-du3"), where the deity or temple
+# is the object of a building/installation verb, not a recipient.
+YEAR_NAME_VERBS = {
+    "mu-du3", "mu-ne-du3", "mu-na-du3", "ba-du3", "ba-dim2", "mu-dim2",
+    "in-dim2", "in-dim", "ba-hun", "i3-pa3", "ba-an-ku4", "ba-an-ku",
+    "mu-un-du3", "bi2-in-du3", "ba-ab-du7", "mu-ne-dim2", "mu-na-dim2",
+    "ba-hul", "mu-dab5", "ba-szi-in-gi4",
+}
+
+# Cultic installations that receive animals in their own right (they close an
+# attribution block). A "{d}..." value folds the place's animals into that
+# deity's account; an empty value keeps the place as its own recipient key in
+# place_animals, so the attribution stays visible and philologically revisable.
+SACRED_PLACES = {
+    # shrine in the Ekur complex at Nippur (P115914: "sza3 e2 {d}en-lil2-la2");
+    # NOT Hursag-kalama at Kiš (that spelling, hur-sag-kalam-ma, occurs once)
+    "hur-sag-ga-lam-ma": "",
+    "du6-ku3":           "",   # sacred mound (Nippur), no single proprietary deity
+    "e2-uz-ga":          "",   # royal uzga shrine
+    "e2-u4-7(disz)":     "",   # eš3-eš3 installation of the 7th day
+    "e2-u4-1(u) 5(disz)": "",  # eš3-eš3 installation of the 15th day
+    "ki-a-nag":          "",   # libation place of the (royal) dead
+    "{d}gu-za {d}en-lil2-la2": "",  # deified throne of Enlil (offerings, not year name)
+    "gu-za {d}en-lil2-la2":    "",
+    "gu-za {d}en-lil2":  "",
+    "e2-muhaldim":       "",   # kitchen (szu-gid2 flow)
+    "szu-gid2":          "",   # szu-gid2 offerings without explicit kitchen
+}
+_SORTED_SACRED_PLACES = sorted(SACRED_PLACES, key=len, reverse=True)
+
+# "ka2 ..." — offerings at a gate (liminal rites: ka2 ge6-par4, ka2 esz3,
+# ka2 na-ra-am-{d}suen). The whole trailing phrase becomes the place key.
+KA2_PHRASE_RE = re.compile(r"(?:^|\s)(ka2(?:\s+[\w{}'@.|-]+)*)\s*$")
+
+# Deified royal names receiving offerings (dead-king cult and reigning king).
+# Not in KNOWN_DEITIES: attestation semantics stay unchanged; these appear
+# only as allocation keys in deity_animals.
+DEIFIED_ROYALS = {
+    "{d}szul-gi", "{d}amar-{d}suen", "{d}szu-{d}suen", "{d}szu-{d}EN.ZU",
+    "{d}i-bi2-{d}suen", "{d}ur-{d}namma",
+}
+
+# Deities and divine objects seen as recipients but missing from the ORACC
+# DN list (corpus survey of unmatched {d}-tokens on animal lines; the
+# remainder are theophoric personal names and stay excluded).
+EXTRA_DEITY_RECIPIENTS = {
+    "{d}dumu-zi", "{d}urasz",
+    "{d}gu-za",            # deified throne (unspecified)
+    "{d}lamma", "{d}lamma-lugal", "{d}lamma-igi-du",   # protective deities
+    "{d}al-la-gu-la",
+    "{d}i7-lu2-ru-gu2",    # divine river ordeal
+    "{d}nin-nibru",        # spouse of Ninurta
+    "{d}sza-u18-sza",      # Šauška
+    "{d}nin-mar",          # Ninmar(ki); {ki} is stripped before lookup
+    "{d}nin-giri16-da",    # Ningirida, spouse of Ninazu
+}
+
+# {d}-token in ATF, allowing internal determinatives ({d}szu-{d}suen,
+# {d}lugal-banda3{da}, {d}nin-isin2{si}-na).
+DEITY_TOKEN_RE = re.compile(r"\{d\}(?:[\w@'.|+-]|\{[a-z0-9]+\})+")
+
+# Case suffixes a recipient token may carry. Genitives (-la2, -ka) are
+# deliberately absent: "{d}en-lil2-la2" is "of Enlil" (or the PN Enlilla),
+# not the god as recipient.
+ALLOC_CASE_SUFFIXES = ("-sze3", "-ra", "-ke4", "-kam")
+
+# "(sza3) e2 {d}DN(-la2/-ka)" — (in) the temple of DN. Offerings to or in a
+# deity's temple count toward that deity's cult.
+TEMPLE_OF_DEITY_RE = re.compile(r"(?:^|\s)(?:sza3\s+)?e2\s+(\{d\}[\w@'|.-]+)")
+
+# Case/genitive endings stripped to reduce a temple's deity to its base name.
+GENITIVE_ENDINGS = ("-la2", "-ka", "-ke4", "-sze3", "-ta", "-kam", "-ma")
 
 # Bala: rotating administrative office delivering animals to central stockyard.
 BALA_PATTERN = re.compile(
@@ -538,6 +616,9 @@ class TabletExtraction:
     has_sza3_bi_ta: bool = False      # True if sza3-bi-ta sub-disbursement structure
     month: str = ""
     month_number: int = 0
+    # >1 = period account ("iti X-ta iti Y-sze3", "iti N-kam"): the animals
+    # cover several months, so the tablet's date is useless for seasonality.
+    month_span: int = 1
     day: str = ""
     year: str = ""
     ruler: str = ""
@@ -545,6 +626,22 @@ class TabletExtraction:
     destination: str = ""
     destination_category: str = ""
     divine_recipients: list[str] = field(default_factory=list)
+    # Animals attributed to divine recipients ("animal, animal, deity" blocks
+    # and same-line entries); certain = undamaged readings only. place_animals
+    # holds blocks closed by recognized cultic installations (SACRED_PLACES).
+    deity_animals: dict[str, int] = field(default_factory=dict)
+    deity_animals_certain: dict[str, int] = field(default_factory=dict)
+    # niga (fattened) animals among certain, all regimes — for the per-deity
+    # quality measure without the every-deity-gets-every-animal double count.
+    deity_animals_niga: dict[str, int] = field(default_factory=dict)
+    # occasional / festival offerings only (excludes standing provisions),
+    # the regime that should track the cult calendar.
+    deity_offerings: dict[str, int] = field(default_factory=dict)
+    deity_offerings_niga: dict[str, int] = field(default_factory=dict)
+    # standing provisions (sa2-du11 / directional transfers), keyed by deity
+    # plus local-cult epithet ("{d}inanna unu{ki}") where present.
+    deity_provisions: dict[str, int] = field(default_factory=dict)
+    place_animals: dict[str, int] = field(default_factory=dict)
     source_office: str = ""
     receiver_office: str = ""
     damage: DamageReport = field(default_factory=DamageReport)
@@ -606,11 +703,7 @@ def strip_atf_damage(text: str) -> str:
 
 def has_damage(text: str) -> bool:
     """Check if a line contains ATF damage markers (#, ?, [...])."""
-    if "#" in text or "?" in text:
-        return True
-    if re.search(r"\[", text):
-        return True
-    return False
+    return "#" in text or "?" in text or "[" in text
 
 
 def assess_damage(transliteration: str) -> DamageReport:
@@ -630,7 +723,7 @@ def assess_damage(transliteration: str) -> DamageReport:
         if not re.match(r"^\d+[\.\']", line):
             continue
 
-        content = re.sub(r"^\d+[\.\'] *", "", line)
+        content = re.sub(r"^\d+'?\.?\s*", "", line)
         if not content:
             continue
 
@@ -715,7 +808,7 @@ def extract_content_lines(transliteration: str) -> list[str]:
             continue
 
         # Strip line number prefix
-        content = re.sub(r"^\d+[\.']\ *", "", line)
+        content = re.sub(r"^\d+'?\.?\s*", "", line)
         if content:
             lines.append(content)
 
@@ -763,18 +856,11 @@ def extract_transaction_type(lines: list[str], transliteration: str = "") -> str
 
     # Secondary patterns: document types that don't use the standard keywords
     full_text = " ".join(strip_atf_damage(l) for l in lines)
-    if "sza3-bi-ta" in full_text:
-        return "sub_disbursement"
-    if "zi-ga" in full_text:
-        return "expenditure"
-    if "sa2-du11" in full_text:
-        return "regular_offering"
-    if "nig2-ka9" in full_text:
-        return "running_account"
-    if "la2-ia3" in full_text:
-        return "deficit_account"
-    if "u3-tu-da" in full_text:
-        return "birth_record"
+    for marker, tx_type in (("sza3-bi-ta", "sub_disbursement"), ("zi-ga", "expenditure"),
+                            ("sa2-du11", "regular_offering"), ("nig2-ka9", "running_account"),
+                            ("la2-ia3", "deficit_account"), ("u3-tu-da", "birth_record")):
+        if marker in full_text:
+            return tx_type
 
     # Check @left edge for zi-ga (expenditure notation placed on tablet edge)
     if transliteration:
@@ -834,6 +920,12 @@ def extract_title_from_line(text: str) -> str:
     return ""
 
 
+def split_title(text: str) -> tuple[str, str]:
+    """(name, title) split: name truncated at the title, or text unchanged."""
+    title = extract_title_from_line(text)
+    return (text[:text.index(title)].strip(), title) if title else (text, title)
+
+
 def extract_persons(lines: list[str]) -> list[Person]:
     """Extract persons and their administrative roles from tablet lines."""
     persons = []
@@ -848,16 +940,14 @@ def extract_persons(lines: list[str]) -> list[Person]:
             name = ki_match.group(1).strip()
             title = extract_title_from_line(cleaned)
             persons.append(Person(name=name, role="source", title=title))
-        elif cleaned.startswith("ki ") and not ki_match:
+        elif cleaned.startswith("ki "):
             # ki PN (without -ta): source when preceded by zi-ga
             prev_cleaned = strip_atf_damage(lines[i - 1]).strip() if i > 0 else ""
             if prev_cleaned == "zi-ga" or "zi-ga" in prev_cleaned:
                 ki_name_match = re.search(r"ki\s+(.+)", cleaned)
                 if ki_name_match:
                     name = ki_name_match.group(1).strip()
-                    title = extract_title_from_line(name)
-                    if title:
-                        name = name[:name.index(title)].strip()
+                    name, title = split_title(name)
                     if name and not any(name.startswith(kw) for kw in ["iti", "mu "]):
                         persons.append(Person(name=name, role="source", title=title))
 
@@ -882,9 +972,7 @@ def extract_persons(lines: list[str]) -> list[Person]:
             name = dab_match.group(1).strip()
             # Strip mu-kux(DU) prefix when both mu-kux and i3-dab5 on same line
             name = re.sub(r"^mu-kux(?:\(DU\))?\s+", "", name)
-            title = extract_title_from_line(name)
-            if title:
-                name = name[:name.index(title)].strip()
+            name, title = split_title(name)
             persons.append(Person(name=name, role="receiver", title=title))
         elif re.match(r"^i3-dab5\s*$", cleaned) and i > 0:
             # i3-dab5 alone on line: receiver is on previous line
@@ -894,9 +982,7 @@ def extract_persons(lines: list[str]) -> list[Person]:
                 "szu ba-ti", "ba-usz2", "ba-ug7",
             ]):
                 name = prev.strip()
-                title = extract_title_from_line(name)
-                if title:
-                    name = name[:name.index(title)].strip()
+                name, title = split_title(name)
                 persons.append(Person(name=name, role="receiver", title=title))
 
         # giri3 PN [TITLE] → intermediary
@@ -914,9 +1000,7 @@ def extract_persons(lines: list[str]) -> list[Person]:
         if maszkim_match:
             name = maszkim_match.group(1).strip()
             # maszkim can follow a title
-            title = extract_title_from_line(name)
-            if title:
-                name = name[:name.index(title)].strip()
+            name, title = split_title(name)
             persons.append(Person(name=name, role="commissioner", title=title))
 
         # kiszib3 PN → sealer
@@ -930,12 +1014,9 @@ def extract_persons(lines: list[str]) -> list[Person]:
         mukux_match = re.search(r"mu-kux(?:\(DU\))?\s+(.+)", cleaned)
         if mukux_match:
             name = mukux_match.group(1).strip()
-            if "i3-dab5" in name:
-                pass  # handled by i3-dab5 extraction above
-            elif not any(name.startswith(kw) for kw in ["lugal", "iti", "mu "]):
-                title = extract_title_from_line(name)
-                if title:
-                    name = name[:name.index(title)].strip()
+            # skip when i3-dab5 follows (handled by i3-dab5 extraction above)
+            if "i3-dab5" not in name and not any(name.startswith(kw) for kw in ["lugal", "iti", "mu "]):
+                name, title = split_title(name)
                 persons.append(Person(name=name, role="deliverer", title=title))
         elif re.match(r"^mu-kux(?:\(DU\))?\s*$", cleaned) and i > 0:
             # mu-kux(DU) alone on line: deliverer is on previous line
@@ -945,13 +1026,11 @@ def extract_persons(lines: list[str]) -> list[Person]:
                 "szu ba-ti", "i3-dab5", "ba-usz2", "ba-ug7",
             ]) and not NUMERAL_PATTERN.search(prev):
                 name = prev.strip()
-                title = extract_title_from_line(name)
-                if title:
-                    name = name[:name.index(title)].strip()
+                name, title = split_title(name)
                 if name:
                     persons.append(Person(name=name, role="deliverer", title=title))
 
-        # sza3-bi-ta marks sub-disbursement section (structural marker, not person)
+
 
         # zi-ga PN → expenditure agent (variant of ba-zi)
         # zi-ga bala ensi2 PLACE → bala-tax from governor of PLACE (not a person named "bala")
@@ -964,9 +1043,7 @@ def extract_persons(lines: list[str]) -> list[Person]:
                 persons.append(Person(name=f"governor of {place}", role="source", title="ensi2"))
             else:
                 name = rest
-                title = extract_title_from_line(name)
-                if title:
-                    name = name[:name.index(title)].strip()
+                name, title = split_title(name)
                 if name and not any(name.startswith(kw) for kw in ["ki ", "iti", "mu ", "bala", "u4 "]):
                     persons.append(Person(name=name, role="source", title=title))
 
@@ -1016,22 +1093,19 @@ def extract_persons(lines: list[str]) -> list[Person]:
 # Animal extraction
 # ---------------------------------------------------------------------------
 
-def is_summary_line(line: str) -> bool:
-    """Check if a line is a šu-nigin (total) or nigin2-ba (altogether) summary line."""
-    cleaned = strip_atf_damage(line)
-    return bool(re.search(r"szu-nigin2?|szu-nigin\b|szunigin|nigin2-ba", cleaned))
-
-
 def is_szunigin_line(line: str) -> bool:
     """Check if a line is specifically a šu-nigin (category total), not nigin2-ba."""
-    cleaned = strip_atf_damage(line)
-    return bool(re.search(r"szu-nigin2?|szu-nigin\b|szunigin", cleaned))
+    return bool(re.search(r"szu-nigin2?|szu-nigin\b|szunigin", strip_atf_damage(line)))
 
 
 def is_niginba_line(line: str) -> bool:
     """Check if a line is a nigin2-ba (aggregate altogether) line."""
-    cleaned = strip_atf_damage(line)
-    return bool(re.search(r"nigin2-ba", cleaned))
+    return "nigin2-ba" in strip_atf_damage(line)
+
+
+def is_summary_line(line: str) -> bool:
+    """šu-nigin (total) OR nigin2-ba (altogether) summary line."""
+    return is_szunigin_line(line) or is_niginba_line(line)
 
 
 def find_sza3_bi_ta_split(lines: list[str]) -> int:
@@ -1049,10 +1123,8 @@ def _is_animal_false_positive(animal: str, line: str) -> bool:
     e.g. part of a personal name, place name, or month name.
     """
     # Check the ANIMAL_FALSE_POSITIVE_CONTEXTS dictionary
-    if animal in ANIMAL_FALSE_POSITIVE_CONTEXTS:
-        for context in ANIMAL_FALSE_POSITIVE_CONTEXTS[animal]:
-            if context in line:
-                return True
+    if any(ctx in line for ctx in ANIMAL_FALSE_POSITIVE_CONTEXTS.get(animal, ())):
+        return True
 
     # "az" is very short and appears in many non-animal contexts
     if animal == "az":
@@ -1100,7 +1172,7 @@ def _find_implicit_animals(
 
     # Skip standalone section-header lines: "ANIMAL ba-usz2" / "ANIMAL i3-ti-la"
     # These label the state of preceding animals, not a new animal entry.
-    remaining_after_first = " ".join(words[1:]) if len(words) > 1 else ""
+    remaining_after_first = " ".join(words[1:])
     for marker in SECTION_HEADER_MARKERS:
         if remaining_after_first == marker or cleaned == marker:
             return []
@@ -1119,10 +1191,7 @@ def _find_implicit_animals(
                 if remaining in SECTION_HEADER_MARKERS:
                     return []
 
-                qualifiers = []
-                for qual in ANIMAL_QUALIFIERS:
-                    if qual in remaining_words:
-                        qualifiers.append(qual)
+                qualifiers = [qual for qual in ANIMAL_QUALIFIERS if qual in remaining_words]
                 entries.append(AnimalEntry(
                     count=1,
                     animal=animal,
@@ -1150,7 +1219,20 @@ def extract_animals(lines: list[str]) -> tuple[list[AnimalEntry], bool, bool]:
         summary_indices = []
 
     has_summary = len(summary_indices) > 0
-    has_sza3 = find_sza3_bi_ta_split(lines) >= 0
+    sza3_split = find_sza3_bi_ta_split(lines)
+    has_sza3 = sza3_split >= 0
+
+    # A sza3-bi-ta tablet without summary line lists the same animals twice:
+    # a total section before the marker and a breakdown (or subset) after it.
+    # Count only the more completely counted side; the flag stays True so the
+    # day-corpus filter keeps excluding these collective accounts.
+    if not has_summary and has_sza3:
+        pre_entries, _, _ = extract_animals(lines[:sza3_split])
+        post_entries, _, _ = extract_animals(lines[sza3_split + 1:])
+        pre_total = sum(e.count for e in pre_entries)
+        post_total = sum(e.count for e in post_entries)
+        chosen = pre_entries if pre_total >= post_total else post_entries
+        return chosen, has_summary, True
 
     entries = []
 
@@ -1175,7 +1257,7 @@ def extract_animals(lines: list[str]) -> tuple[list[AnimalEntry], bool, bool]:
                         starts_with_animal = True
                         break
 
-        # Skip pure admin lines (unless they start with an animal term)
+
         if is_admin and not has_nums and not starts_with_animal:
             continue
 
@@ -1183,7 +1265,7 @@ def extract_animals(lines: list[str]) -> tuple[list[AnimalEntry], bool, bool]:
         numeral_damaged = bool(DAMAGED_NUMERAL_PATTERN.search(raw_line))
 
         if has_nums:
-            # Standard extraction: numeral + animal
+
             pos = 0
             while pos < len(cleaned):
                 num_match = NUMERAL_PATTERN.search(cleaned, pos)
@@ -1237,12 +1319,17 @@ def extract_animals(lines: list[str]) -> tuple[list[AnimalEntry], bool, bool]:
                         pos = num_end + len(animal_found) + 1
                         continue
 
-                    qualifiers = []
-                    if carcass_qualifier:
-                        qualifiers.append(carcass_qualifier)
-                    for qual in ANIMAL_QUALIFIERS:
-                        if qual in remaining_words:
-                            qualifiers.append(qual)
+                    # Qualifiers belong to THIS animal, not the next entry on
+                    # the line: stop scanning at the next numeral so "1(disz)
+                    # gu4 2(disz) udu niga" does not tag the gu4 as niga.
+                    qual_cut = len(remaining_words)
+                    for _qi, _w in enumerate(remaining_words):
+                        if NUMERAL_PATTERN.match(_w):
+                            qual_cut = _qi
+                            break
+                    qual_words = remaining_words[:qual_cut]
+
+                    qualifiers = ([carcass_qualifier] if carcass_qualifier else []) + [qual for qual in ANIMAL_QUALIFIERS if qual in qual_words]
 
                     entries.append(AnimalEntry(
                         count=count,
@@ -1258,7 +1345,7 @@ def extract_animals(lines: list[str]) -> tuple[list[AnimalEntry], bool, bool]:
                 else:
                     pos = num_end + 1
         elif not has_summary:
-            # Implicit count=1: line starts with animal term, no numeral
+
             implicit = _find_implicit_animals(line, raw_line, sorted_animals)
             entries.extend(implicit)
 
@@ -1278,12 +1365,9 @@ def extract_animals(lines: list[str]) -> tuple[list[AnimalEntry], bool, bool]:
                     continue
                 if _is_animal_false_positive(animal, after_x):
                     break
-                qualifiers = []
                 remaining = after_x[len(animal):].strip()
                 remaining_words = re.split(r"[\s]+", remaining)
-                for qual in ANIMAL_QUALIFIERS:
-                    if qual in remaining_words:
-                        qualifiers.append(qual)
+                qualifiers = [qual for qual in ANIMAL_QUALIFIERS if qual in remaining_words]
 
                 entries.append(AnimalEntry(
                     count=1,  # placeholder; real value imputed later if possible
@@ -1303,9 +1387,7 @@ def extract_animals(lines: list[str]) -> tuple[list[AnimalEntry], bool, bool]:
 
 def extract_date(lines: list[str]) -> tuple[str, str, str]:
     """Extract month (iti), day (u4), and year (mu). Returns (month, day, year)."""
-    month = ""
-    day = ""
-    year = ""
+    month = day = year = ""
 
     for line in lines:
         cleaned = strip_atf_damage(line)
@@ -1322,36 +1404,64 @@ def extract_date(lines: list[str]) -> tuple[str, str, str]:
 
         # Day: u4 N-kam or u4 N ba-zal  (la2 subtraction handled by parse_numeral,
         # so "u4 3(u) la2 1" correctly yields day 29)
-        day_match = re.search(r"u4\s+([\d()\w\s]+?)(?:-kam|\s+ba-zal|\s+ba-ra-zal)", cleaned)
-        if day_match and not day:
-            day_num = parse_numeral(day_match.group(1))
-            if day_num > 0:
-                day = str(day_num)
-
-        # iti-ta u4 N ba-ra-zal: "of the month, day N has passed" (P123620)
-        iti_ta_match = re.search(r"iti-ta\s+u4\s+([\d()\w\s]+?)\s+ba-ra-zal", cleaned)
-        if iti_ta_match and not day:
-            day_num = parse_numeral(iti_ta_match.group(1))
-            if day_num > 0:
-                day = str(day_num)
+        for pat in (r"u4\s+([\d()\w\s]+?)(?:-kam|\s+ba-zal|\s+ba-ra-zal)",
+                    r"iti-ta\s+u4\s+([\d()\w\s]+?)\s+ba-ra-zal",  # "of the month, day N has passed" (P123620)
+                    r"iti\s+u4\s+([\d()\w\s]+?)ba-zal"):
+            m = re.search(pat, cleaned)
+            if m and not day:
+                day_num = parse_numeral(m.group(1))
+                if day_num > 0:
+                    day = str(day_num)
 
         # Year: mu ... (year name, usually on its own line)
         if re.match(r"^mu\s+", cleaned) and not year:
             year = cleaned
 
-        # Also catch "iti u4 N ba-zal" combined pattern
-        iti_day_match = re.search(r"iti\s+u4\s+([\d()\w\s]+?)ba-zal", cleaned)
-        if iti_day_match and not day:
-            day_num = parse_numeral(iti_day_match.group(1))
-            if day_num > 0:
-                day = str(day_num)
-
     return month, day, year
 
 
-# ---------------------------------------------------------------------------
-# Destination extraction
-# ---------------------------------------------------------------------------
+def extract_month_span(lines: list[str]) -> int:
+    """
+    Detect multi-month period accounts. Returns the number of months covered
+    (1 = a normal single-month tablet).
+
+    Formulae handled:
+      iti MONTH(-ta) ... iti MONTH-sze3   — "from month X to month Y"
+      iti N(disz)-kam                     — "(a period of) N months"
+      iti N(disz) u4 M(disz)-kam          — "N months and M days"
+    """
+    from_month = to_month = ""
+    for line in lines:
+        cleaned = strip_atf_damage(line).strip()
+        if not cleaned.startswith("iti "):
+            continue
+
+        # Explicit month count; must not match the day formula "iti u4 N ba-zal".
+        nkam = re.match(r"^iti\s+((?:\d+\([\w']+\)\s*)+)(?:u4\s+[\d()\w\s]+)?-kam", cleaned)
+        if nkam:
+            n = parse_numeral(nkam.group(1))
+            if n > 1:
+                return n
+            continue
+
+        ta = re.match(r"^iti\s+(.+?)(?:\s+u4\s+.*)?-ta$", cleaned)
+        if ta:
+            from_month = re.sub(r"\s+u4\s+.*$", "", ta.group(1)).strip()
+            continue
+        sze = re.match(r"^iti\s+(?:diri\s+)?(.+?)-sze3$", cleaned)
+        if sze:
+            to_month = sze.group(1).strip()
+
+    if from_month and to_month:
+        m1 = MONTH_NAMES.get(from_month, 0)
+        m2 = MONTH_NAMES.get(to_month, 0)
+        if m1 and m2:
+            return (m2 - m1) % 12 + 1
+        return 2  # span unknown, but certainly more than one month
+    return 1
+
+
+
 
 def extract_destination(lines: list[str]) -> tuple[str, str]:
     """
@@ -1370,10 +1480,7 @@ def extract_destination(lines: list[str]) -> tuple[str, str]:
     """
     # Things that look like destinations but aren't: animals, qualifiers, deities,
     # plus a handful of stubborn false positives.
-    _dest_exclude = set()
-    _dest_exclude.update(ANIMAL_TERMS.keys())
-    _dest_exclude.update(ANIMAL_QUALIFIERS.keys())
-    _dest_exclude.update(KNOWN_DEITIES)
+    _dest_exclude = set(ANIMAL_TERMS) | set(ANIMAL_QUALIFIERS) | set(KNOWN_DEITIES)
     _dest_exclude.update({
         "asz",           # numeral "one" in year names
         "gesz",          # numeral (×60) or wood
@@ -1418,16 +1525,14 @@ def extract_destination(lines: list[str]) -> tuple[str, str]:
             if simple_dest.lower() in _dest_exclude:
                 # Still keep compound house/temple names like "e2-...".
                 if full_dest.lower().startswith("e2"):
-                    category = DESTINATION_CATEGORIES.get(full_dest.lower(), "temple/house")
-                    return full_dest, category
+                    return full_dest, DESTINATION_CATEGORIES.get(full_dest.lower(), "temple/house")
                 continue
 
             # A bare deity is already counted under divine_recipients.
             if any(simple_dest.lower().startswith(d) for d in KNOWN_DEITIES):
                 continue
 
-            category = DESTINATION_CATEGORIES.get(simple_dest.lower(), "")
-            return simple_dest, category
+            return simple_dest, DESTINATION_CATEGORIES.get(simple_dest.lower(), "")
 
         # "sza3 PLACE" = "in PLACE".
         sza3_match = re.search(r"sza3\s+([\w{}-]+)", cleaned)
@@ -1448,9 +1553,7 @@ def extract_destination(lines: list[str]) -> tuple[str, str]:
     return "", ""
 
 
-# ---------------------------------------------------------------------------
-# Divine recipient extraction
-# ---------------------------------------------------------------------------
+
 
 def _is_standalone_deity(deity: str, line: str) -> bool:
     """Check if deity appears standalone, not as part of a personal name (theophoric)."""
@@ -1496,18 +1599,13 @@ def _is_standalone_deity(deity: str, line: str) -> bool:
 
         idx += 1
 
-    return False
-
 
 def extract_divine_recipients(
     lines: list[str],
     extracted_persons: list[Person] | None = None,
 ) -> list[str]:
     """Identify deities appearing as recipients in offering/expenditure texts."""
-    person_names = set()
-    if extracted_persons:
-        for p in extracted_persons:
-            person_names.add(p.name)
+    person_names = {p.name for p in extracted_persons} if extracted_persons else set()
 
     recipients = []
     for line in lines:
@@ -1524,6 +1622,11 @@ def extract_divine_recipients(
         if re.match(r"^(mu|iti)\s+", cleaned):
             continue
 
+        # Skip wrapped year-name lines: "{d}szara2 umma{ki}-ka mu-du3" is the
+        # continuation of "mu us2-sa e2 ..." — the deity is built for, not fed.
+        if _is_year_name_continuation(cleaned):
+            continue
+
         for deity in KNOWN_DEITIES:
             if deity in cleaned and deity not in person_names:
                 if _is_standalone_deity(deity, cleaned):
@@ -1532,9 +1635,476 @@ def extract_divine_recipients(
     return list(dict.fromkeys(recipients))
 
 
-# ---------------------------------------------------------------------------
-# Office classification
-# ---------------------------------------------------------------------------
+def _is_year_name_continuation(cleaned: str) -> bool:
+    """True if the line contains a year-name verb (building, installation,
+    omen selection), marking it as a wrapped year formula."""
+    return any(tok in YEAR_NAME_VERBS for tok in cleaned.split())
+
+
+def _strip_to_known_deity(name: str) -> str:
+    """Reduce a genitive form to a recipient-deity base name.
+    "{d}en-lil2-la2" → "{d}en-lil2"; returns "" when no base matches."""
+    candidate = name
+    extended = _extended_deities()
+    while candidate not in extended:
+        for ending in GENITIVE_ENDINGS:
+            if candidate.endswith(ending):
+                candidate = candidate[: -len(ending)]
+                break
+        else:
+            return ""
+    return candidate
+
+
+_EXTENDED_DEITIES: set[str] | None = None
+
+
+def _extended_deities() -> set[str]:
+    """Recipient deity set for animal allocation: KNOWN_DEITIES plus all
+    ORACC DN entries in ATF form, deified royals, and manual additions.
+    Wider than KNOWN_DEITIES on purpose — without it, litany lines with a
+    minor deity ("1(disz) masz2 {d}lal3") leak their animals into the next
+    recognized deity's block. Attestation columns keep using KNOWN_DEITIES."""
+    global _EXTENDED_DEITIES
+    if _EXTENDED_DEITIES is None:
+        deities = set(KNOWN_DEITIES) | set(DEIFIED_ROYALS) | set(EXTRA_DEITY_RECIPIENTS)
+        dict_path = Path(__file__).parent / "oracc_name_dictionary.json"
+        if dict_path.exists():
+            with open(dict_path, encoding="utf-8") as f:
+                for name, info in json.load(f).items():
+                    # ASCII filter drops the Unicode-subscript duplicates
+                    if info.get("pos") == "DN" and name.startswith("{d}") and name.isascii():
+                        deities.add(name)
+        # ORACC lists genitive and case-suffixed writings as separate DN
+        # entries ("{d}nin-lil2-la2", "{d}en-lil2-la2-sze3"). Keep only base
+        # forms, so suffixed writings always reduce to the same key. The
+        # membership test runs against the frozen original set: the outcome
+        # must not depend on set iteration order.
+        original = frozenset(deities)
+        for name in original:
+            for ending in GENITIVE_ENDINGS:
+                if name.endswith(ending) and name[: -len(ending)] in original:
+                    deities.discard(name)
+                    break
+        _EXTENDED_DEITIES = deities
+    return _EXTENDED_DEITIES
+
+
+def _deity_recipients_on_line(cleaned: str, person_names: set[str]) -> list[tuple[str, int]]:
+    """[(deity, position)] of deities receiving on this line, in order.
+
+    Token-based against the extended deity set, with temple constructions
+    ("(sza3) e2 {d}DN(-la2)" → DN) and the legacy non-{d} names
+    (an-nu-ni-tum). Excludes "{d}DN-ta" (source), theophoric embeddings
+    (ur-{d}nusku), and matches inside extracted personal names.
+    """
+    found: dict[str, int] = {}
+
+    for match in TEMPLE_OF_DEITY_RE.finditer(cleaned):
+        deity = _strip_to_known_deity(match.group(1))
+        if deity and deity not in found:
+            found[deity] = match.start(1)
+
+    extended = _extended_deities()
+    for match in DEITY_TOKEN_RE.finditer(cleaned):
+        token, idx = match.group(0), match.start()
+        # theophoric prefix: only line start, whitespace, or temple/shrine
+        # compounds (e2-{d}, ezem-{d}, sza3-{d}) may precede
+        before = cleaned[:idx]
+        if before and not before[-1] in (" ", "\t") \
+                and not before.endswith(("e2-", "ezem-", "sza3-")):
+            continue
+        # "en {d}inanna", "nin-dingir {d}suen", "szabra {d}nin-urta": cult
+        # personnel of DN (a human's title), not the deity as recipient.
+        prev_word = before.rstrip().rsplit(None, 1)[-1] if before.strip() else ""
+        if prev_word in ("en", "eresz-dingir", "nin-dingir", "lukur",
+                         "sanga", "gudu4", "iszib", "lu2-mah", "szabra",
+                         "bala"):   # "bala {d}DN-kam ensi2 GN" = rotation formula
+            continue
+        base = token[:-4] if token.endswith("{ki}") else token
+        # Strip case endings iteratively: "{d}nin-lil2-la2-sze3" → "-la2" →
+        # base. The directional genitive "-la2-sze3" marks a real recipient
+        # ("a-ri-a e2 {d}en-lil2 {d}nin-lil2-la2-sze3"); a bare trailing "-la2"
+        # is only stripped when it actually yields a known deity, so temple
+        # names like "e2 {d}en-lil2-la2" are left untouched (Enlil already
+        # matched, the -la2 form is not re-added).
+        changed = True
+        while changed:
+            changed = False
+            for suffix in ALLOC_CASE_SUFFIXES:
+                if base.endswith(suffix):
+                    base = base[: -len(suffix)]
+                    changed = True
+                    break
+            if base not in extended and base.endswith("-la2") \
+                    and base[:-4] in extended:
+                base = base[:-4]
+                changed = True
+        if base in extended and base not in person_names and base not in found \
+                and f"{base}-ta" not in cleaned:
+            found[base] = idx
+
+    for deity in KNOWN_DEITIES:
+        if deity.startswith("{d}"):
+            continue  # handled by the token scan
+        if deity in found or deity not in cleaned or deity in person_names:
+            continue
+        if f"{deity}-ta" in cleaned:
+            continue
+        if _is_standalone_deity(deity, cleaned):
+            found[deity] = cleaned.find(deity)
+
+    return sorted(found.items(), key=lambda kv: kv[1])
+
+
+def _sacred_place_on_line(cleaned: str) -> tuple[str, int, int]:
+    """(place_key, start, end) of the sacred place or ka2-phrase on this
+    line; ("", -1, -1) when absent."""
+    for place in _SORTED_SACRED_PLACES:
+        idx = cleaned.find(place)
+        if idx >= 0:
+            return place, idx, idx + len(place)
+    ka2 = KA2_PHRASE_RE.search(cleaned)
+    if ka2:
+        return ka2.group(1), ka2.start(1), ka2.end(1)
+    return "", -1, -1
+
+
+# Tokens allowed after a line's animal entries without making the line
+# self-contained: qualifiers, commodities/measures, numerals, age ("mu 2"),
+# damage residue, and event qualifiers that do not name a recipient.
+_TAIL_ALLOWED_EXTRA = {
+    "la2", "mu", "x", "n", "diri", "a-ra2",
+    "a2", "u4-te-na", "ge6-ba-a", "gi6-ba-a", "u4-da", "u4-sakar",
+    "nam-erim2", "siskur2",
+    # Animal grade / breed descriptors that may trail an entry without naming
+    # a new recipient: "N(disz)-kam us2" (substitute grade), breeds and sizes.
+    # Keeping the block open here recovers fattened animals that sit inside a
+    # deity's offering list (Nippur god-list tablets).
+    "us2", "saga", "sig5", "gal", "gir", "hur-sag", "lu2-u18-um", "nig2-diri",
+}
+# Tail numeral, optionally an ordinal "-kam" ("1(disz) udu niga 3(disz)-kam").
+_TAIL_NUMERAL_RE = re.compile(r"^(?:\d+|\d+/\d+)?(?:\([\w@'/]+\))?(?:-kam)?$")
+
+
+def _tail_is_clean(cleaned: str) -> bool:
+    """True if every token is an animal term, qualifier, measure, numeral,
+    or neutral residue — i.e. the line names no (unknown) recipient and its
+    animals may extend the pending block. A single unrecognized token makes
+    the line self-contained: its animals belong to that unrecognized
+    recipient and must not leak into the next deity's block."""
+    for tok in cleaned.split():
+        if tok in ANIMAL_TERMS or tok in ANIMAL_QUALIFIERS or tok in MEASURE_TERMS \
+                or tok in CARCASS_MARKERS or tok in _TAIL_ALLOWED_EXTRA:
+            continue
+        if _TAIL_NUMERAL_RE.match(tok):
+            continue
+        return False
+    return True
+
+
+def _is_neutral_line(cleaned: str) -> bool:
+    """Lines that neither consume nor receive: commodity measures between an
+    animal block and its closer ("5(disz) sila3 ga-sze-a"), additions
+    ("diri"), ordinals ("a-ra2 2(disz)-kam"), time-of-day shifts, oath
+    qualifiers, and stacked destinations ("tum-ma-al{ki}-sze3" refined by a
+    later sza3/temple line). The pending block stays open across them."""
+    if cleaned.startswith(("diri", "a-ra2", "a2 ", "nig2-diri")):
+        return True
+    if "nam-erim2" in cleaned or (cleaned.endswith("-sze3") and "..." not in cleaned):
+        return True
+    # pure commodity/measure line (milk, flour, beer — no animals)
+    if all(tok in MEASURE_TERMS or tok in _TAIL_ALLOWED_EXTRA
+           or _TAIL_NUMERAL_RE.match(tok) for tok in cleaned.split()):
+        return True
+    return False
+
+
+def _live_animal_entries(text: str) -> list[AnimalEntry]:
+    """Animal entries on a single line or fragment, minus dead animals
+    (ba-usz2 is carcass flow to the dead-animals office, not an offering)."""
+    entries, _, _ = extract_animals([text])
+    return [e for e in entries if "ba-usz2" not in e.qualifiers]
+
+
+# Geographic-name token (ends in {ki}); used to read a deity's local-cult
+# epithet, e.g. "{d}inanna unu{ki}" → Inanna of Uruk.
+_GN_AFTER_DEITY_RE = re.compile(r"(?:-(?:la2|ka|ke4|ra))?\s+([\w@'.|-]*\{ki\})")
+
+
+def _epithet_after(cleaned: str, deity: str, start: int) -> str:
+    """Geographic epithet directly following the deity reference, e.g.
+    "{d}inanna unu{ki}-sze3" → "unu{ki}". Returns "" when none follows.
+    Separates a deity's provincial cult (Uruk, Dabrum) from the generic name."""
+    after = cleaned[start + len(deity):]
+    m = _GN_AFTER_DEITY_RE.match(after)
+    if not m:
+        return ""
+    gn = m.group(1)
+    for suffix in ("-sze3", "-ta", "-ka"):
+        if gn.endswith(suffix):
+            gn = gn[: -len(suffix)]
+    return gn
+
+
+@dataclass
+class DeityAttribution:
+    """One attribution event: a block of animals assigned to one deity.
+
+    regime distinguishes the two administrative modes that the raw per-month
+    animal count would otherwise blend:
+      "offering"   — occasional / festival offering (tracks the cult calendar)
+      "provision"  — standing provision (sa2-du11) or directional transfer
+                     "to the temple of DN" (e2 DN-sze3); booked in lumps, so
+                     it distorts the monthly signal and is reported apart.
+    """
+    deity: str
+    epithet: str = ""        # local-cult GN ("unu{ki}"), or ""
+    total: int = 0           # all attributed animals (incl. damaged)
+    certain: int = 0         # undamaged readings only
+    niga: int = 0            # niga-qualified (fattened), among certain
+    regime: str = "offering"
+
+
+def _attribution_regime(cleaned: str, deity_start: int, cutoff: int) -> str:
+    """Classify a deity attribution as standing 'provision' or occasional
+    'offering'. Provision when the line carries sa2-du11 (regular delivery)
+    or routes the animals to the deity/temple with a directional -sze3."""
+    if "sa2-du11" in cleaned or "-sze3" in cleaned[deity_start:cutoff]:
+        return "provision"
+    return "offering"
+
+
+def extract_deity_allocations_detailed(
+    lines: list[str],
+    extracted_persons: list[Person] | None = None,
+    trace: list | None = None,
+) -> tuple[list[DeityAttribution], dict[str, int]]:
+    """
+    Attribute animal counts to divine recipients and recognized cultic places,
+    one structured record per attribution event (see DeityAttribution).
+
+    Drehem offering texts use two layouts; both are handled:
+      same line:     "1(disz) sila4 {d}en-lil2"
+      block layout:  animal lines closed by a deity line
+                     ("1(disz) gu4 niga / 1(disz) udu / {d}en-lil2")
+
+    Attribution is conservative: a pending block is only assigned when a deity
+    (or a SACRED_PLACES installation) closes it. Any other closer — person,
+    role line, ba-usz2, u3-tu-da, year name, scribal total, unknown line —
+    discards the block unattributed. Works on the itemized lines, so summary
+    tablets contribute too (their szu-nigin lines are skipped, not the items).
+
+    Returns (attributions, place_total).
+    """
+    person_names = {p.name for p in extracted_persons} if extracted_persons else set()
+
+    records: list[DeityAttribution] = []
+    place_total: dict[str, int] = {}
+    pending: list[AnimalEntry] = []
+
+    # (helper removed; inlined at its single call site below)
+
+    def emit(deity: str, entries: list[AnimalEntry], regime: str, epithet: str) -> None:
+        total = sum(e.count for e in entries)
+        if total <= 0:
+            return
+        records.append(DeityAttribution(
+            deity=deity,
+            epithet=epithet,
+            total=total,
+            certain=sum(e.count for e in entries if not e.damaged),
+            niga=sum(e.count for e in entries if not e.damaged and "niga" in e.qualifiers),
+            regime=regime,
+        ))
+
+    def attribute(deity: str, entries: list[AnimalEntry],
+                  cleaned: str = "", pos: int = 0, cutoff: int = 0) -> None:
+        emit(deity, entries,
+             _attribution_regime(cleaned, pos, cutoff),
+             _epithet_after(cleaned, deity, pos))
+
+    def note(cleaned: str, action: str) -> None:
+        if trace is not None:
+            trace.append((cleaned, action))
+
+    for line in lines:
+        cleaned = strip_atf_damage(line).strip()
+        if not cleaned:
+            continue
+
+        # Structural closers: discard the pending block unattributed.
+        if is_szunigin_line(line) or is_niginba_line(line):
+            note(cleaned, "reset: scribal total")
+            pending = []
+            continue
+        if "sza3-bi-ta" in cleaned:
+            # Gross section precedes the breakdown; never leak across it.
+            note(cleaned, "reset: sza3-bi-ta")
+            pending = []
+            continue
+        stripped = cleaned.lstrip()
+        if stripped.startswith("mu ") and not stripped.startswith("mu-"):
+            # "mu X-sze3" = on behalf of / in place of X. Neutral: the block
+            # stays open for its real recipient, and the substituted-for
+            # animals on this line ("mu ab2 4(disz)-sze3") are never counted.
+            if cleaned.rstrip().endswith("-sze3") \
+                    and not _is_year_name_continuation(cleaned):
+                note(cleaned, "neutral: mu X-sze3 (substitutie/begunstigde)")
+                continue
+            note(cleaned, "reset: jaarnaam")
+            pending = []
+            continue
+        if _is_year_name_continuation(cleaned):
+            note(cleaned, "reset: jaarnaam (vervolgregel)")
+            pending = []
+            continue
+        if re.match(r"^(iti|u4)\s", cleaned):
+            note(cleaned, "reset: datumregel")
+            pending = []
+            continue
+        if "..." in cleaned:
+            note(cleaned, "reset: breuk ([...])")
+            pending = []
+            continue
+        # Dead and newborn animals are stock bookkeeping, not offerings.
+        if "ba-usz2" in cleaned or "u3-tu-da" in cleaned:
+            note(cleaned, "reset: ba-usz2/u3-tu-da (veestand, geen offer)")
+            pending = []
+            continue
+
+        # giri3 = conveyance, never consumption: "1 udu / giri3 PN / {d}X"
+        # carries the block via PN to the deity. A deity named after giri3
+        # is the conveyor's (theophoric) name, not a recipient. The boundary
+        # check keeps giri3-se3-ga (temple personnel) out of this rule.
+        giri3_m = re.search(r"giri3(?:\s|$)", cleaned)
+        giri3_pos = giri3_m.start() if giri3_m else -1
+        if giri3_pos == 0:
+            note(cleaned, "neutral: giri3 (overbrenger)")
+            continue
+
+        # Other role keywords close the block; a deity may still precede the
+        # keyword on the same line ("1(disz) sila4 {d}inanna ARAD2-mu maszkim").
+        role_pos = min((p for p in (
+            cleaned.find("ki "), cleaned.find("kiszib3"), cleaned.find("mu-kux"),
+            cleaned.find("maszkim"), cleaned.find("szu ba-ti"), cleaned.find("i3-dab5"),
+            cleaned.find("ba-zi"), cleaned.find("ba-an-zi"), cleaned.find("zi-ga"),
+        ) if p >= 0), default=-1)
+        cutoff = min((p for p in (role_pos, giri3_pos) if p >= 0), default=len(cleaned))
+
+        place, place_start, place_end = _sacred_place_on_line(cleaned[:cutoff])
+        recipients = [
+            (d, pos) for d, pos in _deity_recipients_on_line(cleaned, person_names)
+            if pos < cutoff and not (place and place_start <= pos < place_end)
+        ]
+
+        if recipients:
+            # raw line keeps damage flags; fall back to the cleaned fragment
+            # only when a role keyword truncates the line
+            line_entries = _live_animal_entries(
+                line if cutoff == len(cleaned) else cleaned[:cutoff])
+            if len(recipients) == 1:
+                deity, pos = recipients[0]
+                ents = pending + line_entries
+                note(cleaned, f"godheid {deity} += {sum(e.count for e in ents)}")
+                attribute(deity, ents, cleaned, pos, cutoff)
+            elif not line_entries:
+                # Joint closer ("{d}en-lil2 {d}nin-lil2"): split the block's
+                # count evenly, remainder to the first-named deities.
+                total = sum(e.count for e in pending)
+                certain = sum(e.count for e in pending if not e.damaged)
+                niga = sum(e.count for e in pending
+                           if not e.damaged and "niga" in e.qualifiers)
+                n = len(recipients)
+                note(cleaned, f"gezamenlijk: {total} gesplitst over {n} godheden")
+                for i, (deity, pos) in enumerate(recipients):
+                    def split(v):
+                        return v // n + (1 if i < v % n else 0)
+                    if split(total) > 0:
+                        records.append(DeityAttribution(
+                            deity=deity,
+                            epithet=_epithet_after(cleaned, deity, pos),
+                            total=split(total), certain=split(certain),
+                            niga=split(niga),
+                            regime=_attribution_regime(cleaned, pos, cutoff)))
+            else:
+                # Several entry+deity pairs on one line: animals belong to the
+                # next deity after them. The pending block joins the first.
+                prev = 0
+                for i, (deity, pos) in enumerate(recipients):
+                    segment_entries = _live_animal_entries(cleaned[prev:pos])
+                    if i == 0:
+                        segment_entries = pending + segment_entries
+                    note(cleaned, f"segment: {deity} += {sum(e.count for e in segment_entries)}")
+                    attribute(deity, segment_entries, cleaned, pos, cutoff)
+                    prev = pos + len(deity)
+            pending = []
+            continue
+
+        if role_pos >= 0:
+            note(cleaned, "reset: rolregel (ambtenaar)")
+            pending = []
+            continue
+        if giri3_pos > 0:
+            # animals + giri3 clause: in transit, recipient elsewhere
+            note(cleaned, "neutral: dieren + giri3 (in transit)")
+            continue
+
+        if place:
+            entries = pending + _live_animal_entries(
+                line if cutoff == len(cleaned) else cleaned[:cutoff])
+            place_sum = sum(e.count for e in entries)
+            note(cleaned, f"plaats {place} += {place_sum}")
+            if place_sum > 0:
+                place_total[place] = place_total.get(place, 0) + place_sum
+            mapped = SACRED_PLACES.get(place, "")
+            if mapped:
+                emit(mapped, entries, "offering", "")
+            pending = []
+            continue
+
+        line_entries = _live_animal_entries(line)
+        if line_entries:
+            if _tail_is_clean(cleaned):
+                note(cleaned, f"pending += {sum(e.count for e in line_entries)}")
+                pending.extend(line_entries)
+            else:
+                # self-contained entry with an unrecognized recipient
+                # ("1(disz) sila4 guru7") — neither extend nor reset
+                note(cleaned, "zelfstandig: onbekende ontvanger, niet geteld")
+            continue
+
+        if _is_neutral_line(cleaned):
+            note(cleaned, "neutral: maat/diri/a-ra2/bestemming")
+            continue
+
+        # Unknown non-animal line (person, location): treat as a closer so
+        # animals never leak past an unrecognized recipient.
+        note(cleaned, "reset: onbekende afsluiter")
+        pending = []
+
+    return records, place_total
+
+
+def extract_deity_animal_allocations(
+    lines: list[str],
+    extracted_persons: list[Person] | None = None,
+    trace: list | None = None,
+) -> tuple[dict[str, int], dict[str, int], dict[str, int]]:
+    """Aggregate wrapper over extract_deity_allocations_detailed: returns
+    (deity_total, deity_certain, place_total) with offerings and provisions
+    combined, preserving the original three-dict interface."""
+    records, place_total = extract_deity_allocations_detailed(
+        lines, extracted_persons, trace)
+    deity_total: dict[str, int] = {}
+    deity_certain: dict[str, int] = {}
+    for r in records:
+        deity_total[r.deity] = deity_total.get(r.deity, 0) + r.total
+        deity_certain[r.deity] = deity_certain.get(r.deity, 0) + r.certain
+    return deity_total, deity_certain, place_total
+
+
+
 
 def classify_office(persons: list[Person]) -> tuple[str, str]:
     """
@@ -1549,10 +2119,8 @@ def classify_office(persons: list[Person]) -> tuple[str, str]:
     Intermediaries and commissioners are not used for office assignment —
     they supervise but do not own the transaction.
     """
-    source_offices: list[str] = []
-    receiver_offices: list[str] = []
-    seen_source: set[str] = set()
-    seen_receiver: set[str] = set()
+    source_offices: dict[str, None] = {}
+    receiver_offices: dict[str, None] = {}
 
     for person in persons:
         office_info = OFFICIALS_TO_OFFICE.get(person.name)
@@ -1561,20 +2129,14 @@ def classify_office(persons: list[Person]) -> tuple[str, str]:
         _, branch = office_info
 
         if person.role in ("source", "deliverer"):
-            if branch not in seen_source:
-                source_offices.append(branch)
-                seen_source.add(branch)
+            source_offices[branch] = None
         elif person.role in ("receiver", "sealer"):
-            if branch not in seen_receiver:
-                receiver_offices.append(branch)
-                seen_receiver.add(branch)
+            receiver_offices[branch] = None
 
     return "; ".join(source_offices), "; ".join(receiver_offices)
 
 
-# ---------------------------------------------------------------------------
-# ORACC name normalization
-# ---------------------------------------------------------------------------
+
 
 def normalize_persons(persons: list[Person]) -> None:
     """Enrich each Person with ORACC canonical name if available."""
@@ -1606,19 +2168,18 @@ def parse_date_of_origin(date_str: str) -> tuple[str, int, int]:
 
     ruler = parts[0]
 
-    try:
-        regnal_year = int(parts[1])
-    except ValueError:
-        regnal_year = 0
+    def to_int(s: str) -> int:
+        try:
+            return int(s)
+        except ValueError:
+            return 0
+
+    regnal_year = to_int(parts[1])
 
     month_num = 0
     if len(parts) >= 3:
         # Handle intercalary months like "12d"
-        month_str = re.sub(r"[a-zA-Z]", "", parts[2])
-        try:
-            month_num = int(month_str)
-        except ValueError:
-            month_num = 0
+        month_num = to_int(re.sub(r"[a-zA-Z]", "", parts[2]))
 
     return ruler, regnal_year, month_num
 
@@ -1658,9 +2219,8 @@ def apply_imputation(extraction: TabletExtraction) -> None:
     # not individually extracted; imputing within the summary itself is not
     # meaningful, so we only flag completeness.
     if extraction.has_summary_line:
-        if any(a.damaged for a in extraction.animals):
-            extraction.total_animals_status = "incomplete"
-            extraction.total_animals_resolved = 0
+        extraction.total_animals_status = "incomplete"
+        extraction.total_animals_resolved = 0
         return
 
     if len(damaged) != 1:
@@ -1712,7 +2272,7 @@ def _extract_edge_total(transliteration: str) -> int:
             if line.startswith("@") or line.startswith("&"):
                 break
             if re.match(r"^\d+[\.']", line):
-                content = re.sub(r"^\d+[\.']\ *", "", line)
+                content = re.sub(r"^\d+'?\.?\s*", "", line)
                 if content:
                     left_lines.append(content)
 
@@ -1769,8 +2329,26 @@ def extract_tablet(
     result.total_animals_uncertain = sum(a.count for a in result.animals if a.damaged)
     result.edge_total = _extract_edge_total(transliteration)
     result.month, result.day, result.year = extract_date(lines)
+    result.month_span = extract_month_span(lines)
     result.destination, result.destination_category = extract_destination(lines)
     result.divine_recipients = extract_divine_recipients(lines, result.persons)
+    _alloc_records, result.place_animals = extract_deity_allocations_detailed(
+        lines, result.persons)
+    for _r in _alloc_records:
+        result.deity_animals[_r.deity] = result.deity_animals.get(_r.deity, 0) + _r.total
+        result.deity_animals_certain[_r.deity] = \
+            result.deity_animals_certain.get(_r.deity, 0) + _r.certain
+        result.deity_animals_niga[_r.deity] = \
+            result.deity_animals_niga.get(_r.deity, 0) + _r.niga
+        if _r.regime == "offering":
+            result.deity_offerings[_r.deity] = \
+                result.deity_offerings.get(_r.deity, 0) + _r.certain
+            result.deity_offerings_niga[_r.deity] = \
+                result.deity_offerings_niga.get(_r.deity, 0) + _r.niga
+        else:
+            _key = f"{_r.deity} {_r.epithet}".strip()
+            result.deity_provisions[_key] = \
+                result.deity_provisions.get(_key, 0) + _r.certain
     result.source_office, result.receiver_office = classify_office(result.persons)
     result.damage = assess_damage(transliteration)
 
@@ -1803,7 +2381,7 @@ def process_database(
 
         out_fields = [
             "tablet_id", "designation", "date_of_origin",
-            "ruler", "regnal_year", "month_number", "day",
+            "ruler", "regnal_year", "month_number", "month_span", "day",
             "transaction_type",
             "source", "receiver", "intermediary", "commissioner",
             "sealer", "deliverer",
@@ -1817,7 +2395,11 @@ def process_database(
             "imputation_method", "imputation_target",
             "edge_total",
             "has_summary_line", "has_sza3_bi_ta",
-            "divine_recipients", "destination", "destination_category",
+            "divine_recipients",
+            "deity_animals", "deity_animals_certain", "deity_animals_niga",
+            "deity_offerings", "deity_offerings_niga", "deity_provisions",
+            "place_animals",
+            "destination", "destination_category",
             "month_name", "year_name",
             "has_transliteration", "extraction_score",
             "preservation_score", "damaged_signs", "broken_signs",
@@ -1834,35 +2416,24 @@ def process_database(
 
             extraction = extract_tablet(tid, trans, date_of_origin=date_origin)
 
-            # Organize persons by role
+
             persons_by_role = {}
             normalized_by_role = {}
             titles_by_role = {}
             for p in extraction.persons:
-                if p.role not in persons_by_role:
-                    persons_by_role[p.role] = []
-                    normalized_by_role[p.role] = []
-                    titles_by_role[p.role] = []
-                persons_by_role[p.role].append(p.name)
-                normalized_by_role[p.role].append(
-                    p.normalized_name if p.normalized_name else p.name
-                )
+                persons_by_role.setdefault(p.role, []).append(p.name)
+                normalized_by_role.setdefault(p.role, []).append(p.normalized_name or p.name)
                 if p.title:
-                    titles_by_role[p.role].append(p.title)
+                    titles_by_role.setdefault(p.role, []).append(p.title)
 
             # Format animals as compact string: "3×udu-niga, 1×sila4-ga".
             # An imputed entry is rendered as "[imp:7]×animal" so the source
             # of the count remains visible in the CSV.
             animal_parts = []
             for a in extraction.animals:
-                quals = "-".join(a.qualifiers) if a.qualifiers else ""
-                if a.is_imputed:
-                    label = f"[imp:{a.imputed_count}]×{a.animal}"
-                else:
-                    label = f"{a.count}×{a.animal}"
-                if quals:
-                    label += f"-{quals}"
-                animal_parts.append(label)
+                quals = "-".join(a.qualifiers)
+                pfx = f"[imp:{a.imputed_count}]" if a.is_imputed else str(a.count)
+                animal_parts.append(f"{pfx}×{a.animal}" + (f"-{quals}" if quals else ""))
 
             extraction_score = compute_extraction_score(extraction, bool(trans))
 
@@ -1873,6 +2444,7 @@ def process_database(
                 "ruler": extraction.ruler,
                 "regnal_year": extraction.regnal_year or "",
                 "month_number": extraction.month_number or "",
+                "month_span": extraction.month_span,
                 "day": extraction.day,
                 "transaction_type": extraction.transaction_type,
                 "source": "; ".join(persons_by_role.get("source", [])),
@@ -1907,6 +2479,21 @@ def process_database(
                 "has_summary_line": "1" if extraction.has_summary_line else "0",
                 "has_sza3_bi_ta": "1" if extraction.has_sza3_bi_ta else "0",
                 "divine_recipients": "; ".join(extraction.divine_recipients),
+                # Same "count×key" convention as animals_detail.
+                "deity_animals": "; ".join(
+                    f"{c}×{d}" for d, c in extraction.deity_animals.items()),
+                "deity_animals_certain": "; ".join(
+                    f"{c}×{d}" for d, c in extraction.deity_animals_certain.items()),
+                "deity_animals_niga": "; ".join(
+                    f"{c}×{d}" for d, c in extraction.deity_animals_niga.items()),
+                "deity_offerings": "; ".join(
+                    f"{c}×{d}" for d, c in extraction.deity_offerings.items()),
+                "deity_offerings_niga": "; ".join(
+                    f"{c}×{d}" for d, c in extraction.deity_offerings_niga.items()),
+                "deity_provisions": "; ".join(
+                    f"{c}×{d}" for d, c in extraction.deity_provisions.items()),
+                "place_animals": "; ".join(
+                    f"{c}×{p}" for p, c in extraction.place_animals.items()),
                 "destination": extraction.destination,
                 "destination_category": extraction.destination_category,
                 "month_name": extraction.month,
@@ -1937,7 +2524,7 @@ def compute_extraction_score(extraction: TabletExtraction, has_trans: bool) -> s
     if not has_trans:
         return "none"
 
-    # Completeness (0–4 points)
+
     completeness = sum([
         bool(extraction.transaction_type),
         bool(extraction.persons),
@@ -1945,16 +2532,14 @@ def compute_extraction_score(extraction: TabletExtraction, has_trans: bool) -> s
         bool(extraction.month or extraction.year),
     ])
 
-    # Preservation factor (0.0–1.0)
+
     preservation = extraction.damage.preservation
 
     # Penalty for uncertain animal counts
-    uncertain_ratio = 0.0
-    if extraction.total_animals > 0:
-        uncertain_ratio = extraction.total_animals_uncertain / extraction.total_animals
+    uncertain_ratio = (extraction.total_animals_uncertain / extraction.total_animals
+                       if extraction.total_animals > 0 else 0.0)
 
-    # Combined score: completeness weighted by preservation
-    # Max = 4.0 (all fields extracted, perfect preservation)
+
     score = completeness * preservation
 
     # Extra penalty if most animal counts are uncertain
@@ -1970,9 +2555,7 @@ def compute_extraction_score(extraction: TabletExtraction, has_trans: bool) -> s
     return "none"
 
 
-# ---------------------------------------------------------------------------
-# Diagnostic issue detection
-# ---------------------------------------------------------------------------
+
 
 def detect_issues(
     tablet_id: str,
@@ -2034,10 +2617,10 @@ def detect_issues(
         if re.search(r"e2-u4-\d+", cleaned):
             continue
         # Wooden objects: gesz + object name
-        if any(w.startswith("gesz") or w.startswith("{gesz}") for w in all_words):
+        if any(w.startswith(("gesz", "{gesz}")) for w in all_words):
             continue
-        # Geographic qualifiers with no animal
-        if "szimaszgi" in cleaned and not any(a in cleaned for a in SORTED_ANIMAL_TERMS):
+        # Geographic qualifiers (no animal already guaranteed by the line-2670 continue)
+        if "szimaszgi" in cleaned:
             continue
         # -am3 suffix (copula, "it is N"): e.g. "ka-lu 1(gesz2) 3(u)-am3"
         if re.search(r"\d+\([^)]+\)-am3", cleaned):
@@ -2100,10 +2683,11 @@ def detect_issues(
 
     # Person-role markers present but no persons extracted
     if not extraction.persons and lines:
-        has_source = any(re.search(r"ki\s+\S+-ta", strip_atf_damage(l)) for l in lines)
-        has_szu = any("szu ba-ti" in strip_atf_damage(l) for l in lines)
-        has_dab = any("i3-dab5" in strip_atf_damage(l) for l in lines)
-        has_giri = any("giri3 " in strip_atf_damage(l) for l in lines)
+        cl = [strip_atf_damage(l) for l in lines]
+        has_source = any(re.search(r"ki\s+\S+-ta", c) for c in cl)
+        has_szu = any("szu ba-ti" in c for c in cl)
+        has_dab = any("i3-dab5" in c for c in cl)
+        has_giri = any("giri3 " in c for c in cl)
         if has_source or has_szu or has_dab or has_giri:
             issues.append({
                 "type": "missed_persons",
@@ -2120,8 +2704,7 @@ def detect_issues(
                 pass
             else:
                 summary_is_damaged = any(
-                    ("szu-nigin" in strip_atf_damage(l) or "szunigin" in strip_atf_damage(l))
-                    and has_damage(l)
+                    has_damage(l) and ("szu-nigin" in (c := strip_atf_damage(l)) or "szunigin" in c)
                     for l in lines
                 )
                 if not summary_is_damaged:
@@ -2166,8 +2749,6 @@ def _split_names(field: str) -> list[str]:
 
 def _name_overlap(a: list[str], b: list[str]) -> bool:
     """True if the two name lists share at least one token."""
-    if not a or not b:
-        return False
     return bool(set(a) & set(b))
 
 
@@ -2237,9 +2818,7 @@ def find_linked_records(extracted_path: Path, output_path: Path) -> int:
                 # is statistically common in this corpus and not informative.
                 if not (src_match or rcv_match):
                     continue
-                anchors = ["date", "quantity"]
-                if src_match: anchors.append("source")
-                if rcv_match: anchors.append("receiver")
+                anchors = ["date", "quantity"] + ["source"] * src_match + ["receiver"] * rcv_match
                 pairs.append({
                     "tablet_a": a["id"],
                     "tablet_b": b["id"],
