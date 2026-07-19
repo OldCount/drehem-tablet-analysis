@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package with dev extras
+        run: pip install -e ".[dev]"
+      # scripts/ holds thesis one-off analyses and is deliberately out of
+      # lint scope; the package and tests must stay clean.
+      - name: Lint
+        run: ruff check src tests
+      - name: Tests (bundled sample, no network)
+        run: pytest

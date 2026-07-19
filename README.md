@@ -1,5 +1,7 @@
 # Drehem tablet analysis
 
+[![CI](https://github.com/OldCount/drehem-tablet-analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/OldCount/drehem-tablet-analysis/actions/workflows/ci.yml)
+
 A data pipeline that turns ~16,800 cuneiform tablet transliterations from
 Puzriš-Dagan (Drehem, Ur III period, ~2050 BC) into a structured dataset of
 animal transactions: who delivered which animals, who received them, for
