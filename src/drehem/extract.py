@@ -13,8 +13,11 @@ Parses ATF-format transliterations to identify:
 import re
 import csv
 import json
+import logging
 from pathlib import Path
 from dataclasses import dataclass, field
+
+logger = logging.getLogger(__name__)
 
 # ORACC name normalization — auto-loads the dictionary on first use.
 # Run `drehem dict` once to build the dictionary.
@@ -2421,6 +2424,7 @@ def process_database(
         writer.writeheader()
 
         count = 0
+        score_counts: dict[str, int] = {}
         for row in reader:
             trans = row.get("transliteration", "").strip()
             tid = row.get("id_text", "")
@@ -2518,11 +2522,27 @@ def process_database(
                 "broken_signs": extraction.damage.broken_signs,
             })
 
+            score_counts[extraction_score] = score_counts.get(extraction_score, 0) + 1
+            if extraction_score == "low" and trans:
+                logger.debug("P%s (%s): low extraction quality "
+                             "(damaged or unrecognized layout)", tid, designation)
             count += 1
             if limit and count >= limit:
                 break
 
-        print(f"Processed {count} tablets → {output_path}")
+        logger.info("Processed %d tablets -> %s", count, output_path)
+        logger.info("Extraction quality: %s",
+                    ", ".join(f"{k}={v}" for k, v in sorted(score_counts.items(),
+                              key=lambda kv: -kv[1])))
+        low = score_counts.get("low", 0)
+        if low:
+            logger.warning("%d tablets extracted with low quality — they are "
+                           "kept in the output (filter on extraction_score); "
+                           "run with -v to list them", low)
+        no_trans = score_counts.get("none", 0)
+        if no_trans:
+            logger.info("%d tablets have no transliteration in the catalogue "
+                        "(kept in the output, marked has_transliteration=0)", no_trans)
 
 
 def compute_extraction_score(extraction: TabletExtraction, has_trans: bool) -> str:
@@ -2865,7 +2885,7 @@ def find_linked_records(extracted_path: Path, output_path: Path) -> int:
         for p in pairs:
             writer.writerow(p)
 
-    print(f"Found {len(pairs)} linked record pairs → {output_path}")
+    logger.info("Found %d linked record pairs -> %s", len(pairs), output_path)
     return len(pairs)
 
 
@@ -2874,6 +2894,9 @@ def find_linked_records(extracted_path: Path, output_path: Path) -> int:
 # ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO,
+                        format="%(asctime)s %(levelname)-7s %(name)s: %(message)s",
+                        datefmt="%H:%M:%S")
     process_database(
         input_path=config.DATABASE_CSV,
         output_path=config.EXTRACTED_CSV,

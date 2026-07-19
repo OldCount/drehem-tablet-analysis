@@ -10,6 +10,7 @@ Data source: ORACC (http://oracc.org/epsd2/u3adm) — Creative Commons public da
 """
 
 import json
+import logging
 import re
 import ssl
 import subprocess
@@ -20,6 +21,8 @@ from urllib.error import URLError, HTTPError
 from collections import defaultdict
 
 from drehem import config
+
+logger = logging.getLogger(__name__)
 
 
 # ---------------------------------------------------------------------------
@@ -90,13 +93,13 @@ def download_oracc_zip(force: bool = False) -> Path:
     """
     if ZIP_CACHE.exists() and not force:
         size_mb = ZIP_CACHE.stat().st_size / (1024 * 1024)
-        print(f"  Using cached zip: {ZIP_CACHE} ({size_mb:.1f} MB)")
+        logger.info("Using cached zip: %s (%.1f MB)", ZIP_CACHE, size_mb)
         return ZIP_CACHE
 
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
     for url in ORACC_ZIP_URLS:
-        print(f"  Trying: {url}")
+        logger.info("Trying: %s", url)
 
         # Attempt 1: urllib with SSL verification disabled (macOS cert issue)
         try:
@@ -108,10 +111,10 @@ def download_oracc_zip(force: bool = False) -> Path:
                 data = response.read()
                 ZIP_CACHE.write_bytes(data)
                 size_mb = len(data) / (1024 * 1024)
-                print(f"  Downloaded {size_mb:.1f} MB → {ZIP_CACHE}")
+                logger.info("Downloaded %.1f MB -> %s", size_mb, ZIP_CACHE)
                 return ZIP_CACHE
         except (URLError, HTTPError, TimeoutError) as e:
-            print(f"  urllib failed: {e}")
+            logger.warning("urllib failed: %s", e)
 
         # Attempt 2: fall back to curl (handles certs natively on macOS)
         try:
@@ -121,12 +124,12 @@ def download_oracc_zip(force: bool = False) -> Path:
             )
             if result.returncode == 0 and ZIP_CACHE.exists() and ZIP_CACHE.stat().st_size > 1000:
                 size_mb = ZIP_CACHE.stat().st_size / (1024 * 1024)
-                print(f"  Downloaded via curl {size_mb:.1f} MB → {ZIP_CACHE}")
+                logger.info("Downloaded via curl %.1f MB -> %s", size_mb, ZIP_CACHE)
                 return ZIP_CACHE
             else:
-                print(f"  curl failed: {result.stderr.decode()[:200]}")
+                logger.warning("curl failed: %s", result.stderr.decode()[:200])
         except (FileNotFoundError, subprocess.TimeoutExpired) as e:
-            print(f"  curl fallback failed: {e}")
+            logger.warning("curl fallback failed: %s", e)
 
     raise ConnectionError(
         "Could not download ORACC data from any mirror. "
@@ -196,7 +199,7 @@ def build_dictionary(zip_path: Path) -> dict:
     texts_parsed = 0
     tokens_found = 0
 
-    print("  Parsing ORACC JSON files...")
+    logger.info("Parsing ORACC JSON files...")
 
     with zipfile.ZipFile(zip_path, "r") as zf:
         json_files = [
@@ -207,7 +210,7 @@ def build_dictionary(zip_path: Path) -> dict:
         total = len(json_files)
         for i, name in enumerate(json_files):
             if (i + 1) % 2000 == 0 or i == total - 1:
-                print(f"    {i + 1:,} / {total:,} texts processed...")
+                logger.debug("%s / %s texts processed...", f"{i + 1:,}", f"{total:,}")
 
             try:
                 with zf.open(name) as f:
@@ -265,8 +268,8 @@ def build_dictionary(zip_path: Path) -> dict:
             "attestations": best["count"],
         }
 
-    print(f"  Parsed {texts_parsed:,} texts, found {tokens_found:,} name tokens")
-    print(f"  Built dictionary with {len(dictionary):,} unique forms")
+    logger.info("Parsed %s texts, found %s name tokens", f"{texts_parsed:,}", f"{tokens_found:,}")
+    logger.info("Built dictionary with %s unique forms", f"{len(dictionary):,}")
 
     return dictionary
 
@@ -344,7 +347,7 @@ def save_dictionary(dictionary: dict, output_path: Path) -> None:
         json.dump(sorted_dict, f, ensure_ascii=False, indent=1)
 
     size_kb = output_path.stat().st_size / 1024
-    print(f"  Saved → {output_path} ({size_kb:.0f} KB)")
+    logger.info("Saved -> %s (%.0f KB)", output_path, size_kb)
 
 
 def load_dictionary(path: Path | None = None) -> dict:
@@ -441,6 +444,8 @@ def normalize_name_batch(
 # ---------------------------------------------------------------------------
 
 def print_summary(dictionary: dict) -> None:
+    # Deliberately print(), not logging: this is a formatted report
+    # for the terminal, not pipeline progress.
     """
     Print a summary of what the dictionary contains.
     """
@@ -519,12 +524,12 @@ def build_glossary(zip_path: Path) -> list[dict]:
     Parses cf (citation form), gw (guide word), pos (POS), forms, and icount
     (attestation count). Returns a list sorted by frequency for the search tool.
     """
-    print("  Extracting Sumerian glossary...")
+    logger.info("Extracting Sumerian glossary...")
 
     with zipfile.ZipFile(zip_path, "r") as zf:
         gloss_path = "epsd2/admin/ur3/gloss-sux.json"
         if gloss_path not in zf.namelist():
-            print("  WARNING: gloss-sux.json not found in zip")
+            logger.warning("gloss-sux.json not found in zip")
             return []
 
         with zf.open(gloss_path) as f:
@@ -573,10 +578,9 @@ def build_glossary(zip_path: Path) -> list[dict]:
     # Stats
     animals = sum(1 for e in result if e["category"] == "animal")
     profs = sum(1 for e in result if e["category"] == "profession")
-    print(f"  Found {len(result):,} vocabulary entries")
-    print(f"    Animals:     {animals:,}")
-    print(f"    Professions: {profs:,}")
-    print(f"    Other:       {len(result) - animals - profs:,}")
+    logger.info("Found %s vocabulary entries (animals %s, professions %s, "
+                "other %s)", f"{len(result):,}", f"{animals:,}", f"{profs:,}",
+                f"{len(result) - animals - profs:,}")
 
     return result
 
@@ -589,7 +593,7 @@ def save_glossary(glossary: list[dict], output_path: Path) -> None:
         json.dump(glossary, f, ensure_ascii=False, indent=1)
 
     size_kb = output_path.stat().st_size / 1024
-    print(f"  Saved → {output_path} ({size_kb:.0f} KB)")
+    logger.info("Saved -> %s (%.0f KB)", output_path, size_kb)
 
 
 # ---------------------------------------------------------------------------
@@ -600,23 +604,22 @@ def main() -> None:
     """
     Full pipeline: download ORACC data → parse → build dictionary + glossary → save.
     """
-    print("Building ORACC name dictionary & glossary...")
-    print()
+    logger.info("Building ORACC name dictionary & glossary...")
 
     # Step 1: Download
-    print("[1/4] Downloading ORACC corpus...")
+    logger.info("[1/4] Downloading ORACC corpus...")
     zip_path = download_oracc_zip()
 
     # Step 2: Parse and build name dictionary
-    print("[2/4] Building name dictionary from lemmatized data...")
+    logger.info("[2/4] Building name dictionary from lemmatized data...")
     dictionary = build_dictionary(zip_path)
 
     # Step 3: Build Sumerian vocabulary glossary
-    print("[3/4] Building Sumerian vocabulary glossary...")
+    logger.info("[3/4] Building Sumerian vocabulary glossary...")
     glossary = build_glossary(zip_path)
 
     # Step 4: Save
-    print("[4/4] Saving...")
+    logger.info("[4/4] Saving...")
     save_dictionary(dictionary, DICT_OUTPUT)
     save_glossary(glossary, GLOSSARY_OUTPUT)
 
