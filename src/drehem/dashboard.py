@@ -251,7 +251,7 @@ def load_data(path=None):
     return tablets
 
 
-def compute_aggregations(tablets):
+def compute_aggregations(tablets, input_path=None):
     """Compute all dashboard data from tablet records.
     Returns two versions: 'all' and 'filtered' (no szu-nigin, no sza3-bi-ta)."""
 
@@ -620,7 +620,7 @@ def compute_aggregations(tablets):
     # This is cleaner: just re-read the CSV for the niga per cat breakdown
     niga_per_cat = Counter()
     regular_per_cat = Counter()
-    with open(EXTRACTED, "r", encoding="utf-8") as f:
+    with open(input_path or EXTRACTED, "r", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             for n, raw, c, is_niga in parse_animals(r.get("animals_detail") or ""):
                 if is_niga:
@@ -2389,7 +2389,7 @@ def main(input_path=None, output_path=None, open_browser=None):
     print(f"  Loaded {len(tablets)} tablet records")
 
     print("Computing aggregations...")
-    agg = compute_aggregations(tablets)
+    agg = compute_aggregations(tablets, input_path)
     print(f"  All: {agg['all']['stats']['total_tablets']} tablets, {agg['all']['stats']['total_animals']:,} animals")
     print(f"  Filtered: {agg['filtered']['stats']['total_tablets']} tablets, {agg['filtered']['stats']['total_animals']:,} animals")
 

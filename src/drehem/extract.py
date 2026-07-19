@@ -1677,7 +1677,11 @@ def _extended_deities() -> set[str]:
     global _EXTENDED_DEITIES
     if _EXTENDED_DEITIES is None:
         deities = set(KNOWN_DEITIES) | set(DEIFIED_ROYALS) | set(EXTRA_DEITY_RECIPIENTS)
+        # Fall back to the bundled sample dictionary (which keeps all DN
+        # entries) so sample runs allocate deities exactly like full runs.
         dict_path = config.NAME_DICT_JSON
+        if not dict_path.exists():
+            dict_path = config.SAMPLE_NAME_DICT_JSON
         if dict_path.exists():
             with open(dict_path, encoding="utf-8") as f:
                 for name, info in json.load(f).items():

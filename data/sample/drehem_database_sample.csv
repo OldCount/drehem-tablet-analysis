@@ -1,0 +1,1404 @@
+accession_no,accounting_period,acquisition_history,alternative_years,ark_number,atf_source,atf_up,author,author_remarks,cdli_collation,cdli_comments,citation,collection,composite_id,condition_description,date_entered,date_of_origin,date_remarks,date_updated,dates_referenced,db_source,designation,dumb,dumb2,electronic_publication,elevation,excavation_no,external_id,findspot_remarks,findspot_square,genre,google_earth_collection,google_earth_provenience,height,id,id_text2,id_text,join_information,language,lineart_up,material,museum_no,object_preservation,object_type,period,period_remarks,photo_up,primary_publication,provenience,provenience_remarks,publication_date,publication_history,published_collation,seal_id,seal_information,stratigraphic_level,subgenre,subgenre_remarks,surface_preservation,text_remarks,thickness,translation_source,width,object_remarks,transliteration
+,,,,21198/zz001rjh07,cdlistaff,,"Grégoire, Jean-Pierre",,,,,"Louvre Museum, Paris, France",,,12/20/2001,Šulgi.46.08.05,,2020-02-12,Šulgi.46.08.05,20011220 ur3_catalogue,AAS 211,,,,,,bdtns:015930,,,Administrative,,,?,8926,0,100189,,Sumerian,150ppi 20160630,clay,AO 20039,,tablet,Ur III (ca. 2100-2000 BC),,,AAS 211,Puzriš-Dagan (mod. Drehem),,1970,,,,,,,,,,?,no translation,?,,"&P100189 = AAS 211
+#atf: lang sux
+@tablet
+@obverse
+1. 2(disz) udu niga
+2. 1(disz) sila4 ga
+3. ba-usz2
+4. u4 5(disz)-kam
+5. ki lu2-dingir-ra-ta
+@reverse
+1. ur-nigar{gar}
+2. szu ba-ti
+3. iti szu-esz5-sza
+4. mu ki-masz{ki} u3 hu-ur5-ti{ki} ba-hul
+"
+,,,,21198/zz001rjh1r,cdlistaff,,"Grégoire, Jean-Pierre",,,,,"Louvre Museum, Paris, France",,,12/20/2001,Šulgi.47.07.29 (us2 year),,2020-02-12,Šulgi.47.07.29 (us2 year),20011220 ur3_catalogue,AAS 212,,,,,,bdtns:015931,,,Administrative,,,?,8927,0,100190,,Sumerian,150ppi 20160630,clay,AO 20051,,tablet,Ur III (ca. 2100-2000 BC),,,AAS 212,Puzriš-Dagan (mod. Drehem),,1970,,,,,,,,,,?,no translation,?,,"&P100190 = AAS 212
+#atf: lang sux
+@tablet
+@obverse
+1. 1(disz) sila4
+2. 1(disz) sila4 {d}nin-lil2
+3. mu-kux(DU) nu-i3-da
+4. zabar-dab5 maszkim
+5. 5(disz) u8 2(disz) udu 1(disz) masz2
+6. ba-usz2 e2-kiszib3-ba-sze3
+7. [u4] 3(u) [la2 1(disz)?]-kam
+@reverse
+1. ki na-sa6-ta [ba]-zi
+2. iti ezem-{d}szul-gi
+3. mu us2-sa ki-masz{ki} ba-hul
+"
+,,,,21198/zz001rjh28,cdlistaff,,"Grégoire, Jean-Pierre",,,,,"Louvre Museum, Paris, France",,,12/20/2001,Amar-Suen.01.03.24,,2018-10-20,Amar-Suen.01.03.24,20011220 ur3_catalogue,AAS 213,,,,,,bdtns:015932,,,Administrative,,,?,8928,0,100191,,Sumerian,150ppi 20160630,clay,AO 20074,,tablet,Ur III (ca. 2100-2000 BC),,,AAS 213,Puzriš-Dagan (mod. Drehem),,1970,,,,,,,,,,?,no translation,?,,"&P100191 = AAS 213
+#atf: lang sux
+@tablet
+@obverse
+1. 1(disz) masz2-gal niga 4(disz)? udu
+2. ba-usz2
+3. u4 2(u) 4(disz)-kam
+4. sza3 unu{ki}-ga
+@reverse
+1. ki lu2-dingir-ra-ta
+2. ur-nigar{gar}
+3. szu ba-ti
+4. iti u5-bi2-gu7
+5. mu# [{d}]amar#-{d}suen lugal
+"
+,,,,21198/zz001qb2fk,cdlistaff,,"Dávid, A.",,,,,"Museum of Fine Arts, Budapest, Hungary",,,12/20/2001,Amar-Suen.01.12.11,,2018-10-20,Amar-Suen.01.12.11,20011220 ur3_catalogue,"ActSocHun Or 5-12, 156 2",,,,,,bdtns:012242,,,Administrative,,,?,8947,0,100211,,Sumerian,150ppi 20160630,clay,MHBA 51.2400,,tablet,Ur III (ca. 2100-2000 BC),,,"ActSocHun Or 5-12, 156 2",Puzriš-Dagan (mod. Drehem),,1945,"J. Everling, BMHBA 90-91, 1999, 7ff., no. 8",,,,,,,,,?,no translation,?,,"&P100211 = ActSocHun Or 5-12, 156 2
+#atf: lang sux
+@tablet
+@obverse
+1. 1(disz) udu a? x saga?
+2. 1(disz) udu niga
+3. 1(disz) masz2-gal niga
+4. 1(disz) udu
+5. 2(disz) sila4 ga
+6. 1(disz) kir11 ga
+7. ba-usz2
+@reverse
+1. u4 1(u) 1(disz)-kam
+2. ki lu2-dingir-ra-ta
+3. ur-nigar{gar}
+4. szu ba-ti
+5. iti sze-sag11-ku5
+6. mu {d}amar-{d}suen lugal
+"
+,,,,21198/zz001qb2j4,cdlistaff,,"Boson, Giustino",,,,,"Museo di Antichità di Torino, Turin, Italy",,,12/20/2001,Šulgi.43.09.00,,2020-02-12,Šulgi.43.09.00,20011220 ur3_catalogue,"Aegyptus 17, 052 049",,,,,,bdtns:009576,,,Administrative,,,?,8949,0,100214,,Sumerian,150ppi 20160630,clay,MAT 008,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"Aegyptus 17, 052 049",Puzriš-Dagan (mod. Drehem),,1937,TCND 008,,,,,,,,,?,no translation,?,,"&P100214 = Aegyptus 17, 52, 049
+#atf: lang sux
+@tablet
+@obverse
+1. 4(disz) udu niga 1(disz) sila4 niga
+2. lugal-pa-e3
+3. 4(disz) udu 1(disz) sila4
+4. ensi2 pu-us2{ki}
+5. 1(disz) sila4
+@reverse
+1. ensi2 gir2-su{ki}
+2. 1(disz) sila4 ARAD2-mu
+$ 1 line blank
+3. mu-kux(DU)
+4. iti ezem-mah
+5. mu en {d}nanna masz-e i3-pa3
+@left
+1. u4 1(u) 1(disz)-kam
+"
+,,,,21198/zz001qb2kn,cdlistaff,,"Boson, Giustino",,,,,"Museo di Antichità di Torino, Turin, Italy",,,12/20/2001,Amar-Suen.09.11.19,,2018-10-20,Amar-Suen.09.11.19,20011220 ur3_catalogue,"Aegyptus 17, 053 070",,,,,,bdtns:009577,,,Administrative,,,?,8950,0,100215,,Sumerian,150ppi 20160630,clay,MAT 261,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"Aegyptus 17, 053 070",Puzriš-Dagan (mod. Drehem),,1937,TCND 261,,,,,,,,,?,no translation,?,,"&P100215 = Aegyptus 17, 53, 070
+#atf: lang sux
+@tablet
+@obverse
+1. 3(disz) masz2-gal niga
+2. igi-kar2 e2-gi4-a ur-{d}iszkur ensi2 ha-ma-zi2{ki}
+3. szu-{d}nin-szubur ra2-gaba maszkim
+4. iti u4 2(u) la2 1(disz) ba-zal
+@reverse
+1. ki zu-ba-ga-ta
+2. ba-zi
+3. giri3 ad-da-kal-la dub-sar
+4. iti ezem-me-ki-gal2
+5. mu en {d}nanna kar-zi-da ba-hun
+@left
+1. 3(disz) udu
+"
+,,,,21198/zz001qb2np,cdlistaff,,"Boson, Giustino",,,,,"Museo di Antichità di Torino, Turin, Italy",,,12/20/2001,Šulgi.47.02.00 (us2 year),,2020-02-12,Šulgi.47.02.00 (us2 year),20011220 ur3_catalogue,"Aegyptus 17, 055 088",,,,,,bdtns:009579,,,Administrative,,,?,8951,0,100217,,Sumerian,150ppi 20160630,clay,MAT 056,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"Aegyptus 17, 055 088",Puzriš-Dagan (mod. Drehem),,1937,TCND 056,,,,,,,,,?,no translation,?,,"&P100217 = Aegyptus 17, 55, 088
+#atf: lang sux
+@tablet
+@obverse
+1. 2(disz) amar masz-da3 {d}li9?-si4?
+2. 1(disz) masz-da3 2(disz) amar x x
+3. 2(disz) amar masz-da3
+4. e2-a-i3-li2
+5. 2(disz) sila4 szesz-da-da sanga
+6. 1(disz) amar masz-da3
+7. a2-bi2-la-ta
+@reverse
+1. 1(disz) masz2 si2-mat-i3-li2
+2. 2(disz) sila4 ensi2 urum2{ki}
+$ 1 line blank
+3. mu-kux(DU)
+4. na-sa6 i3-dab5
+5. iti in?-gu7
+6. mu us2-sa ki-masz{ki} ba-hul
+@left
+1. u4 1(u) 7(disz)
+"
+,,,,21198/zz001qb2p6,cdlistaff,,"Boson, Giustino",,,,,"Museo di Antichità di Torino, Turin, Italy",,,12/20/2001,Amar-Suen.05.09.00,,2018-10-20,Amar-Suen.05.09.00,20011220 ur3_catalogue,"Aegyptus 17, 056 101",,,,,,bdtns:009580,,,Administrative,,,?,8952,0,100218,,Sumerian,150ppi 20160630,clay,MAT 144,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"Aegyptus 17, 056 101",Puzriš-Dagan (mod. Drehem),,1937,TCND 144,,,,,,,,,?,no translation,?,,"&P100218 = Aegyptus 17, 56, 101
+#atf: lang sux
+@tablet
+@obverse
+1. 3(u) masz2-gal
+2. ki ab-ba-sa6-ga-ta
+3. lugal-me-lam2 ensi2 nibru{ki}
+@reverse
+1. i3-dab5
+$ 1 line blank
+2. iti ezem-mah
+3. mu en-unu6-gal {d}inanna ba-hun
+@left
+1. 3(u) udu
+"
+,,,,21198/zz001qb2qq,cdlistaff,,"Boson, Giustino",,,,,"Museo di Antichità di Torino, Turin, Italy",,,12/20/2001,Šulgi.48.06.30,,2020-02-12,Šulgi.48.06.30,20011220 ur3_catalogue,"Aegyptus 17, 057 103",,,,,,bdtns:009581,,,Administrative,,,?,8953,0,100219,,Sumerian,150ppi 20160630,clay,MAT 058,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"Aegyptus 17, 057 103",Puzriš-Dagan (mod. Drehem),,1937,TCND 058,,,,,,,,,?,no translation,?,,"&P100219 = Aegyptus 17, 57, 103
+#atf: lang sux
+@tablet
+@obverse
+1. 1(disz) sila4
+2. zabar-dab5
+3. 1(disz) sila4
+4. ensi2 umma{ki}
+5. 1(disz) sila4
+6. ensi2 gir2-su{ki}
+@reverse
+1. mu-kux(DU)
+2. na-sa6 i3-dab5
+3. iti a2-ki-ti
+4. mu ha-ar-szi{ki} hu-ur5-ti{ki} ki-masz{ki} u3 ma-da-bi u4 asz-a ba-hul
+@left
+1. u4 3(u)-kam
+"
+,,,,21198/zz001qb2r7,cdlistaff,,"Boson, Giustino",,,,,"Museo di Antichità di Torino, Turin, Italy",,,12/20/2001,Amar-Suen.02.11.20,,2018-10-20,Amar-Suen.02.11.20,20011220 ur3_catalogue,"Aegyptus 17, 058 119",,,,,,bdtns:009582,,,Administrative,,,?,8954,0,100220,,Sumerian,150ppi 20160630,clay,MAT 233,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"Aegyptus 17, 058 119",Puzriš-Dagan (mod. Drehem),,1937,TCND 233,,,,,,,,,?,no translation,?,,"&P100220 = Aegyptus 17, 58, 119
+#atf: lang sux
+@tablet
+@obverse
+1. 1(disz) masz2-gal niga
+2. ra-szi lu2 zi-da-num2{ki}
+3. ARAD2-mu maszkim
+4. iti u4 2(u) ba-zal
+@reverse
+1. ki {d}szul-gi-a-a-mu-ta
+2. ba-zi
+3. iti ezem-me-ki-gal2
+4. mu {d}amar-{d}suen lugal-e ur-bi2-lum{ki} mu-hul
+@left
+1. 1(disz)
+"
+,,,,21198/zz001qb2sr,cdlistaff,,"Boson, Giustino",,,,,"Museo di Antichità di Torino, Turin, Italy",,,12/20/2001,Šulgi.43.08.00,,2020-02-12,Šulgi.43.08.00,20011220 ur3_catalogue,"Aegyptus 17, 058 121",,,,,,bdtns:009583,,,Administrative,,,?,8955,0,100221,,Sumerian,150ppi 20160630,clay,MAT 211,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"Aegyptus 17, 058 121",Puzriš-Dagan (mod. Drehem),,1937,TCND 211,,,,,,,,,?,no translation,?,,"&P100221 = Aegyptus 17, 58, 121
+#atf: lang sux
+@tablet
+@obverse
+1. 1(u) gu4
+2. 1(disz) ab2
+3. mu-kux(DU) lugal
+4. ki na-sa6-ta
+5. bala zi-zi-de3
+@reverse
+1. ur-{d}suen ensi2 urum2{ki} i3-dab5
+$ 1 line blank
+2. zi-ga
+3. iti szu-esz5-sza
+4. mu en {d}nanna masz-e i3-pa3
+"
+,,,,21198/zz001qb2t8,cdlistaff,,"Boson, Giustino",,,,,"Museo di Antichità di Torino, Turin, Italy",,,12/20/2001,Šū-Suen.02.08.06,,2020-02-12,Šū-Suen.02.08.06,20011220 ur3_catalogue,"Aegyptus 17, 059 156",,,,,,bdtns:009584,,,Administrative,,,?,8956,0,100222,,Sumerian,150ppi 20160630,clay,MAT 072,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"Aegyptus 17, 059 156",Puzriš-Dagan (mod. Drehem),,1937,TCND 072,,,,,,,,,?,no translation,?,,"&P100222 = Aegyptus 17, 59, 156
+#atf: lang sux
+@tablet
+@obverse
+1. 1(gesz2) la2 1(disz) udu
+2. 2(gesz2) udu bar-su-ga
+3. 5(u) 8(disz) u8
+4. 5(disz) u8 bar-su-ga
+5. 5(u) sila4 gub
+6. 8(disz) sila4 gub bar-su-ga
+7. szu-gid2 udu a gukkal
+@reverse
+1. 1(gesz2) 4(u) la2 1(disz) masz2 gub
+2. 1(gesz2) 4(u) 4(disz) ud5
+3. 3(u) 4(disz) {munus}asz2-gar3
+4. szu-gid2
+5. ki lugal-ku3-zu ensi2 esz3-nun-na{ki}-ta
+6. u4 6(disz)-kam mu-kux(DU)
+7. in-ta-e3-a i3-dab5
+8. iti szu-esz5-sza
+9. mu ma2-dara3-abzu ba-ab-du8
+@left
+1. 6(gesz2) 5(u) 9(disz)
+"
+,,,,21198/zz001qb4w8,cdlistaff,,"Boson, Giustino",,,,,"Museo di Antichità di Torino, Turin, Italy",,,12/20/2001,Šulgi.47.11.00 (us2 year),,2020-02-12,Šulgi.47.11.00 (us2 year),20011220 ur3_catalogue,"Aegyptus 19, 235 01",,,,,,bdtns:012114,,,Administrative,,,?,8957,0,100223,,Sumerian,150ppi 20160630,clay,MAT 227,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"Aegyptus 19, 235 01",Puzriš-Dagan (mod. Drehem),,1939,TCND 227,,,,,,,,,?,no translation,?,,"&P100223 = Aegyptus 19, 235, 01
+#atf: lang sux
+@tablet
+@obverse
+1. 3(u) udu sa2-du11 {d}gu-la
+2. sza3 uri5{ki}-ma
+3. 2(u) 4(disz) udu
+4. ba-usz2
+@reverse
+1. mu ur-ra-sze3
+2. dingir-ba-ni sipa ur-ra
+3. szu ba-ti
+4. ki na-sa6-ta ba-zi
+5. iti ezem-me-ki-gal2
+6. mu us2-sa ki-masz{ki} ba-hul
+"
+,,,,21198/zz001qb4xs,cdlistaff,,"Boson, Giustino",,,,,"Museo di Antichità di Torino, Turin, Italy",,,12/20/2001,Šulgi.47.01.00 (us2 year),,2020-02-12,Šulgi.47.01.00 (us2 year),20011220 ur3_catalogue,"Aegyptus 19, 235 02",,,,,,bdtns:012115,,,Administrative,,,?,8958,0,100224,,Sumerian,150ppi 20160630,clay,MAT 220,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"Aegyptus 19, 235 02",Puzriš-Dagan (mod. Drehem),,1939,TCND 220,,,,,,,,,?,no translation,?,,"&P100224 = Aegyptus 19, 235, 02
+#atf: lang sux
+@tablet
+@obverse
+1. 3(u) udu sa2-du11 {d}gu-la
+2. sza3 uri5{ki}-ma
+3. 2(u) 1(disz) udu
+4. 7(disz) u8 2(disz) masz2
+5. ba-usz2 mu ur-gi7-ra-sze3
+@reverse
+1. dingir-ba-ni sipa ur-gi7 szu ba-ti
+$ 1 line blank
+2. ki na-sa6-ta ba-zi
+3. iti masz-da3-gu7
+4. mu us2-sa ki-masz{ki} ba-hul
+"
+,,,,21198/zz001qb51t,cdlistaff,,"Boson, Giustino",,,,,"Museo di Antichità di Torino, Turin, Italy",,,12/20/2001,Šū-Suen.08.01.00,,2020-02-12,Šū-Suen.08.01.00,20011220 ur3_catalogue,"Aegyptus 19, 236 05",,,,,,bdtns:012118,,,Administrative,,,?,8960,0,100227,,Sumerian,150ppi 20160630,clay,MAT 266,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"Aegyptus 19, 236 05",Puzriš-Dagan (mod. Drehem),,1939,TCND 266,,,,,,,,,?,no translation,?,,"&P100227 = Aegyptus 19, 236, 05
+#atf: lang sux
+@tablet
+@obverse
+1. 2(u) 2(disz) udu u2
+2. 8(disz) masz2-gal u2
+3. ba-usz2 sa2-du11 ur-gi7-ra
+4. puzur4-{d}en-lil2 sipa ur-gi7-ra-ke4
+5. szu ba-ti
+@reverse
+1. ugula na-we-er-dingir
+2. ki ur-ku3-nun-na-ta
+3. ba-zi
+4. giri3 lu2-sza-lim dub-sar
+5. iti sze-sag11-ku5
+6. mu {d}szu-{d}suen lugal uri5{ki}-ma-ke4 ma2-gur8-mah {d}en-lil2 {d}nin-lil2-ra mu-ne-dim2
+@left
+1. 3(u) udu
+"
+,,,,21198/zz001qb52b,cdlistaff,,"Boson, Giustino",,,,,"Museo di Antichità di Torino, Turin, Italy",,,12/20/2001,Šulgi.43.05.11,,2020-02-12,Šulgi.43.05.11,20011220 ur3_catalogue,"Aegyptus 19, 237 06",,,,,,bdtns:012119,,,Administrative,,,?,8961,0,100228,,Sumerian,150ppi 20160630,clay,MAT 207,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"Aegyptus 19, 237 06",Puzriš-Dagan (mod. Drehem),,1939,TCND 207,,,,,,,,,?,no translation,?,,"&P100228 = Aegyptus 19, 237, 06
+#atf: lang sux
+@tablet
+@obverse
+1. 1(disz) sila4 {d}en-lil2
+2. 1(disz) sila4 {d}nin-lil2
+3. mu-kux(DU) szesz-da-da sanga
+4. 1(disz) sila4 {d}en-lil2
+5. 1(disz) sila4 {d}nin-lil2
+6. mu-kux(DU) en {d}inanna
+7. 1(disz) sila4 {d}utu
+8. mu-kux(DU) ur-du6
+@reverse
+1. zabar-dab5 maszkim
+2. 1(disz) gu4 niga 3(disz) u8 ba-usz2
+3. e2-muhaldim-sze3
+4. u4 1(u) 1(disz)-kam
+$ 1 line blank
+5. zi-ga
+6. iti ezem-{d}nin-a-zu
+7. mu en {d}nanna masz-e i3-pa3
+"
+,,,,21198/zz001qb53v,cdlistaff,,"Boson, Giustino",,,,,"Museo di Antichità di Torino, Turin, Italy",,,12/20/2001,Šū-Suen.02.09.20,,2020-02-12,Šū-Suen.02.09.20,20011220 ur3_catalogue,"Aegyptus 19, 237 07",,,,,,bdtns:012120,,,Administrative,,,?,8962,0,100229,,Sumerian,150ppi 20160630,clay,MAT 262,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"Aegyptus 19, 237 07",Puzriš-Dagan (mod. Drehem),,1939,TCND 262,,,,,,,,,?,no translation,?,,"&P100229 = Aegyptus 19, 237, 07
+#atf: lang sux
+@tablet
+@obverse
+1. 1(disz) udu 1(disz) masz2-gal
+2. {d}en-lil2
+3. 1(disz) udu 1(disz) masz2-gal
+4. {d}nin-lil2
+5. {d}nanna-igi-du sagi maszkim
+6. sza3 mu-kux(DU)-ra-ta
+@reverse
+1. u4 2(u)-kam
+2. ki in-ta-e3-a-ta ba-zi
+3. giri3 {d}nanna-ma-ba dub-sar
+4. iti ezem-mah
+5. mu ma2-dara3-abzu ba-ab-du8
+@left
+1. 4(disz)
+
+
+"
+,,,,21198/zz001qb54c,cdlistaff,,"Boson, Giustino",,,,,"Museo di Antichità di Torino, Turin, Italy",,,12/20/2001,Amar-Suen.08.12.16,,2018-10-20,Amar-Suen.08.12.16,20011220 ur3_catalogue,"Aegyptus 19, 237 08",,,,,,bdtns:012121,,,Administrative,,,?,8963,0,100230,,Sumerian,150ppi 20160630,clay,MAT 255,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"Aegyptus 19, 237 08",Puzriš-Dagan (mod. Drehem),,1939,TCND 255,,,,,,,,,?,no translation,?,,"&P100230 = Aegyptus 19, 237, 08
+#atf: lang sux
+@tablet
+@obverse
+1. 1(disz) lulim-nita2
+2. szu-gid2 e2-muhaldim
+3. mu gar3-du-ne-sze3
+4. dingir-dan sukkal maszkim
+5. iti u4 1(u) 6(disz) ba-zal
+6. ki lu2-dingir-ra-ta
+@reverse
+1. ba-zi
+$ 1 line blank
+2. iti sze-sag11-ku5
+3. mu en eridu{ki} ba-hun
+@left
+1. 1(disz)
+"
+,,,,21198/zz001qb55w,cdlistaff,,"Boson, Giustino",,,,,"Museo di Antichità di Torino, Turin, Italy",,,12/20/2001,Amar-Suen.09.01.17,,2018-10-20,Amar-Suen.09.01.17,20011220 ur3_catalogue,"Aegyptus 19, 238 09",,,,,,bdtns:012122,,,Administrative,,,?,8964,0,100231,,Sumerian,150ppi 20160630,clay,MAT 256,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"Aegyptus 19, 238 09",Puzriš-Dagan (mod. Drehem),,1939,TCND 256,,,,,,,,,?,no translation,?,,"&P100231 = Aegyptus 19, 238, 09
+#atf: lang sux
+@tablet
+@obverse
+1. 7(disz) u8
+2. 3(disz) ud5
+3. szu-gid2 e2-muhaldim
+4. mu gar3-du-e-ne-sze3
+5. ARAD2-mu maszkim
+6. sza3 a-sza3 {d}amar-{d}suen-engar-{d}en-lil2-la2
+@reverse
+1. u4 1(u) 7(disz)-kam
+2. ki du11-ga-ta
+3. ba-zi
+4. giri3 nu-ur2-{d}suen dub-sar
+5. iti masz-da3-gu7
+6. mu en {d}nanna kar-zi-da ba-hun
+@left
+1. 1(u)
+"
+,,,,21198/zz001qb56d,cdlistaff,,"Boson, Giustino",,,,,"Museo di Antichità di Torino, Turin, Italy",,,12/20/2001,Amar-Suen.05.09.15,,2018-10-20,Amar-Suen.05.09.15,20011220 ur3_catalogue,"Aegyptus 19, 238 10",,,,,,bdtns:012123,,,Administrative,,,?,8965,0,100232,,Sumerian,150ppi 20160630,clay,MAT 069,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"Aegyptus 19, 238 10",Puzriš-Dagan (mod. Drehem),,1939,TCND 069,,,,,,,,,?,no translation,?,,"&P100232 = Aegyptus 19, 238, 10
+#atf: lang sux
+@tablet
+@obverse
+1. 1(disz) dara4-munus
+2. [s,e]-lu-usz-{d}da-gan
+3. 1(disz) sila4 a2-bi2-la-ta
+4. 1(disz) sila4 i-din-{d}suen
+5. 1(disz) sila4 da-la-a
+6. 2(disz) sila4 ku3-{d}nin-gal
+@reverse
+1. 1(disz) sila4 geme2-{d}gesztin-an-na
+2. u4 1(u) 3(disz)-kam
+3. mu-kux(DU)
+4. ab-ba-sa6-ga
+5. i3-dab5
+$ 1 line blank
+6. iti ezem-mah
+7. mu en-unu6-gal {d}inanna ba-hun
+@left
+1. 7(disz)
+"
+,,,,21198/zz001qpzp7,cdlistaff,,"Rinaldi, Giovanni",,,,,"Museo di Antichità di Torino, Turin, Italy",,,12/20/2001,Amar-Suen.05.03.27,,2018-10-20,Amar-Suen.05.03.27,20011220 ur3_catalogue,"Aegyptus 27, 036, 26",,,,,,bdtns:012268,,,Administrative,,,?,8990,0,100259,,Sumerian,150ppi 20160630,clay,MAT 114,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"Aegyptus 27, 036, 26",Puzriš-Dagan (mod. Drehem),,1947,TCND 114,,,,,,,,,?,no translation,?,,"&P100259 = Aegyptus 27, 36, no. 26
+#atf: lang sux
+@tablet
+@obverse
+1. 6(disz) sila4
+2. u4 2(u) 7(disz)-kam
+3. ki ab-ba-sa6-ga-ta
+@reverse
+1. in-ta-e3-a
+2. i3-dab5
+3. iti u5-bi2-gu7
+4. mu en-unu6-gal {d}inanna ba-hun
+@left
+1. 6(disz)
+"
+,,,,21198/zz001qpzqr,cdlistaff,,"Rinaldi, Giovanni",,,,,"Museo di Antichità di Torino, Turin, Italy",,,12/20/2001,Šulgi.48.08.04,,2020-02-12,Šulgi.48.08.04,20011220 ur3_catalogue,"Aegyptus 27, 036, 27",,,,,,bdtns:012269,,,Administrative,,,?,8991,0,100260,,Sumerian,150ppi 20160630,clay,MAT 230,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"Aegyptus 27, 036, 27",Puzriš-Dagan (mod. Drehem),,1947,TCND 230,,,,,,,,,?,no translation,?,,"&P100260 = Aegyptus 27, 36, no. 27
+#atf: lang sux
+@tablet
+@obverse
+1. 1(disz) sila4 {d}utu
+2. mu-kux(DU) zabar-dab5
+3. er3-ra-na-da maszkim
+4. u4 4(disz)-kam
+@reverse
+1. ki na-sa6-ta ba-zi
+2. iti szu-esz5-sza
+3. mu ha-ar-szi{ki} ki-masz{ki} hu-ur5-ti{ki} u3 ma-da-bi u4 asz-a ba-hul
+"
+,,,,21198/zz001qpzr8,cdlistaff,,"Rinaldi, Giovanni",,,,,"Museo di Antichità di Torino, Turin, Italy",,,12/20/2001,Šulgi.48.07.11,,2020-02-12,Šulgi.48.07.11,20011220 ur3_catalogue,"Aegyptus 29, 102, 28",,,,,,bdtns:012346,,,Administrative,,,?,8992,0,100261,,Sumerian,150ppi 20160630,clay,MAT 229,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"Aegyptus 29, 102, 28",Puzriš-Dagan (mod. Drehem),,1949,TCND 229,,,,,,,,,?,no translation,?,,"&P100261 = Aegyptus 29, 102, no. 28
+#atf: lang sux
+@tablet
+@obverse
+1. 2(disz) masz-da3
+2. e2-kiszib3-ba-sze3
+3. mu-kux(DU) e2-a-i3-li2
+4. u4 2(disz)-kam
+@reverse
+1. ki na-sa6-ta
+2. ba-zi
+3. iti ezem-{d}szul-gi
+4. mu ha-ar-szi{ki} hu-ur5-ti{ki} ki-masz{ki} u3 ma-da-bi u4 asz-a ba-hul
+"
+,,,,21198/zz001qpzss,cdlistaff,,"Rinaldi, Giovanni",,,,,"Museo di Antichità di Torino, Turin, Italy",,,12/20/2001,Amar-Suen.05.05.14,,2018-10-20,Amar-Suen.05.05.14,20011220 ur3_catalogue,"Aegyptus 29, 103, 29",,,,,,bdtns:012347,,,Administrative,,,?,8993,0,100262,,Sumerian,150ppi 20160630,clay,MAT 118,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"Aegyptus 29, 103, 29",Puzriš-Dagan (mod. Drehem),,1949,TCND 118,,,,,,,,,?,no translation,?,,"&P100262 = Aegyptus 29, 103, no. 29
+#atf: lang sux
+@tablet
+@obverse
+1. 3(disz) masz2-gal babbar
+2. u4 1(u) 4(disz)-kam
+3. ki ab-ba-sa6-ga-ta
+4. u2-ta2-mi-szar-ra-am
+@reverse
+1. i3-dab5
+2. giri3 kal-{d}szul-gi
+3. iti ezem-{d}nin-a-zu
+4. mu en-unu6-gal {d}inanna ba-hun
+@left
+1. 3(disz) udu
+"
+,,,,21198/zz001qpzt9,cdlistaff,,"Rinaldi, Giovanni",,,,,"Museo di Antichità di Torino, Turin, Italy",,,12/20/2001,Amar-Suen.01.04.12,,2018-10-20,Amar-Suen.01.04.12,20011220 ur3_catalogue,"Aegyptus 29, 104, 30",,,,,,bdtns:012348,,,Administrative,,,?,8994,0,100263,,Sumerian,150ppi 20160630,clay,MAT 393,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"Aegyptus 29, 104, 30",Puzriš-Dagan (mod. Drehem),,1949,TCND 393,,,,,,,,,?,no translation,?,,"&P100263 = Aegyptus 29, 104, no. 30
+#atf: lang sux
+@tablet
+@obverse
+1. 6(disz) sila4 ga
+2. 2(disz) kir11 ga
+3. 3(disz) masz2 ga
+4. 2(disz) {munus}asz2-gar3 ga
+5. u3-tu-da
+@reverse
+1. u4 1(u) 2(disz)-kam
+2. ki a-hu-ni
+$ 1 line blank
+3. iti ki-siki-{d}nin-a-zu
+4. mu {d}amar-{d}suen lugal
+"
+,,,,21198/zz001qpzvt,cdlistaff,,"Rinaldi, Giovanni",,,,,"Museo di Antichità di Torino, Turin, Italy",,,12/20/2001,Amar-Suen.05.08.09,,2018-10-20,Amar-Suen.05.08.09,20011220 ur3_catalogue,"Aegyptus 29, 105, 31",,,,,,bdtns:012349,,,Administrative,,,?,8995,0,100264,,Sumerian,150ppi 20160630,clay,MAT 134,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"Aegyptus 29, 105, 31",Puzriš-Dagan (mod. Drehem),,1949,TCND 134,,,,,,,,,?,no translation,?,,"&P100264 = Aegyptus 29, 105, no. 31
+#atf: lang sux
+@tablet
+@obverse
+1. 2(disz) udu niga
+2. 3(disz) udu a-lum
+3. u4 1(u) la2 1(disz)-kam
+4. ki ab-ba-sa6-ga-ta
+5. u2-ta2-mi-szar-ra-am
+@reverse
+1. i3-dab5
+$ 1 line blank
+2. iti szu-esz5-sza
+3. mu en-unu6-gal {d}inanna ba-hun
+"
+,,,,21198/zz001qq1zs,cdlistaff,,"Rinaldi, Giovanni",,,,,"Museo di Antichità di Torino, Turin, Italy",,,12/20/2001,Amar-Suen.01.04.16,,2018-10-20,Amar-Suen.01.04.16,20011220 ur3_catalogue,"Aegyptus 29, 105, 32",,,,,,bdtns:012350,,,Administrative,,,?,8996,0,100265,,Sumerian,150ppi 20160630,clay,MAT 302,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"Aegyptus 29, 105, 32",Puzriš-Dagan (mod. Drehem),,1949,TCND 302,,,,,,,,,?,no translation,?,,"&P100265 = Aegyptus 29, 105, no. 32
+#atf: lang sux
+@tablet
+@obverse
+1. 2(disz) udu niga saga us2
+2. 1(disz) gukkal niga
+3. 1(disz) u8 niga
+4. 1(disz) udu
+5. 1(disz) ud5
+6. 4(disz) sila4
+7. 1(disz) kir11
+@reverse
+1. ba-usz2 u4 1(u) 6(disz)-kam
+2. ki lu2-dingir-ra-ta
+3. ur-nigar{gar}
+4. szu ba-ti
+5. iti ki-siki-{d}nin-a-zu
+6. mu {d}amar-{d}suen lugal
+"
+,,,,21198/zz001r32mf,cdlistaff,,"Rinaldi, Giovanni",,,,,"Museo di Antichità di Torino, Turin, Italy",,,12/20/2001,Amar-Suen.01.11.08,,2018-10-20,Amar-Suen.01.11.08,20011220 ur3_catalogue,"Aegyptus 29, 106, 33",,,,,,bdtns:012351,,,Administrative,,,?,8997,0,100266,,Sumerian,150ppi 20160630,clay,MAT 084,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"Aegyptus 29, 106, 33",Puzriš-Dagan (mod. Drehem),,1949,TCND 084,,,,,,,,,?,no translation,?,,"&P100266 = Aegyptus 29, 106, no. 33
+#atf: lang sux
+@tablet
+@obverse
+1. 2(u) sila4 ga
+2. 8(disz) kir11 ga
+3. 4(disz) masz2 ga
+4. 3(disz) {munus}asz2-gar3 ga
+5. u3-tu-da
+@reverse
+1. u4 8(disz)-kam
+2. sza3 na-gab2-tum
+3. lu2-dingir-ra i3-dab5
+4. iti ezem-me-ki-gal2
+5. mu {d}amar-{d}suen lugal
+@left
+1. 3(u) 5(disz)
+"
+,,,,21198/zz001r32nz,cdlistaff,,"Rinaldi, Giovanni",,,,,"Museo di Antichità di Torino, Turin, Italy",,,12/20/2001,Šulgi.35.11.00 (us2 year),,2020-02-12,Šulgi.35.11.00 (us2 year),20011220 ur3_catalogue,"Aegyptus 29, 106, 34",,,,,,bdtns:012352,,,Administrative,,,?,8998,0,100267,,Sumerian,150ppi 20160630,clay,MAT 027,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"Aegyptus 29, 106, 34",Puzriš-Dagan (mod. Drehem),,1949,TCND 027,,,,,,,,,?,no translation,?,,"&P100267 = Aegyptus 29, 106, no. 34
+#atf: lang sux
+@tablet
+@obverse
+1. 1(disz) gu4
+2. 1(u) udu u2
+3. nir-i3-da-gal2
+4. mu-kux(DU)
+5. {d}szul-gi-si2-im-tum
+@reverse
+1. be-li2-du10 kuruszda
+2. i3-dab5
+3. iti ezem-me-ki-gal2
+4. mu us2-sa an-sza-an{ki} ba-hul
+"
+,,,,21198/zz001r32pg,cdlistaff,,"Rinaldi, Giovanni",,,,,"Museo di Antichità di Torino, Turin, Italy",,,12/20/2001,Amar-Suen.03.03.27,,2018-10-20,Amar-Suen.03.03.27,20011220 ur3_catalogue,"Aegyptus 29, 107, 35",,,,,,bdtns:012353,,,Administrative,,,?,8999,0,100268,,Sumerian,150ppi 20160630,clay,MAT 328,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"Aegyptus 29, 107, 35",Puzriš-Dagan (mod. Drehem),,1949,TCND 328,,,,,,,,,?,no translation,?,,"&P100268 = Aegyptus 29, 107, no. 35
+#atf: lang sux
+@tablet
+@obverse
+1. 2(disz) udu
+2. 3(disz) sila4
+3. 1(disz) masz2
+4. 3(disz) sila4 ga
+5. 1(disz) masz2 ga
+6. ba-usz2
+@reverse
+1. u4 2(u) 7(disz)-kam
+2. ki {d}szul-gi-a-a-mu-ta
+3. ur-nigar{gar}
+4. szu ba-ti
+5. u5-bi2-gu7
+6. mu {d}gu-za {d}en-lil2-la2 ba-dim2
+"
+,,,,21198/zz001r32q0,cdlistaff,,"Rinaldi, Giovanni",,,,,"Museo di Antichità di Torino, Turin, Italy",,,12/20/2001,Amar-Suen.05.05.04,,2018-10-20,Amar-Suen.05.05.04,20011220 ur3_catalogue,"Aegyptus 29, 107, 36",,,,,,bdtns:012354,,,Administrative,,,?,9000,0,100269,,Sumerian,150ppi 20160630,clay,MAT 337,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"Aegyptus 29, 107, 36",Puzriš-Dagan (mod. Drehem),,1949,TCND 337,,,,,,,,,?,no translation,?,,"&P100269 = Aegyptus 29, 107, no. 36
+#atf: lang sux
+@tablet
+@obverse
+1. 1(disz) ab2
+2. 3(disz) udu
+3. 1(disz) masz2-gal
+4. 1(disz) ud5
+5. 1(disz) sila4 ga
+6. ba-usz2 u4 6(disz)-kam
+@reverse
+1. ki {d}szul-gi-a-a-mu-ta
+2. {d}szul-gi-iri-mu
+3. szu ba-ti
+4. iti ezem-{d}nin-a-zu
+5. mu en-unu6-gal {d}inanna ba-hun
+@left
+1. 1(disz) gu4 6(disz) udu
+"
+,,,,21198/zz001r32rh,cdlistaff,,"Rinaldi, Giovanni",,,,,"Museo di Antichità di Torino, Turin, Italy",,,12/20/2001,Šulgi.46.10.00,,2020-02-12,Šulgi.46.10.00,20011220 ur3_catalogue,"Aegyptus 29, 108, 37",,,,,,bdtns:012355,,,Administrative,,,?,9001,0,100270,,Sumerian,150ppi 20160630,clay,MAT 045,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"Aegyptus 29, 108, 37",Puzriš-Dagan (mod. Drehem),,1949,TCND 045,,,,,,,,,?,no translation,?,,"&P100270 = Aegyptus 29, 108, no. 37
+#atf: lang sux
+@tablet
+@obverse
+1. 1(disz) sila4
+2. me-esz18-dar
+3. 1(disz) masz2
+4. a2-bi2-li2
+5. 1(disz) sila4 ku-ru-ub-er3-ra
+6. mu-kux(DU)
+@reverse
+1. {d}szul-gi-si2-im-tum
+2. ur-{d}lugal-edin-na i3-dab5
+3. iti ezem-an-na
+4. mu ki-masz{ki} ba-hul
+"
+,,,,21198/zz001r32tj,cdlistaff,,"Rinaldi, Giovanni",,,,,"Museo di Antichità di Torino, Turin, Italy",,,12/20/2001,Amar-Suen.05.10.10,,2018-10-20,Amar-Suen.05.10.10,20011220 ur3_catalogue,"Aegyptus 29, 109, 39",,,,,,bdtns:012357,,,Administrative,,,?,9003,0,100272,,Sumerian,150ppi 20160630,clay,MAT 146,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"Aegyptus 29, 109, 39",Puzriš-Dagan (mod. Drehem),,1949,TCND 146,,,,,,,,,?,no translation,?,,"&P100272 = Aegyptus 29, 109, no. 39
+#atf: lang sux
+@tablet
+@obverse
+1. 1(gesz2) 1(disz) gu4 niga
+2. sza3 uri5{ki}-ma
+3. u4 1(u)-kam
+4. ki ab-ba-sa6-ga-ta
+5. a-hu-we-er
+@reverse
+1. i3-dab5
+$ 1 line blank
+2. iti ezem-an-na
+3. mu en-unu6-gal {d}inanna unu{ki} ba-hun
+@left
+1. 1(gesz2) 1(disz) gu4
+"
+,,,,21198/zz001r32v2,cdlistaff,,"Rinaldi, Giovanni",,,,,"Museo di Antichità di Torino, Turin, Italy",,,12/20/2001,Šulgi.47.10.15 (us2 year),,2020-02-12,Šulgi.47.10.15 (us2 year),20011220 ur3_catalogue,"Aegyptus 29, 109, 40",,,,,,bdtns:012358,,,Administrative,,,?,9004,0,100273,,Sumerian,150ppi 20160630,clay,MAT 194,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"Aegyptus 29, 109, 40",Puzriš-Dagan (mod. Drehem),,1949,TCND 194,,,,,,,,,?,no translation,?,,"&P100273 = Aegyptus 29, 109, no. 40
+#atf: lang sux
+@tablet
+@obverse
+1. 1(disz) udu niga sa2-du11
+2. ka esz3
+3. 1(disz) udu niga sa2-du11
+4. ka ge6-par4-ra
+@reverse
+1. 1(disz) udu u2
+2. {d}na-na-a
+3. iti-ta u4 1(u) 5(disz) ba-ra-zal
+4. zi-ga {d}szul-gi-i3-li2
+5. sza3 unu{ki}-ga
+6. iti ezem-an-na
+7. mu us2-sa ki-masz{ki} ba-hul
+"
+,,"In museum inventory: ""vor 1927""",,21198/zz001r3314,cdlistaff,,"Schollmeyer, P. Anastasius",,,,,"Museum Forum der Völker (Völkerkundemuseum der Franziskaner), Werl, Germany",,,12/20/2001,Ibbi-Suen.02.00.00,,2019-03-02,Ibbi-Suen.02.00.00,20011220 ur3_catalogue,"AfO 04, 23",,,,,,bdtns:006690,,,Administrative,,,?,9009,0,100278,,Sumerian,150ppi 20160630,clay,MW 112,,tablet & envelope,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"AfO 04, 23",Puzriš-Dagan (mod. Drehem),,1927,,,S002216,,,,,,,?,no translation,?,,"&P100278 = AfO 04, 23
+#atf: lang sux
+@tablet
+@obverse
+1. 1(disz) gu4-gesz
+2. gu4 nig2-gur11 ab-ba-gi-na
+3. u2-gu ba-an-de2
+4. du11-ga-zi-da-ke4
+5. ab-ba-gi-na-ra
+6. iti ki-siki {d}nin-a-zu-ta u4 7(disz) ba-ra-zal-sze3
+7. gu4-zu ga-mu-ra-ab-de6
+@reverse
+1. in-na-du11
+2. mu lugal-bi i3-pa3
+3. igi {d}szara2-asz-a!(MIN)-mu-tum2-sze3
+4. igi ha-ha-sza dam-gar3-sze3
+5. igi lu2-{d}szul-gi-ra-sze3
+$ 1 line blank
+6. mu en {d}inanna unu{ki} masz2-e i3-pa3
+@seal 1
+1. du11-ga-zi-da
+2. dumu ur-x-ma
+"
+,Šū-Suen.01.10.26 to Šū-Suen.01.10.27,puchased from W. Harding Smith in 1922,,21198/zz001r35f9,cdlistaff,,"Walker, Christopher B.",,,,,"private: E. M. Dring, unlocated",,,12/20/2001,Šū-Suen.01.10.27,,2020-02-12,"Šū-Suen.01.10.26, Šū-Suen.01.10.27",20011220 ur3_catalogue,"AfO 24, 120, pl. 19 Dring 1",,,,,,bdtns:017046,,,Administrative,,,?,9017,0,100287,,Sumerian,150ppi 20160630,clay,Dring 1,,tablet,Ur III (ca. 2100-2000 BC),,,"AfO 24, 120, pl. 19 Dring 1",Puzriš-Dagan (mod. Drehem),,1973,,,S000518,,,,,,,?,no translation,?,,"&P100287 = AfO 24, pl. 19 Dring 1
+#atf: lang sux
+@tablet
+@obverse
+1. 1(disz) gu4 1(u) 5(disz) udu szu-gid2
+2. mu aga3-us2-e-ne-sze3
+3. u4 2(u) 6(disz)-kam
+4. 2(disz) gu4 5(u) udu szu#-gid2
+5. 8(disz) udu ba-usz2
+6. lugal nibru{ki}-sze3
+7. du-ni ma2-a ba-a!-gar
+@reverse
+$ blank space
+1. u4 2(u) 7(disz)-kam
+$ 1 line blank
+2. ki du11-ga-ta ba-zi
+3. iti ezem-an-na
+4. mu {d}szu-{d}suen lugal
+@seal 1
+1. {d}szu-{d}suen
+2. lugal kal-ga
+3. lugal uri5{ki}-ma
+4. lugal an-ub-da limmu2-ba
+5. ur-{d}szul-pa-e3
+6. dub-sar
+7. dumu ur-{d}ha-ia3
+8. ARAD2-zu
+"
+,Amar-Suen.02.06.01 to Amar-Suen.02.06.24,,,21198/zz001r35sg,cdlistaff,,"Sallaberger, Walther",,,,,"Chiemgauer Münzfreunde, Chiemgau, Germany",,,12/20/2001,Amar-Suen.02.06.24,,2018-10-20,"Amar-Suen.02.06.01, Amar-Suen.02.06.24",20011220 ur3_catalogue,"AfO 40-41, 54 2",,,,,,bdtns:036895,,,Administrative,,,?,9027,0,100297,,Sumerian,,clay,CMF 2,,tablet,Ur III (ca. 2100-2000 BC),,,"AfO 40-41, 54 2",Puzriš-Dagan (mod. Drehem),,1993-1994,,,,,,,,,,?,no translation,?,,"&P100297 = AfO 40-41, 54, 2
+#atf: lang sux
+@tablet
+@obverse
+1. 3(disz) gu4 2(disz) ab2 e2-muhaldim
+2. u4 1(disz)-kam
+3. 1(disz) gu4 3(disz) ab2
+4. u4 2(disz)-kam
+5. 2(disz) gu4 4(disz) ab2
+6. u4 3(disz)-kam
+7. 4(disz) gu4 1(disz) ab2
+8. u4 4(disz)-kam
+9. 4(disz) gu4 2(disz) ab2
+10. u4 5(disz)-kam
+11. 1(disz) gu4 u4 6(disz)-kam
+12. 1(disz) gu4 3(disz) ab2
+13. u4 7(disz)-kam
+14. 3(disz) ab2 u4 8(disz)-kam
+15. 3(disz) gu4 1(disz) ab2
+16. u4 1(u) la2 1(disz)-kam
+17. 2(disz) gu4 4(disz) ab2 u4 1(u)-kam
+18. 1(disz) gu4 2(disz) ab2 u4 1(u) 1(disz)-kam
+@reverse
+1. 2(disz) gu4 u4 1(u) 2(disz)-kam
+2. 2(u) 2(disz) gu4 4(disz) ab2
+3. u4 1(u) 3(disz)-kam
+4. 1(disz) gu4 u4 1(u) 7(disz)-kam
+5. 4(disz) gu4 2(disz) ab2
+6. u4 1(u) 8(disz)-kam
+7. 1(disz) gu4 2(disz) ab2 u4 2(u) 1(disz)-kam
+8. 2(disz) gu4 2(disz) ab2 u4 2(u) 2(disz)-kam
+9. 4(disz) gu4 1(disz) ab2 u4 2(u) 3(disz)-kam
+10. 1(disz) gu4 u4 2(u) 4(disz)-kam
+11. e2-muhaldim-sze3
+$ blank space
+12. szunigin 5(u) 8(disz) gu4
+13. szunigin 3(u) 6(disz) ab2
+14. ki {d}en-lil2-la2-ta ba-zi
+15. iti a2-ki-ti
+16. mu {d}amar-{d}suen lugal-e ur-bi2-lum{ki} mu-hul
+@left
+1. 1(gesz2) 3(u) 4(disz) gu4 ab2 hi-<a>
+
+"
+,Šū-Suen.02.06.00 to Šū-Suen.02.12.00,,SS08,21198/zz001rkq76,cdlistaff,,"Barton, George A.",,,,,"private: Vaux, unlocated",,,12/20/2001,Šū-Suen.02.12.00,,2020-02-12,"Šū-Suen.02.06.00, Šū-Suen.02.12.00",20011220 ur3_catalogue,"AJSL 29, 135, no. 6",,,,,,bdtns:002494,,,Administrative,,,?,9048,0,100317,,Sumerian,150ppi 20160630,clay,Vaux —,,tablet,Ur III (ca. 2100-2000 BC),,,"AJSL 29, 135, no. 6",Puzriš-Dagan (mod. Drehem),,1912,,,S000279,,,,,,,?,no translation,?,,"&P100317 = AJSL 29, 135, no. 6
+#atf: lang sux
+@tablet
+@obverse
+1. 1(disz) udu-nita2 [x]
+2. 2(disz) masz2#-gal x
+3. kiszib3 lu2-x x
+4. 2(disz) udu-nita2
+5. kiszib3 ma-an-zi-da
+6. dumu lu2-sukkal-an-na
+7. ki ur-{d}gu-la-ma-ta
+@reverse
+1. ur-{d}[...]
+2. szu ba-ti
+$ blank space
+3. iti a2-ki-ti-ta
+4. iti sze-sag11-ku5-sze3
+5. mu ma2-[...]
+@seal 1
+1. ma-an-na
+2. dumu hu-wa-wa
+"
+,,,,21198/zz001rkqbr,cdlistaff,,"Edgerton, William F.",,,,,"private: Edgerton, Chicago, Illinois, USA",,,12/20/2001,Amar-Suen.04.04.29,,2018-10-20,Amar-Suen.04.04.29,20011220 ur3_catalogue,"AJSL 38, 141",,,,,,bdtns:006024,,,Administrative,,,?,9050,0,100320,,Sumerian,150ppi 20160630,clay,Edgerton 1,,tablet,Ur III (ca. 2100-2000 BC),,,"AJSL 38, 141",Puzriš-Dagan (mod. Drehem),,1921-1922,,,,,,,,,,?,no translation,?,,"&P100320 = AJSL 38, 141
+#atf: lang sux
+@tablet
+@obverse
+1. 3(u) 6(disz) udu niga
+2. 2(u) 8(disz) udu
+3. sa2-du11 ku5-ra2
+4. bala li-sza-num2 ensi2 mar2-da{ki}
+5. ki {d}szul-gi-iri-mu-ta
+6. u4 3(u) la2 1(disz)-kam
+@reverse
+1. mu-kux(DU)
+2. ab-ba-sa6-ga
+3. i3-dab5#
+$ blank space
+4. iti ki-siki-{d}nin-a-zu
+5. mu en-mah-gal-an-na en {d}nanna ba-hun
+@left
+1. 1(gesz2) 4(disz)
+"
+,,,,21198/zz001rksnc,cdlistaff,,"Talon, Philippe",,,,,"private: Kazmitcheff, unlocated",,,12/20/2001,Šū-Suen.04.04.05 (us2 year),,2020-02-12,Šū-Suen.04.04.05 (us2 year),20011220 ur3_catalogue,"Akkadica 021, 48",,,,,,bdtns:023013,,,Administrative,,,?,9058,0,100328,,Sumerian,150ppi 20160630,clay,Kazmitcheff 1,,tablet,Ur III (ca. 2100-2000 BC),,,"Akkadica 021, 48",Puzriš-Dagan (mod. Drehem),,1981,,,S000321,,,,,,,?,no translation,?,,"&P100328 = Akkadica 21, 48
+#atf: lang sux
+@tablet
+@obverse
+1. 4(disz) udu a-lum niga 3(disz)-kam us2
+2. 8(disz) udu niga 4(disz)-kam us2
+3. 1(disz) sila4
+4. be-li2-a-ri2-ik
+5. 2(disz) masz2-gal niga 4(disz)-kam us2
+6. 1(disz) sila4
+7. s,e-lu-usz-{d}da-gan
+8. 4(disz) udu u2
+9. 1(disz) sila4
+10. ku-ba-ba-e
+11. 4(disz) udu niga saga
+@reverse
+1. 6(disz) udu a-lum niga [saga]
+2. 2(u) udu a-lum niga saga us2
+3. 3(u) udu a-lum niga 3(disz)-kam us2
+4. ba-ba-ti
+5. u4 5(disz)-kam
+6. mu-kux(DU) lugal
+7. in-ta-e3-a i3-dab5
+8. [giri3] nu-ur2-{d}suen dub-sar
+9. iti# u5-bi2-gu7
+10. mu us2-sa {d}szu-{d}suen lugal uri5{ki}-ma-ke4 si-ma-num2{ki} mu-hul
+@left
+1. 1(gesz2) 2(u) 1(disz) udu
+@seal 1
+1. nu-ur2-{d}suen
+2. dub-sar
+3. dumu i-di3-er3-ra
+"
+,,was: Aernout 001,,21198/zz001rkspw,cdlistaff,,"Tanret, Michel",,,,,"private: Aernout, unlocated",,,12/20/2001,Amar-Suen.08.06.00,,2018-10-20,Amar-Suen.08.06.00,20011220 ur3_catalogue,"Akkadica 025, 08 1",,,,,,bdtns:023014,,,Administrative,,,?,9059,0,100329,,Sumerian,150ppi 20160630,clay,Anonymous 100329,,tablet,Ur III (ca. 2100-2000 BC),,,"Akkadica 025, 08 1",Puzriš-Dagan (mod. Drehem),,1981,,,,,,,,,,?,no translation,?,,"&P100329 = Akkadica 25, 8 1
+#atf: lang sux
+@tablet
+@obverse
+1. 1(gesz2) 1(u) 3(disz) [x] szimaszgi
+2. 5(disz) kir11#? gub
+3. 6(disz) udu 4(u) 6(disz) udu szimaszgi
+4. 1(disz) masz2-gal szimaszgi
+5. giri3 ba-na-x
+6. 4(u) ud5 szimaszgi 3(u) masz2-gal szimaszgi
+7. giri3 a-bi2-e2
+8. 4(u) 1(disz) udu 5(disz) masz2-gal
+9. giri3 puzur4-{d}tiszpak
+10. 1(u) 2(disz) masz2-gal 8(disz) masz2-gal szimaszgi
+11. giri3 a-za-ak-za-gaz
+12. 2(u) 1(disz) u8 1(gesz2) 1(u) 3(disz) u8 szimaszgi
+13. 5(disz) kir11 gub 1(gesz2) 4(disz) udu
+14. 4(u) 6(disz) udu szimaszgi
+15. giri3 sze-er-ha-num2
+16. 4(u) ud5 szimaszgi 3(u) la2 1(disz) masz2-gal szimaszgi
+@reverse
+1. giri3 i-ri-ib
+2. 3(u) udu giri3 e-la-ak-nu-id
+3. 1(u) 7(disz) masz2-gal 7(disz) masz2-gal szimaszgi
+4. giri3 ib-szi-ka
+5. szunigin 1(gesz2) 2(u) 2(disz) udu 1(gesz2) 3(u) 2(disz) udu szimaszgi
+6. szunigin 2(u) 1(disz) u8 2(gesz2) 2(u) 6(disz) u8 szimaszgi
+7. szunigin 1(u) kir11 gub 3(u) 4(disz) masz2-gal
+8. szunigin 1(gesz2) 1(u) 5(disz) masz2-gal szimaszgi
+9. szunigin 1(gesz2) 2(u) ud5 szimaszgi
+10. ki ab-ba-sa6-ga-ta
+11. nu-ur2-{d}suen i3-dab5
+$ blank space
+12. iti a2-ki-ti
+13. mu en# eridu{ki} ba-hun
+
+"
+,,,,21198/zz001rksqd,cdlistaff,,"Tanret, Michel",,,,,"private: De Beul, unlocated",,,12/20/2001,Amar-Suen.04.01.00,,2018-10-20,Amar-Suen.04.01.00,20011220 ur3_catalogue,"Akkadica 025, 08 2",,,,,,bdtns:023015,,,Administrative,,,?,9060,0,100330,,Sumerian,150ppi 20160630,clay,De Beul 1,,tablet,Ur III (ca. 2100-2000 BC),,,"Akkadica 025, 08 2",Puzriš-Dagan (mod. Drehem),,1981,,,,,,,,,,?,no translation,?,,"&P100330 = Akkadica 25, 8 2
+#atf: lang sux
+@tablet
+@obverse
+1. 5(disz) gukkal gesz-du3
+2. 3(disz) u8 gukkal
+3. 1(u) la2 1(disz) udu hur-sag
+4. 1(disz) u8 hur-sag
+5. [mu]-kux(DU) lugal
+@reverse
+1. lu2-{d}nanna szabra
+2. i3-dab5
+3. ki ab-ba-sa6-ga-ta ba-zi
+4. iti masz-da3-gu7
+5. mu en {d}nanna ba-hun-ga2
+"
+,,,,21198/zz001rksrx,cdlistaff,,"Limet, Henri",,,,,"Musée de la Bible et Terre Sainte, Institut Catholique, Paris, France",,,12/20/2001,Amar-Suen.03.06.20,,2018-10-20,Amar-Suen.03.06.20,20011220 ur3_catalogue,"Akkadica 078, 11",,,,,,bdtns:034758,,,Administrative,,,?,9061,0,100331,,Sumerian,,clay,MBTS —,,tablet,Ur III (ca. 2100-2000 BC),,,"Akkadica 078, 11",Puzriš-Dagan (mod. Drehem),,1992,,,,,,,,,,?,no translation,?,,"&P100331 = Akkadica 78, 11
+#atf: lang sux
+@tablet
+@obverse
+1. 1(disz) gukkal 2(disz) gukkal gesz-du3
+2. in-gi-mu-um
+3. [x] gukkal 2(disz) gukkal
+4. [...] IL2
+5. [...] x 2(disz) udu
+6. x [...]-nu-um
+7. mar-tu-me
+8. 1(disz) sila4 niga {d}szul-gi-zi-mu
+9. 1(disz) sila4 lu2-{d}x
+10. 1(disz) sila4 ensi2 szuruppak{ki}
+11. 1(disz) sila4 ur-{d}nin-gal elam
+12. 1(disz) sila4 niga lu2-{d}nin-szubur szabra
+13. 1(disz) sila4 szesz-kal-la
+@reverse
+1. 1(disz) sila4 ur-{d}en-lil2-la2 dub-sar
+2. 1(disz) sila4 na-bi2-{d}en-lil2
+3. 1(disz) udu a-lum gesz-du3
+4. 1(disz) gukkal ur-nigar{gar} gudu4
+5. 2(disz) masz2 x {d}en-lil2-la2
+6. 1(disz) sila4 za#-ri-iq
+# sic!
+7. 1(disz) sila4 sza3-ge
+8. u4 2(u)-kam
+9. mu-kux(DU)
+10. ab-ba-sa6-ga i3-dab5
+11. iti a2-ki-ti
+12. mu {d}gu-za-mah {d}en-lil2 ba-dim2
+"
+,,,,21198/zz001rkssf,cdlistaff,,"Limet, Henri",,,,,"Musée de la Bible et Terre Sainte, Institut Catholique, Paris, France",,,12/20/2001,Šū-Suen.08.05.00,,2020-02-12,Šū-Suen.08.05.00,20011220 ur3_catalogue,"Akkadica 078, 13",,,,,,bdtns:034759,,,Administrative,,,?,9062,0,100332,,Sumerian,,clay,MBTS —,,tablet,Ur III (ca. 2100-2000 BC),,,"Akkadica 078, 13",Puzriš-Dagan (mod. Drehem),,1992,,,,,,,,,,?,no translation,?,,"&P100332 = Akkadica 78, 13
+#atf: lang sux
+@tablet
+@obverse
+1. [x] 1(disz) udu niga saga us2
+2. [x] 5(disz) udu niga 3(disz)-kam us2
+3. 1(u) udu niga 4(disz)-kam us2
+4. 3(u) udu u2
+5. zi-ni-a ama ku-ba-tum
+6. u4 unu{ki}-sze3 i3-gen-na-a
+7. {d}nin-lil2-ama-mu
+8. [...] maszkim#
+9. [...]
+@reverse
+1. [a2] ge6-ba-a
+2. [u4] 1(u) 3(disz)-kam
+3. ki puzur4-{d}en-lil2-ta ba-zi
+4. giri3 er3-re-szum szar2-ra-ab-du
+5. iti ki-siki-{d}nin-a-zu
+6. mu {d}szu-{d}suen lugal uri5{ki}-ma-ke4 ma2#-gur8-mah [{d}en]-lil2 {d}nin-lil2-ra [mu]-ne-dim2
+@left
+1. 5(u)!
+"
+,,,,21198/zz001rksvg,"de Maaijer, Remco; Jagersma, Bram",,"Touzalin, Maryse",,,,,"National Museum of Syria, Aleppo, Syria",,,12/20/2001,Šulgi.45.10.00,20111123 corrected firth,2020-02-12,Šulgi.45.10.00,20011220 ur3_catalogue,Aleppo 002,,,,,,bdtns:023445,,,Administrative,,,?,9064,0,100334,,Sumerian,,clay,NMSA 3943,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,Aleppo 002,Puzriš-Dagan (mod. Drehem),,1982,,,,,,,,,,?,no translation,?,,"&P100334 = Aleppo 002
+#atf: lang sux
+@tablet
+@obverse
+1. 2(disz) udu
+2. {d}en-[lil2]
+3. 2(disz) udu
+4. {d}nin-lil2
+5. {d}nansze-uszumgal maszkim
+@reverse
+1. iti u4 <1(u)> la2 2(disz) [ba-ra-zal]
+2. zi-ga
+3. ki na-lu5
+4. iti ezem-an-na
+5. mu ur-bi2-lum{ki} ba-hul
+"
+,,,,21198/zz001rksw0,"de Maaijer, Remco; Jagersma, Bram",,"Touzalin, Maryse",,,,,"National Museum of Syria, Aleppo, Syria",,,12/20/2001,Šulgi.47.01.00 (us2 year),20111123 corrected firth,2020-02-12,Šulgi.47.01.00 (us2 year),20011220 ur3_catalogue,Aleppo 003,,,,,,bdtns:023446,,,Administrative,,,?,9065,0,100335,,Sumerian,,clay,NMSA 3970,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,Aleppo 003,Puzriš-Dagan (mod. Drehem),,1982,,,,,,,,,,?,no translation,?,,"&P100335 = Aleppo 003
+#atf: lang sux
+@tablet
+@obverse
+1. 2(disz) udu
+2. 1(disz) sila4
+3. 1(disz) sila4 ga
+4. ba-usz2
+5. u4 8(disz)-kam
+@reverse
+1. ki na-lu5-ta
+2. ur-nigar{gar}
+3. szu ba-ti
+4. iti masz-da3-gu7
+5. mu us2-sa ki-masz{ki} ba-hul
+"
+,,,,21198/zz001rksxh,cdlistaff,,"Touzalin, Maryse",,,,,"National Museum of Syria, Aleppo, Syria",,,12/20/2001,Šulgi.46.08.00,20111123 corrected firth,2020-02-12,Šulgi.46.08.00,20011220 ur3_catalogue,Aleppo 004,,,,,,bdtns:023447,,,Administrative,,,?,9066,0,100336,,Sumerian,,clay,NMSA 3522,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,Aleppo 004,Puzriš-Dagan (mod. Drehem),,1982,,,,,,,,,We do not have a digital transliteration of this text?,?,no translation,?,,"&P100336 = Aleppo 004
+#atf: lang sux
+@tablet
+@obverse
+1. [x] gu4 niga
+2. 4(disz)#? amar ku5 mu 2(asz) niga
+3. 1(u) 5(disz) gu4-gesz szu-gid2
+4. siskur2 gu-la2 e2 {d}en-lil2 {d}nin-lil2
+5. iti u4 2(u) 6(disz) ba-zal
+@reverse
+1. ki lu2-dingir-ra-ta
+2. na-sa6 i3-dab5
+$ 1 line blank
+3. iti szu-esz-sza
+4. mu ki-masz{ki} u3 hu#-ur5-ti{ki} ba-hul
+"
+,,,,21198/zz001qrrm6,"de Maaijer, Remco; Jagersma, Bram",,"Touzalin, Maryse",,,,,"National Museum of Syria, Aleppo, Syria",,,12/20/2001,Amar-Suen.02.08.00,20111123 corrected firth,2018-10-20,Amar-Suen.02.08.00,20011220 ur3_catalogue,Aleppo 006,,,,,,bdtns:023449,,,Administrative,,,?,9068,0,100338,,Sumerian,,clay,NMSA 3994,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,Aleppo 006,Puzriš-Dagan (mod. Drehem),,1982,,,,,,,,,,?,no translation,?,,"&P100338 = Aleppo 006
+#atf: lang sux
+@tablet
+@obverse
+1. 1(disz) dusu2-nita2
+2. u4 3(u) la2 1(disz)-kam
+3. ba-usz2
+4. ki szu-{d}idim
+# idim = asz.asz@inv
+5. ur-nigar{gar}
+@reverse
+1. szu ba-ti
+2. iti szu-esz-sza
+3. mu {d}amar-{d}suen lugal-e ur-bi2-lum{ki} mu-hul
+"
+,,,,21198/zz001qrrnq,"de Maaijer, Remco; Jagersma, Bram",,"Touzalin, Maryse",,,,,"National Museum of Syria, Aleppo, Syria",,,12/20/2001,Amar-Suen.03.02.00,20111123 corrected firth,2018-10-20,Amar-Suen.03.02.00,20011220 ur3_catalogue,Aleppo 007,,,,,,bdtns:023450,,,Administrative,,,?,9069,0,100339,,Sumerian,,clay,NMSA 4058,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,Aleppo 007,Puzriš-Dagan (mod. Drehem),,1982,,,,,,,,,,?,no translation,?,,"&P100339 = Aleppo 007
+#atf: lang sux
+@tablet
+@obverse
+1. 1(disz) udu niga
+2. 3(disz) sila4# [...]
+3. 1(disz) masz2-gal
+4. ba-usz2
+5. u4 5(disz)-kam
+6. ki lu2-dingir-ra#-[ta]
+@reverse
+1. ur-nigar[{gar}]
+2. szu ba-ti#
+3. iti ses-da-gu7
+4. mu {d}amar-{d}suen lugal-e {gesz}gu-za {d}en-lil2 in-dim2
+"
+,,,,21198/zz001q9vnb,cdlistaff,,"Bauer, Josef",,,,,"private: Berlin, Germany",,,12/20/2001,Šū-Suen.02.12d.00 (intercalated),,2020-02-12,Šū-Suen.02.12d.00 (intercalated),20011220 ur3_catalogue,"AoN 9-17, p. 8, no. 17",,,,,,bdtns:022628,,,Administrative,,,?,9568,0,100838,,Sumerian,150ppi 20160630,clay,unknown,,tablet,Ur III (ca. 2100-2000 BC),,,"AoN 9-17, p. 8, no. 17",Puzriš-Dagan (mod. Drehem),,1980,,,,,,,,,,?,no translation,?,,"&P100838 = AltorNot 9-17, p. 8, no. 17
+#atf: lang sux
+@tablet
+@obverse
+1. 4(disz) gin2 la2 igi-4(disz)-gal2
+2. ku3-sig17 husz-a
+3. ugula-kam
+4. da-da gala
+5. szu ba-ti
+6. zi-ga
+@reverse
+1. sza3 puzur4-isz-{d}da-gan
+2. iti diri sze-sag11-ku5
+3. mu ma2 {d}en-ki-ka ba-dim2
+"
+,,,SH43,21198/zz001qb4km,cdlistaff,,"Buccellati, Giorgio",,,,,"Oriental Institute, University of Chicago, Chicago, Illinois, USA",,,12/20/2001,Amar-Suen.07.01.04 (us2 year),,2018-10-20,Amar-Suen.07.01.04 (us2 year),20011220 ur3_catalogue,Amorites 02,,,,,,bdtns:047259,,,Administrative,,,34,9691,0,100967,,Sumerian,150ppi 20160630,clay,OIM A02882,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,Amorites 02,Puzriš-Dagan (mod. Drehem),,1966,"Hilgert, Markus, OIP 121 (2003) 543",,,,,,,,,16,no translation,30,,"&P100967 = Amorites 02 (pl.1)
+#atf: lang sux
+@tablet
+@obverse
+1. 5(disz) udu niga
+2. ki na-ap-la-num2 mar-tu-sze3 kur mar-tu-sze3 ma2-a ba-a-gub
+3. giri3 ad-da-sa6-ga aga3-us2
+@reverse
+1. ARAD2-mu maszkim
+2. iti u4 4(disz) ba-zal
+3. ki szu-ma-ma-ta
+4. ba-zi
+5. iti masz-da3#-gu7
+6. mu us2-sa sza-asz-ru{ki} ba-hul
+@left
+1. 5(disz)
+"
+,,,,21198/zz001qp4k3,"Molina, Manuel",,"Schneider, Nikolaus",,,,,"Montserrat Museum, Barcelona, Spain",,,12/20/2001,00.00.07.00,,2018-10-20,00.00.07.00,20011220 ur3_catalogue,"AnOr 07, 157",,,,,,bdtns:008029,,,Administrative,,,40,10172,0,101452,,Sumerian,150ppi 20160630,clay,MM 0205,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"AnOr 07, 157",Puzriš-Dagan (mod. Drehem),,1932,"Molina, Manuel, MVN 18, 157; edition AuOr. Suppl. 11 (1996)","OrAnt. 22, 96",,,,,,,,17,no translation,36,,"&P101452 = AnOr 07, 157
+#atf: lang sux
+@tablet
+@obverse
+1. 2(u) 6(disz) udu masz2 hi-a
+2. 1(disz) masz2-lah5
+3. tum-ma-al-sze3
+@reverse
+1. giri3 a-pi-la-sza x
+2. sza3-bi-ta
+3. 1(u) 8(disz) udu 1(disz) masz2-lah5
+4. babila2-sze3
+5. iti ezem-{d}szul-gi
+"
+,,,,21198/zz001r44c7,"Sigrist, Marcel",,"Sigrist, Marcel",,,,,"Siegfried H. Horn Museum, Institute of Archaeology, Andrews University, Berrien Springs, Michigan, USA",,,12/20/2001,00.00.00.00,,2018-10-20,00.00.00.00,20011220 ur3_catalogue,"AUCT 1, 411",,,,,,bdtns:026853,,,Administrative,,,?,12153,0,103256,,Sumerian,150ppi 20160630,clay,AUAM 73.1227,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"AUCT 1, 411",Puzriš-Dagan (mod. Drehem),,1984,,,,,,,,,,?,no translation,?,,"&P103256 = AUCT 1, 411
+#atf: lang sux
+@tablet
+@obverse
+1. 1(gesz2) 4(disz) udu masz2 hi-a
+2. kiszib3 du11-ga
+3. 8(disz) udu dub sipa ur
+4. 1(u) 6(disz) udu sza3 tum-ma-al
+5. giri3 u4-de3-nig2-sa6-ga
+6. 2(u) 8(disz) udu didli
+@reverse
+1. bar-ta gal2-la
+2. giri3 u4-de3-nig2-sa6-ga
+3. giri3 ur-mes
+4. u3 giri3 a-a-dingir
+5. 1(gesz2) 5(u) 6(disz) udu
+6. sza3-bi-ta
+7. 1(gesz2) 2(disz) udu dub ur-tur
+8. 3(u) bar-ta gal2-la
+9. zi-ga-am3
+@left
+1. 2(u) 4(disz) udu nig2-ka9-ak ib2-tak4 giri3 {d}en-lil2
+"
+,,,,21198/zz001rmv9m,"Sigrist, Marcel",,"Sigrist, Marcel",,,,,"Siegfried H. Horn Museum, Institute of Archaeology, Andrews University, Berrien Springs, Michigan, USA",,,12/20/2001,Amar-Suen.02.09.08,,2018-10-20,Amar-Suen.02.09.08,20011220 ur3_catalogue,"AUCT 2, 265",,,,,,bdtns:029623,,,Administrative,,,?,12980,0,104083,,Sumerian,150ppi 20160630,clay,AUAM 73.0532,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"AUCT 2, 265",Puzriš-Dagan (mod. Drehem),,1988,,,,,,,,,,?,no translation,?,,"&P104083 = AUCT 2, 265
+#atf: lang sux
+@tablet
+@obverse
+1. 3(disz) gukkal gesz-du3 niga
+2. mu-kux(DU) lugal
+3. u4 8(disz)-kam
+4. ki na-ra-am-i3-li2-ta
+5. iri-sa12-rig7{ki}-sze3
+6. zabar-dab5
+7. i3-dab5
+@reverse
+$ blank space
+1. iti ezem-mah
+2. mu {d}amar-{d}suen lugal-e ur-bi2-lum{ki} mu-hul
+@left
+1. 3(disz)
+"
+,,,,21198/zz001qmqkd,cdlistaff,,"Molina, Manuel",,,,,"Facultad de Geografía e Historia, Universidad de Santiago de Compostela, Santiago de Compostela, Spain",,,12/20/2001,Amar-Suen.01.09.00,,2021-06-08,Amar-Suen.01.09.00,20011220 ur3_catalogue,"AuOr 10, 087 1",,,,,,bdtns:034788,,,Administrative,,,?,13623,0,104731,,Sumerian,,clay,FGH —,,tablet,Ur III (ca. 2100-2000 BC),,,"AuOr 10, 087 1",Puzriš-Dagan (mod. Drehem),,1992,,,,,,,,,,?,no translation,?,,"&P104731 = AuOr 10, 87 1
+#atf: lang sux
+@tablet
+@obverse
+1. 3(u) 8(disz) gu4
+2. 2(disz) ab2
+3. 1(gesz'u) 2(gesz2) 1(u) udu
+4. 1(gesz2) 5(u) u8#
+5. ki ab-ba-sa6-ga-ta
+@reverse
+1. zabar-dab5 ensi2 iri-sa12-rig7{ki} i3-dab5
+$ single ruling
+2. iti ezem-mah
+3. mu {d}amar-{d}suen lugal
+@left
+1. 1(gesz'u) 4(gesz2) 4(u)
+"
+,,,,21198/zz001r0858,cdlistaff,,"Keiser, Clarence E.",,,,"CBCY 03, p. 065, NBC 01512","Nies Babylonian Collection, Yale Babylonian Collection, New Haven, Connecticut, USA",,,12/20/2001,Šū-Suen.01.10.00,,2020-02-12,Šū-Suen.01.10.00,20011220 ur3_catalogue,"BIN 03, 438",,,,,,bdtns:016446,,,Administrative,,,?,15111,0,106245,,Sumerian,150ppi 20160630,clay,NBC 01512,,tablet,Ur III (ca. 2100-2000 BC),,,"BIN 03, 438",Puzriš-Dagan (mod. Drehem),,1971,,,S000073,,,,,,,?,no translation,?,,"&P106245 = BIN 03, 438
+#atf: lang sux
+@tablet
+@obverse
+1. 4(disz) udu
+2. ki na-ra-am-{d}iszkur-ta
+3. du11-ga i3-dab5
+@reverse
+1. iti ezem-an-na
+2. mu {d}szu-{d}suen lugal
+@seal 1
+1. du11-ga dub-sar
+2. dumu lu2-{d}nin-gir2-su
+3. sipa na-gab2-tum
+"
+,,check,,21198/zz001w8q27,"Hilgert, Markus",,"Hilgert, Markus",early Drehem series (Shulgi-simti archive),,,,"Oriental Institute, University of Chicago, Chicago, Illinois, USA",,,12/20/2001,Šulgi.42.07.09,,2020-02-12,Šulgi.42.07.09,20011220 ur3_catalogue,"OIP 115, 079",,,,,,bdtns:046295,,,Administrative,,,50.5,32033,0,123240,,Sumerian,,clay,OIM A02794,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"OIP 115, 079",Puzriš-Dagan (mod. Drehem),,1998,,,,,,,,,,19,no translation,37,,"&P123240 = OIP 115, 079
+#atf: lang sux
+@tablet
+@obverse
+1. 1(disz) udu niga
+2. {d}al-la-tum
+3. [iti]-ta u4 5(disz) ba-ta-zal
+4. 1(disz) gu4 u2
+5. 5(disz) udu niga
+6. 1(disz) u8 niga
+7. 1(disz) ud5 niga
+8. e2-muhaldim-sze3
+9. 2(disz) udu niga 1(disz) sila4
+10. siskur2-sze3
+11. u4 1(disz)-kam
+@reverse
+1. iti-ta u4 6(disz) ba-ta-zal
+2. 1(disz) udu niga sza3 ga2-udu-ka
+3. 1(disz) sila4 {d}nin-sun2
+4. 1(disz) masz2 za3 du-de3
+5. 1(disz) udu niga 1(disz) sila4
+6. siskur2-sze3 u4 2(disz)-kam
+7. iti-ta u4 7(disz) ba-ta-zal
+8. 1(disz) udu niga 1(disz) u8 gu4-e-us2-sa
+9. 1(disz) sila4 nig2 ki-zah3-sze3
+10. u4 3(disz)-kam
+11. iti-ta u4 8(disz) ba-ta-zal
+12. 2(disz) udu niga siskur2-sze3
+13. 1(disz) sila4 niga nig2-gu7 lugal-sze3
+14. u4 4(disz)-kam
+15. iti-ta u4 1(u) la2 1(disz) ba-ta-zal
+16. ga2-udu-sze3 e3-a
+@left
+1. zi-ga iti ezem-{d}szul-gi
+2. mu sza-asz-ru{ki} ba-hul
+"
+,,check,,21198/zz001w8q5s,"Hilgert, Markus",,"Hilgert, Markus",early Drehem series (Shulgi-simti archive),,,,"Oriental Institute, University of Chicago, Chicago, Illinois, USA",,,12/20/2001,Šulgi.45.11.00,,2020-02-12,Šulgi.45.11.00,20011220 ur3_catalogue,"OIP 115, 085",,,,,,bdtns:046301,,,Administrative,,,34.5,32036,0,123243,,Sumerian,,clay,OIM A02800,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"OIP 115, 085",Puzriš-Dagan (mod. Drehem),,1998,,,,,,,,,,15,no translation,28,,"&P123243 = OIP 115, 085
+#atf: lang sux
+@tablet
+@obverse
+1. 2(disz) sila4
+2. me-esz18-dar
+3. mu-kux(DU)
+4. {d}szul-gi-si2-<im>-tum
+5. ur-{d}lugal-edin-[ka]
+@reverse
+1. i3-dab5
+2. iti ezem-me-ki-gal2
+$ blank space
+3. mu ur-bi2-lum{ki} ba-hul
+$ 1 line blank
+"
+,,check,,21198/zz001w2mrf,"Hilgert, Markus",,"Hilgert, Markus",,,,,"Oriental Institute, University of Chicago, Chicago, Illinois, USA",,,12/20/2001,Šulgi.42.06.00,,2020-02-12,Šulgi.42.06.00,20011220 ur3_catalogue,"OIP 115, 003",,,,,,bdtns:046219,,,Administrative,,,37,32119,0,123329,,Sumerian,150ppi 20160630,clay,OIM A03077,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"OIP 115, 003",Puzriš-Dagan (mod. Drehem),,1998,,,,,,,,,,16,no translation,33,,"&P123329 = OIP 115, 003
+#atf: lang sux
+@tablet
+@obverse
+1. 4(u) 5(disz) gu4 niga
+2. 1(gesz2) 1(u) 5(disz) gu4 [...]
+3. 1(gesz'u) 6(gesz2) [udu]
+4. 4(gesz2) [x]
+5. mu-[kux(DU) ... x]
+@reverse
+1. [ki] na-[x-...] NI [...]
+2. bu3-u2-[du]
+3. nig2-ba lugal
+4. [iti a2]-ki-ti#
+5. mu sza-asz-ru{ki} ba-hul
+"
+,,check,,21198/zz001vjs3w,"Hilgert, Markus",,"Hilgert, Markus",,,,,"Oriental Institute, University of Chicago, Chicago, Illinois, USA",,,12/20/2001,Šulgi.47.01.00 (us2 year),,2020-02-12,Šulgi.47.01.00 (us2 year),20011220 ur3_catalogue,"OIP 115, 271",,,,,,bdtns:046487,,,Administrative,,,34.5,32229,0,123441,,Sumerian,,clay,OIM A04323,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"OIP 115, 271",Puzriš-Dagan (mod. Drehem),,1998,,,,,,,,,,16,no translation,31,,"&P123441 = OIP 115, 271
+#atf: lang sux
+@tablet
+@obverse
+1. 1(gesz2) 1(u) u8
+2. 4(u) 4(disz) udu-nita2
+3. szu-gid2 udu iri-sa12-rig7{ki}
+4. [giri3 x]-kal-la
+@reverse
+1. [ki] zabar-dab5-ta
+2. mu-kux(DU)
+3. na-sa6 i3-dab5
+$ 1 line blank
+4. iti masz-da3-gu7
+5. [mu] us2-sa ki-masz{ki} ba-hul
+"
+,,check,,21198/zz001rs402,"Hilgert, Markus",,"Hilgert, Markus",,,,,"Oriental Institute, University of Chicago, Chicago, Illinois, USA",,,12/20/2001,Šulgi.26.07.00 (us2 year),20111123 corrected firth,2020-02-12,Šulgi.26.07.00 (us2 year),20011220 ur3_catalogue,"OIP 115, 001",,,,,,bdtns:046217,,,Administrative,,,48,32271,0,123484,,Sumerian,150ppi 20160630,clay,OIM A04587,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"OIP 115, 001",Puzriš-Dagan (mod. Drehem),,1998,,,,,,,,,,20,no translation,39,,"&P123484 = OIP 115, 001
+#atf: lang sux
+@tablet
+@obverse
+1. 2(disz) [...]
+2. 3(asz) gu2 [siki x]-kam [us2?]
+3. 2(disz) gu4 siki ge6-[ge6]
+4. siki udu mu-kux(DU) lugal
+5. ki na-<ra>-am-i3-li2-ta
+6. {d}ba-ba6-eb2-gu-ul-e
+@reverse
+1. szu ba-ti
+2. e2-sag-da-na
+3. nibru{ki}-ka
+4. iti ezem-{d}szul-gi-ra
+5. mu us2-sa si-mu-ru-um{ki} ba-hul
+$ blank space
+"
+,,check,,21198/zz001w8nfz,"Hilgert, Markus",,"Hilgert, Markus",early Drehem series (Shulgi-simti archive),,,,"Oriental Institute, University of Chicago, Chicago, Illinois, USA",,,12/20/2001,Šulgi.35.02.00 (us2 year),,2020-02-12,Šulgi.35.02.00 (us2 year),20011220 ur3_catalogue,"OIP 115, 028",,,,,,bdtns:046244,,,Administrative,,,28,32310,0,123525,,Sumerian,,clay,OIM A04793,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"OIP 115, 028",Puzriš-Dagan (mod. Drehem),,1998,,,,,,,,,,14,no translation,26,,"&P123525 = OIP 115, 028
+#atf: lang sux
+@tablet
+@obverse
+1. 3(disz) ad7 gu4
+2. 5(u) 8(disz) ad7 udu u2
+3. 7(disz) ad6? masz2
+4. zi-ga
+5. ki be-li2-du10-ta
+@reverse
+$ blank space
+1. iti ses-da-gu7
+2. mu us2-sa an-sza-an{ki} ba-hul
+"
+,,check,,21198/zz001w73mc,"Hilgert, Markus",,"Hilgert, Markus",,,,,"Oriental Institute, University of Chicago, Chicago, Illinois, USA",,,12/20/2001,Šulgi.47.01.00 (us2 year),,2020-02-12,Šulgi.47.01.00 (us2 year),20011220 ur3_catalogue,"OIP 115, 272",,,,,,bdtns:046488,,,Administrative,,,32.5,32346,0,123561,,Sumerian,,clay,OIM A04985,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"OIP 115, 272",Puzriš-Dagan (mod. Drehem),,1998,,,,,,,,,,15,no translation,30,,"&P123561 = OIP 115, 272
+#atf: lang sux
+@tablet
+@obverse
+1. 1(gesz2) 2(u) 6(disz) ud5
+2. 3(disz) masz2-nita2
+3. szu-gid2 udu iri-sa12-rig7{ki}
+4. giri3 a-da-lal3 szusz3
+@reverse
+1. ki zabar-dab5-ta
+2. mu-kux(DU)
+3. na-sa6 i3-dab5
+$ 1 line blank
+4. iti masz-da3-gu7
+5. [mu] us2-sa ki-masz{ki} ba-hul
+"
+,,check,,21198/zz001w08f2,"Hilgert, Markus",,"Hilgert, Markus",,,,,"Oriental Institute, University of Chicago, Chicago, Illinois, USA",,,12/20/2001,Amar-Suen.08.12.19,,2018-10-20,Amar-Suen.08.12.19,20011220 ur3_catalogue,"OIP 121, 109",,,,,,bdtns:046825,,,Administrative,,,45,32607,0,123839,,Sumerian,150ppi 20160630,clay,OIM A04509,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,"OIP 121, 109",Puzriš-Dagan (mod. Drehem),,2003,,,,,,,,,,18,no translation,36,,"&P123839 = OIP 121, 109
+#atf: lang sux
+@tablet
+@obverse
+1. [...] gal2#?-la
+2. [...] 1(disz) sila4
+3. [x x-{d}]szul-gi
+4. 1(disz) gu4# niga 1(u) la2 1(disz) udu 1(disz) sila4
+5. be#-li2#-dan ugula-gesz2-da# lu2#?-giri17-zal [x]
+6. 3(disz) udu niga 1(disz) [...]
+7. ensi2 szuruppak[{ki}]
+8. 1(disz) sila4 ur#-tur nu-[banda3]
+@reverse
+1. 1(disz) sila4 giri3-ni-i3#-sa6 nu-banda3#
+2. u4# 2(u)# la2 1(disz)-kam
+3. mu#-kux(DU)
+4. ab-ba-sa6-ga
+5. i3-dab5
+6. giri3# nu-ur2-{d}suen dub-sar
+7. [iti] sze#-[sag11]-ku5
+8. [mu] en# eridu{ki} ba-hun
+@left
+1. 2(u) 2(disz)#
+"
+,,,,21198/zz001vm9gq,"Jagersma, Bram",,"Yildiz, Fatma & Gomi, Tohru",,,,,"Arkeoloji Müzeleri, Istanbul, Turkey",,,12/20/2001,Amar-Suen.01.03.12,,2018-10-20,Amar-Suen.01.03.12,20011220 ur3_catalogue,"PDT 2, 1063",,,,,,bdtns:031198,,,Administrative,,,?,35132,0,126402,,Sumerian,,clay,Ist PD —,,tablet,Ur III (ca. 2100-2000 BC),,,"PDT 2, 1063",Puzriš-Dagan (mod. Drehem),,1988,,,,,,,,,,?,no translation,?,,"&P126402 = PDT 2, 1063
+#atf: lang sux
+@tablet
+@obverse
+1. 5(disz) udu niga 1(disz) sila4
+2. ensi2 kuara2{ki}
+3. 1(disz) masz2 ur-{d}nin-gubalag
+4. 1(disz) sila4 ensi2 gir2-su{ki}
+5. 1(disz) sila4 ensi2 adab{ki}
+6. 2(disz) udu 1(disz) sila4
+7. du10-i3-li2 aga3-us2
+@reverse
+1. 1(disz) sila4 1(disz) amar masz-da3
+2. ba-ah-zu-zu
+3. 1(disz) sila4 ku-da-num2
+$ 1 line blank
+4. mu-kux(DU) na-sa6 i3-dab5
+5. iti u5-bi2-gu7
+6. mu# {d}amar-{d}suen lugal
+@left
+1. u4 1(u) 2(disz)-kam
+"
+,,,,21198/zz001xc6bw,cdlistaff,,"Legrain, Leon",,,,,"Institut Catholique, Paris, France",,,12/20/2001,Šulgi.47.11d.26 (intercalated) (us2 year),,2020-02-12,Šulgi.47.11d.26 (intercalated) (us2 year),20011220 ur3_catalogue,TRU 118,,,,,,bdtns:003395,,,Administrative,,,47,43202,0,134882,,Sumerian,150ppi 20160630,clay,ICP 0118,,tablet,Ur III (ca. 2100-2000 BC),,600ppi 20160630,TRU 118,Puzriš-Dagan (mod. Drehem),,1912,,"ASJ 7, 171",,,,,,,,23,no translation,39,,"&P134882 = TRU 118
+#atf: lang sux
+@tablet
+@obverse
+1. 1(disz) masz-da3 e2-a-i3-li2
+2. 2(disz) sila4 szesz-da-da sanga
+3. 4(disz) udu niga 1(disz) sila4
+4. ensi2 gir2-su{ki}
+5. 1(disz) szeg9-bar-munus 1(disz) sila4
+6. en {d}x [x]
+7. 4(disz) udu niga 1(disz) sila4
+8. ensi2 umma[{ki}]
+@reverse
+1. 1(disz) u8 sila4 nu2-a
+2. 2(disz) ud5 masz2 nu2-a
+3. ur-{d}suen
+4. 1(disz) sila4 {d}nanna-lu2-du10
+5. 1(disz) amar masz-da3 tu-li2-id#-{d#}utu#
+6. mu-kux(DU) na-sa6 i3-dab5
+7. iti diri ezem-me-ki-gal2 us2-sa
+8. mu us2-sa ki-masz{ki} ba-hul
+@left
+1. u4 2(u) 6(disz)-kam
+"
+,,,,21198/zz001tbhrr,cdlistaff,,"Owen, David I.",,,,,"Valley Library, Oregon State University, Corvallis, Oregon, USA",,,7/11/2002,Amar-Suen.05.06.27,,2018-10-20,Amar-Suen.05.06.27,20020711 molina,Fs Lipinski 215 Kerr 1,,,,,,bdtns:038120,,,Administrative,,,?,54327,0,200533,,Sumerian,150ppi 20160630,clay,OSU 1,,tablet,Ur III (ca. 2100-2000 BC),,,Fs Lipinski 215 Kerr 1,Puzriš-Dagan (mod. Drehem),,1995,,,,,,,,,,?,no translation,?,,"&P200533 = Fs Lipinski 215 Kerr 1
+#atf: lang sux
+@tablet
+@obverse
+1. 1(disz) gukkal
+2. 1(disz) gukkal gesz-du3
+3. 3(disz) masz2 i-za-re-um
+4. 1(disz) udu a-lum
+5. 2(disz) masz2
+6. e-bi2-sze-hu
+7. 1(disz) udu
+8. 1(disz) udu a-lum gesz-du3
+9. 1(disz) masz2 na-hi-bu-um
+10. 2(disz) gukkal
+11. 1(disz) u8 gukkal
+12. me-er-ti-um
+13. 1(disz) udu a-lum gesz-du3
+14. 2(disz) masz2
+15. mi-il-ga-nu-um
+16. 1(disz) udu
+17. 2(disz) udu a-lum gesz-du3
+18. szu-ma-nu-um
+@reverse
+1. 2(disz) gukkal
+2. 1(disz) gukkal gesz-du3
+3. ba-la-nu-um
+4. 1(disz) gukkal gesz-du3
+5. 1(disz) u8 gukkal 1(disz) masz2
+6. pi-e-ru-um
+7. 3(disz) masz2
+8. i-la-an-ti-da
+9. 1(disz) udu
+10. 1(disz) gukkal
+11. 1(disz) masz2 i-ku-nu-um
+12. 1(disz) gukkal
+13. 2(disz) masz2 u3-sza-ti-bu
+14. 1(disz) udu
+15. 1(disz) masz2 a-mur-da-ku-um
+16. mar-tu-me
+17. bad3{ki}-ta
+18. 4(disz) udu niga 1(disz) udu
+19. en-sza3-ku3-ge en {d}nansze
+20. 1(disz) sila4 ur-{d}asar-lu2-hi
+21. 1(disz) masz2 lugal-inim-gi-na szabra
+22. u4 2(u) 7(disz)-kam
+23. mu-kux(DU) ab-ba-sa6-ga i3-dab5
+24. iti a2-ki-ti
+25. mu en-unu6-gal {d}inanna ba-hun
+26. 4(u) 4(disz)
+"
+,,,,21198/zz0022c91q,"Ozaki Tohru; Sigrist, Marcel",,"Sigrist, Marcel & Ozaki Tohru",,,,,"Yale Babylonian Collection, New Haven, Connecticut, USA",,,10/23/2009,Šulgi.39.02.00 (us2-us2 year),,2020-02-19,Šulgi.39.02.00 (us2-us2 year),20091023 cdliadmin_molina,"BPOA 07, 2555",,,,,,bdtns:168448,,,Administrative,,,,225883,0,391017,,Sumerian,,clay,YBC 16013,,tablet,Ur III (ca. 2100-2000 BC),,,"BPOA 07, 2555",Puzriš-Dagan (mod. Drehem),,2009,,,,,,,,,,,no translation,,,"&P391017 = BPOA 7, 2555
+#atf: lang sux
+@tablet
+@obverse
+1. 1(disz) uz-tur niga
+2. mu <e2>-gal-la-a-sze3
+3. 1(disz) uz-tur
+4. e2-u4-7(disz)-[sze3]
+5. 4(disz) tu-[gur4]
+6. a-ra2 1(disz)-kam
+7. 5(disz) tu-[gur4]
+8. a-ra2 2(disz)-kam
+9. 1(disz) tu-[gur4]
+@reverse
+1. a-ra2 3(disz)-kam
+2. 1(disz) uz-tur
+3. 3(disz) tu-gur4
+4. ba-usz2-usz2 e2-gal-la [ba-an-ku4?]
+5. 1(disz) uz-tur
+6. nig2-gu7 nin-ga2
+7. zi-ga a2-bi2-[li2-a]
+8. iti ses-da-gu7
+9. mu us2-sa bad3 [ma-da] ba-du3 mu us2-sa-bi
+"
+,,,,21198/z1903910,"bdtns; Englund, Robert K.",,"Foster, Benjamin R. & Payne, Elizabeth E.",,,,,"Mount Holyoke College, South Hadley, Massachusetts, USA",,,7/24/2014,Amar-Suen.09.11.00,,2018-10-21,Amar-Suen.09.11.00,20140724 cdliadmin,"OrNS 81, 288-290 10",,,,,,bdtns:193434,,,Administrative,,,?,299503,0,467618,,Sumerian,,clay,MHC 06,,tablet,Ur III (ca. 2100-2000 BC),,,"OrNS 81, 288-290 10",Puzriš-Dagan (mod. Drehem),,2012,,,S000518,,,,,,,?,no translation,?,,"&P467618 = OrNS 81, 288-290 10
+#atf: lang sux
+@tablet
+@obverse
+1. 2(disz) udu niga saga 1(disz) udu [niga]
+2. 2(disz) masz2-gal niga {d}en-lil2
+3. 2(disz) udu niga saga 1(disz) udu niga
+4. 2(disz) masz2-gal niga {d}nin-lil2
+5. 3(disz) masz2-gal niga {d}szu-zi-an-na
+6. 1(disz) udu niga 3(disz)-kam us2 1(disz) udu niga
+7. 3(disz) masz2-gal niga du6-ku3
+8. 2(disz) udu niga {d}nin-urta
+9. 2(disz) udu niga {d}EN-[...]
+10. 2(disz) udu niga {d}nin-TE-[...]
+11. udu esz3-esz3-kam
+12. 1(disz) udu niga 3(disz)-kam us2 1(disz) [udu niga]
+13. 2(disz) masz2-gal niga ki-an-na {d}nin-sun2
+14. 1(disz) udu niga [2(disz)] masz2-gal niga
+15. {d}en-lil2
+16. 1(disz) udu niga 2(disz) masz2-gal niga
+17. {d}nin-lil2
+18. mu gug? an-na
+19. {d}nin-sun2-ka
+@reverse
+1. 1(disz) udu niga {d}nin-isin2{si}-na {d}nin-lil2 ama-ag2
+2. e2 {d}nin-lil2-la2-sze3 kux(KWU147)-ra
+3. 1(disz) udu niga 1(disz) masz2-gal niga u2-sag {d}nin-lil2
+4. lugal kux(KWU147)-ra
+5. 1(disz) udu niga gu4-e-us2-sa {d}pa-bil3-sag
+6. 1(disz) udu niga gu4-e-us2-sa {d}[...]
+7. 1(disz) udu niga gu4-e-us2-sa [...]
+8. 1(disz) udu niga gu4-e-us2-sa [...]
+9. ($ blank space $) lugal kux(KWU147)-ra
+10. 1(disz) udu niga gu4-e-us2-sa [...]
+11. 1(disz) udu niga gu4-e-us2-sa {d}[...]
+12. sza3-ge guru7-a lugal
+13. a-tu sagi maszkim
+$ blank space
+14. 1(disz) udu niga al?-sze6-ga2?
+15. mu szakkan6-e-ne-sze3
+16. e2-uz-ga
+17. ARAD2-mu maszkim
+18. e2-u4-x iti u4 1(u) 2(disz) ba-zal
+19. ki na-lu5-ta
+20. iti ezem!?(GAN2)-me-ki-gal2
+# some text moved to next line
+21. mu en {d}nanna kar-zi-da ba-hun
+@seal 1
+1. {d}amar-{d}suen
+2. lugal kal-ga
+3. lugal uri5{ki}-ma
+4. lugal an-ub-da limmu2-ba
+5. ur-{d}szul-pa-e3
+6. dub-sar
+7. dumu ur-{d}ha-ia3
+8. ARAD2-zu
+"
