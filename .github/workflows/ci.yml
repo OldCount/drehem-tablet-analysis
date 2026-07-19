@@ -21,3 +21,12 @@ jobs:
         run: ruff check src tests
       - name: Tests (bundled sample, no network)
         run: pytest
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t drehem .
+      - name: Run pipeline end to end in the container
+        run: docker run --rm drehem sh -c "drehem run-all --sample && drehem stats --sample"

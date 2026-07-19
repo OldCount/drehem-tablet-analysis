@@ -55,6 +55,14 @@ dashboard to `web/thesis_dashboard_sample.html`. Everything works
 offline: the repo bundles a 69-tablet sample of the corpus plus a
 matching slice of the name dictionary.
 
+### Docker
+
+```bash
+docker build -t drehem .
+docker run --rm drehem                                   # pipeline on the sample
+docker run --rm -v /path/to/data:/app/data drehem drehem run-all   # full corpus
+```
+
 ### Running on the full corpus
 
 The full 14 MB CDLI export is not distributed with the repo (it is not

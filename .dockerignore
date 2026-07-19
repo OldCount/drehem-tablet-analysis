@@ -1,0 +1,18 @@
+# Keep the build context small: only source, sample data and web assets
+# are copied in; everything below never needs to reach the daemon.
+.git
+.github
+.venv
+__pycache__
+*.pyc
+data/*
+!data/sample
+!data/thesis/README.md
+backups
+_archive
+logs
+web/mobile/data
+web/thesis_dashboard*.html
+scripts/figures/figures_v3
+scripts/figures/figures_en
+tests/data/test_report_*.json
