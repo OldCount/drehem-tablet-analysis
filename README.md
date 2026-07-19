@@ -22,6 +22,8 @@ flowchart LR
     DICT --> EX[drehem extract\nclean + parse ATF]
     EX --> REC[structured records\ndrehem_extracted.csv]
     REC --> LINK[linked-record pairs]
+    REC --> DB[drehem load\nvalidate -> SQLite]
+    DB --> STATS[drehem stats\ndataset health report]
     REC --> DASH[drehem dashboard\nself-contained HTML]
     REC --> VIS[drehem visualize\ninteractive tablet viewer]
     REC --> FIG[scripts/figures\nthesis figures]
@@ -40,13 +42,15 @@ cd drehem-tablet-analysis
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 
-pytest                        # 495 tests, ~3 s, no network needed
+pytest                        # ~500 tests, ~3 s, no network needed
 drehem run-all --sample       # full pipeline on the bundled 69-tablet sample
+drehem stats --sample         # dataset health report
 ```
 
-The sample run extracts structured records from `data/sample/` and writes
-an interactive dashboard to `web/thesis_dashboard_sample.html`. Everything
-works offline: the repo bundles a 69-tablet sample of the corpus plus a
+The sample run extracts structured records from `data/sample/`, loads
+them into a validated SQLite database, and writes an interactive
+dashboard to `web/thesis_dashboard_sample.html`. Everything works
+offline: the repo bundles a 69-tablet sample of the corpus plus a
 matching slice of the name dictionary.
 
 ### Running on the full corpus
@@ -60,6 +64,8 @@ then:
 ```bash
 drehem dict        # one-time ORACC download (~40 MB) for name normalization
 drehem extract     # ~90 s: 16,848 tablets -> data/drehem_extracted.csv
+drehem load        # validate + load into data/drehem.db
+drehem stats       # counts, quarantine breakdown, coverage per ruler
 drehem dashboard
 ```
 
@@ -71,7 +77,69 @@ peaks confirmed by a permutation test:
 
 ![Seasonality heatmap: offerings per deity per month](docs/img/seasonality_heatmap.png)
 
-## Data model
+## Database schema
+
+`drehem load` validates the extracted records and loads them into
+SQLite (plain portable SQL — swapping in PostgreSQL is a driver change,
+not a redesign). Validation never drops data silently: rows that fail
+hard checks (missing/duplicate id) and field values that fail range
+checks (impossible months, regnal years beyond a ruler's reign, junk
+ruler labels) land in a `quarantine` table with the reason, visible in
+`drehem stats`.
+
+```mermaid
+erDiagram
+    tablets ||--o{ tablet_persons : "persons per role"
+    tablets ||--o{ animal_entries : "animal line items"
+    tablets ||--o{ deity_allocations : "per-deity counts"
+    tablets ||--o{ quarantine : "rejected values + reason"
+    tablets }o--o{ linked_records : "same-day pairs"
+
+    tablets {
+        TEXT tablet_id PK
+        TEXT ruler
+        INTEGER regnal_year
+        INTEGER month_number
+        INTEGER day
+        TEXT transaction_type
+        INTEGER total_animals
+        TEXT source_office
+        TEXT receiver_office
+        TEXT extraction_score
+    }
+    tablet_persons {
+        TEXT tablet_id FK
+        TEXT role
+        TEXT name
+        TEXT normalized_name
+    }
+    animal_entries {
+        TEXT tablet_id FK
+        TEXT animal
+        INTEGER count
+        INTEGER is_imputed
+    }
+    deity_allocations {
+        TEXT tablet_id FK
+        TEXT deity
+        INTEGER animals
+        INTEGER offerings
+        INTEGER provisions
+    }
+    quarantine {
+        TEXT tablet_id
+        TEXT field
+        TEXT value
+        TEXT reason
+    }
+```
+
+On the full corpus, `drehem stats` reports 16,848/16,848 rows loaded
+with 480 field values quarantined (475 junk ruler labels such as `00`,
+2 impossible days, 2 impossible months, 1 regnal year outside the
+ruler's reign).
+
+## Data model (extraction CSV)
 
 `drehem extract` produces one row per tablet with ~50 fields. The
 important ones:
