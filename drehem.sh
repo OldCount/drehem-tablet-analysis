@@ -102,7 +102,7 @@ case "$cmd" in
         status_line "diagnostics" "no" "$DIAG_OUT"
     fi
     echo ""
-    echo "Commands: dict extract search dashboard visualize audit validate network benchmark bureau all backup setup"
+    echo "Commands: dict extract search dashboard visualize calendar audit validate network benchmark bureau all backup setup"
     ;;
 
   dict)
@@ -150,6 +150,24 @@ case "$cmd" in
     echo "Press Ctrl+C to stop."
     (sleep 0.4 && open "http://localhost:$VIS_PORT/tablet_vis.html") &
     $PYTHON "$SCRIPT_DIR/tablet_visualizer.py" --port "$VIS_PORT"
+    ;;
+
+  calendar|cal)
+    # With an argument: quick terminal lookup (month, festival, or date).
+    # Without: build and serve the visual calendar page.
+    # NB: the subcommand was already shift-ed off, so args start at $1.
+    if [[ -n "${1:-}" ]]; then
+        $PYTHON "$SCRIPT_DIR/drehem_calendar.py" "$@"
+    else
+        CAL_PORT=8899
+        $PYTHON "$SCRIPT_DIR/drehem_calendar.py" --html
+        lsof -ti tcp:"$CAL_PORT" | xargs kill -9 2>/dev/null || true
+        echo "Starting Drehem calendar on port $CAL_PORT"
+        echo "URL: http://localhost:$CAL_PORT/drehem_calendar.html"
+        echo "Press Ctrl+C to stop."
+        (sleep 0.4 && open "http://localhost:$CAL_PORT/drehem_calendar.html") &
+        $PYTHON -m http.server "$CAL_PORT" --directory "$SCRIPT_DIR"
+    fi
     ;;
 
   all)
@@ -268,6 +286,7 @@ EOF
     echo "  search      Serve name_search.html on port $SEARCH_PORT"
     echo "  dashboard   Serve diagnostics dashboard on port $DASH_PORT"
     echo "  visualize   Interactive tablet annotation visualizer on port 8585"
+    echo "  calendar    Vergelijk de Ur III-kalenders (port 8899); 'calendar 10' of 'calendar AS.5.10' voor terminal-opzoeken"
     echo "  audit       Run extraction audit (--stats, --errors, or TABLET_ID)"
     echo "  validate    Generate stratified validation sample"
     echo "  network     Build prosopographic network (or --person NAME for ego net)"
