@@ -35,8 +35,10 @@ from drehem.extract import extract_tablet
 
 HERE        = Path(__file__).parent
 DATA_JSON   = config.TABLET_DATA_JSON
-GROUND_TRUTH= HERE / "data" / "ground_truth.json"
-RESULTS_DIR = HERE / "data"
+# Ground truth and snapshot live with the pytest suite; this report is
+# the full-corpus audit on top of the same reference data.
+GROUND_TRUTH= config._REPO_ROOT / "tests" / "data" / "ground_truth.json"
+RESULTS_DIR = config._REPO_ROOT / "tests" / "data"
 
 # ---------------------------------------------------------------------------
 # Helpers
