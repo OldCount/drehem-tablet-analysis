@@ -1,0 +1,1806 @@
+{
+  "generated": "2026-05-24",
+  "sample_size": 200,
+  "tablets": {
+    "103256": {
+      "designation": "AUCT 1, 411",
+      "transaction_type": "sub_disbursement",
+      "source": "",
+      "receiver": "",
+      "total_animals": 294,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101405": {
+      "designation": "AnOr 07, 110",
+      "transaction_type": "expenditure",
+      "source": "du11-ga",
+      "receiver": "",
+      "total_animals": 8,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101385": {
+      "designation": "AnOr 07, 090",
+      "transaction_type": "expenditure",
+      "source": "be-li2-du10",
+      "receiver": "",
+      "total_animals": 6,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101452": {
+      "designation": "AnOr 07, 157",
+      "transaction_type": "sub_disbursement",
+      "source": "",
+      "receiver": "",
+      "total_animals": 44,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "100211": {
+      "designation": "ActSocHun Or 5-12, 156 2",
+      "transaction_type": "receipt",
+      "source": "lu2-dingir-ra",
+      "receiver": "ur-nigar{gar}",
+      "total_animals": 7,
+      "source_office": "Disbursal-NakabtumB",
+      "receiver_office": "DeadAnimals-Kitchen"
+    },
+    "100215": {
+      "designation": "Aegyptus 17, 053 070",
+      "transaction_type": "expenditure",
+      "source": "zu-ba-ga",
+      "receiver": "",
+      "total_animals": 3,
+      "source_office": "Disbursal-NakabtumA",
+      "receiver_office": ""
+    },
+    "100218": {
+      "designation": "Aegyptus 17, 056 101",
+      "transaction_type": "transfer",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "lugal-me-lam2",
+      "total_animals": 30,
+      "source_office": "Chief Official",
+      "receiver_office": "Shepherds-Enlila"
+    },
+    "100220": {
+      "designation": "Aegyptus 17, 058 119",
+      "transaction_type": "expenditure",
+      "source": "{d}szul-gi-a-a-mu",
+      "receiver": "",
+      "total_animals": 1,
+      "source_office": "Disbursal",
+      "receiver_office": ""
+    },
+    "100230": {
+      "designation": "Aegyptus 19, 237 08",
+      "transaction_type": "expenditure",
+      "source": "lu2-dingir-ra",
+      "receiver": "",
+      "total_animals": 1,
+      "source_office": "Disbursal-NakabtumB",
+      "receiver_office": ""
+    },
+    "100231": {
+      "designation": "Aegyptus 19, 238 09",
+      "transaction_type": "expenditure",
+      "source": "du11-ga",
+      "receiver": "",
+      "total_animals": 10,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "100232": {
+      "designation": "Aegyptus 19, 238 10",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "ab-ba-sa6-ga",
+      "total_animals": 7,
+      "source_office": "",
+      "receiver_office": "Chief Official"
+    },
+    "100259": {
+      "designation": "Aegyptus 27, 036, 26",
+      "transaction_type": "transfer",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "in-ta-e3-a",
+      "total_animals": 6,
+      "source_office": "Chief Official",
+      "receiver_office": "Chief Official"
+    },
+    "100262": {
+      "designation": "Aegyptus 29, 103, 29",
+      "transaction_type": "transfer",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "u2-ta2-mi-szar-ra-am",
+      "total_animals": 3,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "100263": {
+      "designation": "Aegyptus 29, 104, 30",
+      "transaction_type": "birth_record",
+      "source": "",
+      "receiver": "",
+      "total_animals": 13,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "100264": {
+      "designation": "Aegyptus 29, 105, 31",
+      "transaction_type": "transfer",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "u2-ta2-mi-szar-ra-am",
+      "total_animals": 5,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "100265": {
+      "designation": "Aegyptus 29, 105, 32",
+      "transaction_type": "receipt",
+      "source": "lu2-dingir-ra",
+      "receiver": "ur-nigar{gar}",
+      "total_animals": 11,
+      "source_office": "Disbursal-NakabtumB",
+      "receiver_office": "DeadAnimals-Kitchen"
+    },
+    "100266": {
+      "designation": "Aegyptus 29, 106, 33",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "lu2-dingir-ra",
+      "total_animals": 35,
+      "source_office": "",
+      "receiver_office": "Disbursal-NakabtumB"
+    },
+    "100268": {
+      "designation": "Aegyptus 29, 107, 35",
+      "transaction_type": "receipt",
+      "source": "{d}szul-gi-a-a-mu",
+      "receiver": "ur-nigar{gar}",
+      "total_animals": 10,
+      "source_office": "Disbursal",
+      "receiver_office": "DeadAnimals-Kitchen"
+    },
+    "100269": {
+      "designation": "Aegyptus 29, 107, 36",
+      "transaction_type": "receipt",
+      "source": "{d}szul-gi-a-a-mu",
+      "receiver": "{d}szul-gi-iri-mu",
+      "total_animals": 7,
+      "source_office": "Disbursal",
+      "receiver_office": "DeadAnimals-Kitchen"
+    },
+    "100272": {
+      "designation": "Aegyptus 29, 109, 39",
+      "transaction_type": "transfer",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "a-hu-we-er",
+      "total_animals": 61,
+      "source_office": "Chief Official",
+      "receiver_office": "Disbursal-NakabtumB"
+    },
+    "100297": {
+      "designation": "AfO 40-41, 54 2",
+      "transaction_type": "expenditure",
+      "source": "{d}en-lil2-la2",
+      "receiver": "",
+      "total_animals": 94,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "100320": {
+      "designation": "AJSL 38, 141",
+      "transaction_type": "transfer",
+      "source": "li-sza-num2",
+      "receiver": "ab-ba-sa6-ga",
+      "total_animals": 64,
+      "source_office": "DeadAnimals-Kitchen",
+      "receiver_office": "Chief Official"
+    },
+    "100329": {
+      "designation": "Akkadica 025, 08 1",
+      "transaction_type": "transfer",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "nu-ur2-{d}suen",
+      "total_animals": 540,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "100330": {
+      "designation": "Akkadica 025, 08 2",
+      "transaction_type": "expenditure",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "lu2-{d}nanna szabra",
+      "total_animals": 18,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "100331": {
+      "designation": "Akkadica 078, 11",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "ab-ba-sa6-ga",
+      "total_animals": 22,
+      "source_office": "",
+      "receiver_office": "Chief Official"
+    },
+    "100338": {
+      "designation": "Aleppo 006",
+      "transaction_type": "receipt",
+      "source": "",
+      "receiver": "ur-nigar{gar}",
+      "total_animals": 1,
+      "source_office": "",
+      "receiver_office": "DeadAnimals-Kitchen"
+    },
+    "100339": {
+      "designation": "Aleppo 007",
+      "transaction_type": "receipt",
+      "source": "lu2-dingir-ra",
+      "receiver": "ur-nigar{gar}",
+      "total_animals": 5,
+      "source_office": "Disbursal-NakabtumB",
+      "receiver_office": "DeadAnimals-Kitchen"
+    },
+    "100967": {
+      "designation": "Amorites 02",
+      "transaction_type": "expenditure",
+      "source": "szu-ma-ma",
+      "receiver": "",
+      "total_animals": 5,
+      "source_office": "Disbursal-NakabtumA",
+      "receiver_office": ""
+    },
+    "100981": {
+      "designation": "Amorites 16",
+      "transaction_type": "delivery",
+      "source": "",
+      "receiver": "",
+      "total_animals": 4,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "100982": {
+      "designation": "Amorites 17",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "ab-ba-sa6-ga",
+      "total_animals": 55,
+      "source_office": "",
+      "receiver_office": "Chief Official"
+    },
+    "100983": {
+      "designation": "Amorites 18",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "ab-ba-sa6-ga",
+      "total_animals": 544,
+      "source_office": "Shepherds",
+      "receiver_office": "Chief Official"
+    },
+    "100984": {
+      "designation": "Amorites 19",
+      "transaction_type": "expenditure",
+      "source": "zu-ba-ga",
+      "receiver": "",
+      "total_animals": 1,
+      "source_office": "Disbursal-NakabtumA",
+      "receiver_office": ""
+    },
+    "100994": {
+      "designation": "AnOr 01, 003",
+      "transaction_type": "transfer",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "a-hu-we-er",
+      "total_animals": 3,
+      "source_office": "Chief Official",
+      "receiver_office": "Disbursal-NakabtumB"
+    },
+    "100995": {
+      "designation": "AnOr 01, 004",
+      "transaction_type": "transfer",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "i-szar-be-li2",
+      "total_animals": 3,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "101001": {
+      "designation": "AnOr 01, 010",
+      "transaction_type": "transfer",
+      "source": "na-sa6",
+      "receiver": "{d}en-lil2-la2",
+      "total_animals": 6,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "101002": {
+      "designation": "AnOr 01, 011",
+      "transaction_type": "receipt",
+      "source": "na-lu",
+      "receiver": "{d}szul-gi-iri-mu",
+      "total_animals": 4,
+      "source_office": "Disbursal-Tummal",
+      "receiver_office": "DeadAnimals-Kitchen"
+    },
+    "101003": {
+      "designation": "AnOr 01, 012",
+      "transaction_type": "transfer",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "",
+      "total_animals": 297,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "101004": {
+      "designation": "AnOr 01, 013",
+      "transaction_type": "transfer",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "{d}szul-gi-a-a-mu",
+      "total_animals": 1203,
+      "source_office": "Chief Official",
+      "receiver_office": "Disbursal"
+    },
+    "101005": {
+      "designation": "AnOr 01, 014",
+      "transaction_type": "transfer",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "na-lu",
+      "total_animals": 16,
+      "source_office": "Chief Official",
+      "receiver_office": "Disbursal-Tummal"
+    },
+    "101006": {
+      "designation": "AnOr 01, 015",
+      "transaction_type": "transfer",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "in-ta-e3-a",
+      "total_animals": 86,
+      "source_office": "Chief Official",
+      "receiver_office": "Chief Official"
+    },
+    "101007": {
+      "designation": "AnOr 01, 016",
+      "transaction_type": "transfer",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "lu2-sa6-ga",
+      "total_animals": 1146,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "101008": {
+      "designation": "AnOr 01, 017",
+      "transaction_type": "transfer",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "in-ta-e3-a",
+      "total_animals": 4,
+      "source_office": "Chief Official",
+      "receiver_office": "Chief Official"
+    },
+    "101009": {
+      "designation": "AnOr 01, 018",
+      "transaction_type": "transfer",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "in-ta-e3-a",
+      "total_animals": 19,
+      "source_office": "Chief Official",
+      "receiver_office": "Chief Official"
+    },
+    "101010": {
+      "designation": "AnOr 01, 019",
+      "transaction_type": "transfer",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "in-ta-e3-a",
+      "total_animals": 37,
+      "source_office": "Chief Official",
+      "receiver_office": "Chief Official"
+    },
+    "101013": {
+      "designation": "AnOr 01, 022",
+      "transaction_type": "expenditure",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "",
+      "total_animals": 2,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "101314": {
+      "designation": "AnOr 07, 019",
+      "transaction_type": "transfer",
+      "source": "a-hu-ni",
+      "receiver": "{d}en-lil2-la2",
+      "total_animals": 125,
+      "source_office": "Disbursal-NakabtumA; Disbursal-NakabtumB; Chief Official",
+      "receiver_office": ""
+    },
+    "101315": {
+      "designation": "AnOr 07, 020",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "a-hu-ni",
+      "total_animals": 23,
+      "source_office": "",
+      "receiver_office": "Disbursal-NakabtumA"
+    },
+    "101316": {
+      "designation": "AnOr 07, 021",
+      "transaction_type": "transfer",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "lu2-dingir-ra",
+      "total_animals": 5,
+      "source_office": "Chief Official",
+      "receiver_office": "Disbursal-NakabtumB"
+    },
+    "101317": {
+      "designation": "AnOr 07, 022",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "ur-ku3-nun-na",
+      "total_animals": 11,
+      "source_office": "",
+      "receiver_office": "Shepherds-LuNingirsu"
+    },
+    "101318": {
+      "designation": "AnOr 07, 023",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "ab-ba-sa6-ga",
+      "total_animals": 1,
+      "source_office": "",
+      "receiver_office": "Chief Official"
+    },
+    "101319": {
+      "designation": "AnOr 07, 024",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "ab-ba-sa6-ga",
+      "total_animals": 92,
+      "source_office": "",
+      "receiver_office": "Chief Official"
+    },
+    "101320": {
+      "designation": "AnOr 07, 025",
+      "transaction_type": "transfer",
+      "source": "lugal-amar-ku3",
+      "receiver": "u2-ta2-mi-szar-ra-am",
+      "total_animals": 2,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101321": {
+      "designation": "AnOr 07, 026",
+      "transaction_type": "transfer",
+      "source": "sa3-si2",
+      "receiver": "a-hu-ni-szu",
+      "total_animals": 57,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101324": {
+      "designation": "AnOr 07, 029",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "{d}szul-gi-a-a-mu",
+      "total_animals": 4,
+      "source_office": "",
+      "receiver_office": "Disbursal"
+    },
+    "101388": {
+      "designation": "AnOr 07, 093",
+      "transaction_type": "expenditure",
+      "source": "ta2-hi-isz-a-tal",
+      "receiver": "",
+      "total_animals": 36,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101391": {
+      "designation": "AnOr 07, 096",
+      "transaction_type": "expenditure",
+      "source": "{d}szul-gi-a-a-mu",
+      "receiver": "",
+      "total_animals": 1,
+      "source_office": "Disbursal",
+      "receiver_office": ""
+    },
+    "101392": {
+      "designation": "AnOr 07, 097",
+      "transaction_type": "expenditure",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "",
+      "total_animals": 50,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "101394": {
+      "designation": "AnOr 07, 099",
+      "transaction_type": "expenditure",
+      "source": "{d}szul-gi-a-a-mu",
+      "receiver": "",
+      "total_animals": 15,
+      "source_office": "Disbursal",
+      "receiver_office": ""
+    },
+    "101408": {
+      "designation": "AnOr 07, 113",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "{d}szul-gi-a-a-mu",
+      "total_animals": 14,
+      "source_office": "",
+      "receiver_office": "Disbursal"
+    },
+    "101421": {
+      "designation": "AnOr 07, 126",
+      "transaction_type": "",
+      "source": "na-lu",
+      "receiver": "",
+      "total_animals": 2,
+      "source_office": "Disbursal-Tummal",
+      "receiver_office": ""
+    },
+    "101423": {
+      "designation": "AnOr 07, 128",
+      "transaction_type": "receipt",
+      "source": "lugal-iti-da",
+      "receiver": "ab-ba-sa6-ga",
+      "total_animals": 80,
+      "source_office": "",
+      "receiver_office": "Chief Official"
+    },
+    "101425": {
+      "designation": "AnOr 07, 130",
+      "transaction_type": "receipt",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "ur2-ra-dingir",
+      "total_animals": 6,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "101426": {
+      "designation": "AnOr 07, 131",
+      "transaction_type": "receipt",
+      "source": "u2-ta2-mi-szar-ra-am",
+      "receiver": "{d}szul-gi-iri-mu",
+      "total_animals": 1,
+      "source_office": "",
+      "receiver_office": "DeadAnimals-Kitchen"
+    },
+    "101428": {
+      "designation": "AnOr 07, 133",
+      "transaction_type": "receipt",
+      "source": "u2-ta2-mi-szar-ra-am",
+      "receiver": "{d}szul-gi-iri-mu",
+      "total_animals": 2,
+      "source_office": "",
+      "receiver_office": "DeadAnimals-Kitchen"
+    },
+    "101429": {
+      "designation": "AnOr 07, 134",
+      "transaction_type": "receipt",
+      "source": "a-hu-we-er",
+      "receiver": "{d}szul-gi-iri-mu",
+      "total_animals": 0,
+      "source_office": "Disbursal-NakabtumB",
+      "receiver_office": "DeadAnimals-Kitchen"
+    },
+    "101430": {
+      "designation": "AnOr 07, 135",
+      "transaction_type": "receipt",
+      "source": "lugal-iti-da",
+      "receiver": "lugal-ku3-zu",
+      "total_animals": 0,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101431": {
+      "designation": "AnOr 07, 136",
+      "transaction_type": "receipt",
+      "source": "",
+      "receiver": "{d}szul-gi-iri-mu",
+      "total_animals": 1,
+      "source_office": "",
+      "receiver_office": "DeadAnimals-Kitchen"
+    },
+    "101432": {
+      "designation": "AnOr 07, 137",
+      "transaction_type": "receipt",
+      "source": "igi-{d}en-lil2-sze3",
+      "receiver": "{d}szul-gi-iri-mu",
+      "total_animals": 5,
+      "source_office": "Disbursal-NakabtumB",
+      "receiver_office": "DeadAnimals-Kitchen"
+    },
+    "101722": {
+      "designation": "AOAT 240, 81, 7",
+      "transaction_type": "expenditure",
+      "source": "ur-mes",
+      "receiver": "",
+      "total_animals": 11,
+      "source_office": "Shepherds",
+      "receiver_office": ""
+    },
+    "101723": {
+      "designation": "AOAT 240, 83, 8",
+      "transaction_type": "transfer",
+      "source": "lugal-amar-ku3",
+      "receiver": "lu2-sa6-ga",
+      "total_animals": 17,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101757": {
+      "designation": "AR RIM 01, 22",
+      "transaction_type": "expenditure",
+      "source": "en-dingir-mu",
+      "receiver": "ur-{d}ba-ba6",
+      "total_animals": 6,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101774": {
+      "designation": "AR RIM 04, 19 13",
+      "transaction_type": "receipt",
+      "source": "",
+      "receiver": "ur-nigar{gar}",
+      "total_animals": 94,
+      "source_office": "",
+      "receiver_office": "DeadAnimals-Kitchen"
+    },
+    "101777": {
+      "designation": "AR RIM 04, 20 16",
+      "transaction_type": "transfer",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "na-lu",
+      "total_animals": 27,
+      "source_office": "Chief Official",
+      "receiver_office": "Disbursal-Tummal"
+    },
+    "101778": {
+      "designation": "AR RIM 04, 20 17",
+      "transaction_type": "transfer",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "na-lu",
+      "total_animals": 4,
+      "source_office": "Chief Official",
+      "receiver_office": "Disbursal-Tummal"
+    },
+    "101784": {
+      "designation": "AR RIM 04, 21 23",
+      "transaction_type": "receipt",
+      "source": "en-dingir-mu",
+      "receiver": "{d}szul-gi-iri-mu",
+      "total_animals": 4,
+      "source_office": "",
+      "receiver_office": "DeadAnimals-Kitchen"
+    },
+    "101802": {
+      "designation": "AR RIM 05, 35 317",
+      "transaction_type": "expenditure",
+      "source": "du11-ga",
+      "receiver": "",
+      "total_animals": 36,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101803": {
+      "designation": "AR RIM 05, 35 318",
+      "transaction_type": "expenditure",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "",
+      "total_animals": 1,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "101810": {
+      "designation": "AR RIM 05, 41 328",
+      "transaction_type": "expenditure",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "",
+      "total_animals": 1,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "101831": {
+      "designation": "AR RIM 07, 16 11",
+      "transaction_type": "transfer",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "na-lu",
+      "total_animals": 18,
+      "source_office": "Chief Official",
+      "receiver_office": "Disbursal-Tummal"
+    },
+    "101845": {
+      "designation": "AR RIM 08, 55 07",
+      "transaction_type": "transfer",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "x da gig x x x",
+      "total_animals": 2,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "101861": {
+      "designation": "ArOr 25, 557 07",
+      "transaction_type": "transfer",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "in-ta-e3-a",
+      "total_animals": 40,
+      "source_office": "Chief Official",
+      "receiver_office": "Chief Official"
+    },
+    "101863": {
+      "designation": "ArOr 25, 558 06",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "mu-kux(DU) ab-ba-sa6-ga",
+      "total_animals": 54,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "101864": {
+      "designation": "ArOr 25, 558 08",
+      "transaction_type": "transfer",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "szu-er3-ra",
+      "total_animals": 10,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "101865": {
+      "designation": "ArOr 25, 559 09",
+      "transaction_type": "expenditure",
+      "source": "du11-ga",
+      "receiver": "",
+      "total_animals": 24,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101866": {
+      "designation": "ArOr 25, 559 10",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "na-lu",
+      "total_animals": 4,
+      "source_office": "",
+      "receiver_office": "Disbursal-Tummal"
+    },
+    "101868": {
+      "designation": "ArOr 25, 559 13",
+      "transaction_type": "expenditure",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "",
+      "total_animals": 12,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "101870": {
+      "designation": "ArOr 25, 560 15",
+      "transaction_type": "transfer",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "in-ta-e3-a",
+      "total_animals": 3,
+      "source_office": "Chief Official",
+      "receiver_office": "Chief Official"
+    },
+    "101872": {
+      "designation": "ArOr 25, 560 17",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "ab-ba-sa6-ga",
+      "total_animals": 11,
+      "source_office": "",
+      "receiver_office": "Chief Official"
+    },
+    "101873": {
+      "designation": "ArOr 25, 561 18",
+      "transaction_type": "transfer",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "na-lu",
+      "total_animals": 40,
+      "source_office": "Chief Official",
+      "receiver_office": "Disbursal-Tummal"
+    },
+    "101879": {
+      "designation": "ArOr 25, 562 24",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "ab-ba-sa6-ga",
+      "total_animals": 12,
+      "source_office": "Shepherds",
+      "receiver_office": "Chief Official"
+    },
+    "101880": {
+      "designation": "ArOr 25, 562 25",
+      "transaction_type": "transfer",
+      "source": "ur-{d}szul-pa-e3",
+      "receiver": "ab-ba-sa6-ga",
+      "total_animals": 1,
+      "source_office": "",
+      "receiver_office": "Chief Official"
+    },
+    "142809": {
+      "designation": "AAICAB 1/1, pl. 059, 1924-0536",
+      "transaction_type": "expenditure",
+      "source": "",
+      "receiver": "",
+      "total_animals": 13,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "142813": {
+      "designation": "AAICAB 1/1, pl. 059, 1924-0555",
+      "transaction_type": "transfer",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "in-ta-e3-a",
+      "total_animals": 2,
+      "source_office": "Chief Official",
+      "receiver_office": "Chief Official"
+    },
+    "142855": {
+      "designation": "AAICAB 1/1, pl. 078, 1924-1701",
+      "transaction_type": "birth_record",
+      "source": "",
+      "receiver": "",
+      "total_animals": 12,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "142857": {
+      "designation": "AAICAB 1/1, pl. 078, 1924-1788",
+      "transaction_type": "transfer",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "in-ta-e3-a",
+      "total_animals": 1,
+      "source_office": "Chief Official",
+      "receiver_office": "Chief Official"
+    },
+    "102015": {
+      "designation": "ASJ 03, 074",
+      "transaction_type": "expenditure",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "",
+      "total_animals": 7,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "102016": {
+      "designation": "ASJ 03, 075",
+      "transaction_type": "expenditure",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "",
+      "total_animals": 5,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "102135": {
+      "designation": "ASJ 04, 064 03",
+      "transaction_type": "receipt",
+      "source": "lu2-dingir-ra",
+      "receiver": "{d}szul-gi-iri-mu",
+      "total_animals": 1,
+      "source_office": "Disbursal-NakabtumB",
+      "receiver_office": "DeadAnimals-Kitchen"
+    },
+    "102141": {
+      "designation": "ASJ 04, 066 09",
+      "transaction_type": "expenditure",
+      "source": "in-ta-e3-a",
+      "receiver": "",
+      "total_animals": 94,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "102142": {
+      "designation": "ASJ 04, 066 10",
+      "transaction_type": "expenditure",
+      "source": "in-ta-e3-a",
+      "receiver": "",
+      "total_animals": 88,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "102145": {
+      "designation": "ASJ 04, 067 14",
+      "transaction_type": "expenditure",
+      "source": "en-dingir-mu",
+      "receiver": "",
+      "total_animals": 8,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "102167": {
+      "designation": "ASJ 04, 141 06",
+      "transaction_type": "expenditure",
+      "source": "du11-ga",
+      "receiver": "",
+      "total_animals": 22,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "102179": {
+      "designation": "ASJ 07, 122 01",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "ab-ba-sa6-ga",
+      "total_animals": 5,
+      "source_office": "Shepherds",
+      "receiver_office": "Chief Official"
+    },
+    "102181": {
+      "designation": "ASJ 07, 122 03",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "lu2-dingir-ra",
+      "total_animals": 6,
+      "source_office": "",
+      "receiver_office": "Disbursal-NakabtumB"
+    },
+    "102182": {
+      "designation": "ASJ 07, 122 04",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "{d}szul-gi-a-a-mu",
+      "total_animals": 5,
+      "source_office": "",
+      "receiver_office": "Disbursal"
+    },
+    "102183": {
+      "designation": "ASJ 07, 122 05",
+      "transaction_type": "transfer",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "na-lu",
+      "total_animals": 4,
+      "source_office": "Chief Official",
+      "receiver_office": "Disbursal-Tummal"
+    },
+    "102184": {
+      "designation": "ASJ 07, 122 06",
+      "transaction_type": "transfer",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "in-ta-e3-a",
+      "total_animals": 2,
+      "source_office": "Chief Official",
+      "receiver_office": "Chief Official"
+    },
+    "102185": {
+      "designation": "ASJ 07, 122 07",
+      "transaction_type": "transfer",
+      "source": "ab-ba-sa6-ga",
+      "receiver": "in-ta-e3-a",
+      "total_animals": 5,
+      "source_office": "Chief Official",
+      "receiver_office": "Chief Official"
+    },
+    "100278": {
+      "designation": "AfO 04, 23",
+      "transaction_type": "expenditure",
+      "source": "{d}nin-a-zu",
+      "receiver": "",
+      "total_animals": 2,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101300": {
+      "designation": "AnOr 07, 005",
+      "transaction_type": "transfer",
+      "source": "ur-ku3-nun-na",
+      "receiver": "du11-ga",
+      "total_animals": 2,
+      "source_office": "Shepherds-LuNingirsu",
+      "receiver_office": ""
+    },
+    "101436": {
+      "designation": "AnOr 07, 141",
+      "transaction_type": "receipt",
+      "source": "",
+      "receiver": "du11-ga",
+      "total_animals": 139,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101671": {
+      "designation": "AnOr 07, 376",
+      "transaction_type": "expenditure",
+      "source": "puzur4-{d}en-lil2",
+      "receiver": "",
+      "total_animals": 14,
+      "source_office": "Disbursal-NakabtumA",
+      "receiver_office": ""
+    },
+    "101794": {
+      "designation": "AR RIM 04, 22 33",
+      "transaction_type": "transfer",
+      "source": "lugal-ezem",
+      "receiver": "du11-ga",
+      "total_animals": 1,
+      "source_office": "Shepherds",
+      "receiver_office": ""
+    },
+    "101801": {
+      "designation": "AR RIM 05, 33 316",
+      "transaction_type": "expenditure",
+      "source": "{d}szul-gi-i3-li2",
+      "receiver": "",
+      "total_animals": 1,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "100189": {
+      "designation": "AAS 211",
+      "transaction_type": "receipt",
+      "source": "lu2-dingir-ra",
+      "receiver": "ur-nigar{gar}",
+      "total_animals": 3,
+      "source_office": "Disbursal-NakabtumB",
+      "receiver_office": "DeadAnimals-Kitchen"
+    },
+    "100190": {
+      "designation": "AAS 212",
+      "transaction_type": "expenditure",
+      "source": "na-sa6",
+      "receiver": "",
+      "total_animals": 10,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "100214": {
+      "designation": "Aegyptus 17, 052 049",
+      "transaction_type": "delivery",
+      "source": "",
+      "receiver": "",
+      "total_animals": 12,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "100217": {
+      "designation": "Aegyptus 17, 055 088",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "na-sa6",
+      "total_animals": 13,
+      "source_office": "",
+      "receiver_office": "Chief Official"
+    },
+    "100219": {
+      "designation": "Aegyptus 17, 057 103",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "na-sa6",
+      "total_animals": 3,
+      "source_office": "",
+      "receiver_office": "Chief Official"
+    },
+    "100221": {
+      "designation": "Aegyptus 17, 058 121",
+      "transaction_type": "transfer",
+      "source": "na-sa6",
+      "receiver": "ur-{d}suen",
+      "total_animals": 11,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "100223": {
+      "designation": "Aegyptus 19, 235 01",
+      "transaction_type": "expenditure",
+      "source": "na-sa6",
+      "receiver": "dingir-ba-ni  ur-ra",
+      "total_animals": 54,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "100224": {
+      "designation": "Aegyptus 19, 235 02",
+      "transaction_type": "expenditure",
+      "source": "na-sa6",
+      "receiver": "dingir-ba-ni sipa ur-gi7",
+      "total_animals": 60,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "100228": {
+      "designation": "Aegyptus 19, 237 06",
+      "transaction_type": "delivery",
+      "source": "",
+      "receiver": "",
+      "total_animals": 9,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "100260": {
+      "designation": "Aegyptus 27, 036, 27",
+      "transaction_type": "expenditure",
+      "source": "na-sa6",
+      "receiver": "",
+      "total_animals": 1,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "100261": {
+      "designation": "Aegyptus 29, 102, 28",
+      "transaction_type": "expenditure",
+      "source": "na-sa6",
+      "receiver": "",
+      "total_animals": 2,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "100267": {
+      "designation": "Aegyptus 29, 106, 34",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "be-li2-du10",
+      "total_animals": 11,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "100270": {
+      "designation": "Aegyptus 29, 108, 37",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "ur-{d}lugal-edin-na",
+      "total_animals": 3,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "100273": {
+      "designation": "Aegyptus 29, 109, 40",
+      "transaction_type": "expenditure",
+      "source": "{d}szul-gi-i3-li2",
+      "receiver": "",
+      "total_animals": 3,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "100334": {
+      "designation": "Aleppo 002",
+      "transaction_type": "expenditure",
+      "source": "na-lu",
+      "receiver": "",
+      "total_animals": 4,
+      "source_office": "Disbursal-Tummal",
+      "receiver_office": ""
+    },
+    "100335": {
+      "designation": "Aleppo 003",
+      "transaction_type": "receipt",
+      "source": "na-lu",
+      "receiver": "ur-nigar{gar}",
+      "total_animals": 4,
+      "source_office": "Disbursal-Tummal",
+      "receiver_office": "DeadAnimals-Kitchen"
+    },
+    "100336": {
+      "designation": "Aleppo 004",
+      "transaction_type": "transfer",
+      "source": "lu2-dingir-ra",
+      "receiver": "na-sa6",
+      "total_animals": 20,
+      "source_office": "Disbursal-NakabtumB",
+      "receiver_office": "Chief Official"
+    },
+    "100968": {
+      "designation": "Amorites 03",
+      "transaction_type": "delivery",
+      "source": "",
+      "receiver": "",
+      "total_animals": 12,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "100974": {
+      "designation": "Amorites 09",
+      "transaction_type": "receipt",
+      "source": "",
+      "receiver": "ur-nigar{gar}",
+      "total_animals": 8,
+      "source_office": "",
+      "receiver_office": "DeadAnimals-Kitchen"
+    },
+    "100975": {
+      "designation": "Amorites 10",
+      "transaction_type": "expenditure",
+      "source": "na-sa6",
+      "receiver": "",
+      "total_animals": 20,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "100977": {
+      "designation": "Amorites 12",
+      "transaction_type": "transfer",
+      "source": "lu2-{d}nanna szagina",
+      "receiver": "na-sa6",
+      "total_animals": 79,
+      "source_office": "",
+      "receiver_office": "Chief Official"
+    },
+    "100978": {
+      "designation": "Amorites 13",
+      "transaction_type": "expenditure",
+      "source": "na-sa6",
+      "receiver": "ur-nigar{gar}",
+      "total_animals": 39,
+      "source_office": "DeadAnimals-Kitchen; Chief Official",
+      "receiver_office": "DeadAnimals-Kitchen"
+    },
+    "100980": {
+      "designation": "Amorites 15",
+      "transaction_type": "transfer",
+      "source": "na-lu",
+      "receiver": "na-sa6",
+      "total_animals": 10,
+      "source_office": "Disbursal-Tummal",
+      "receiver_office": "Chief Official"
+    },
+    "100996": {
+      "designation": "AnOr 01, 005",
+      "transaction_type": "receipt",
+      "source": "asz-ne2-u18",
+      "receiver": "be-li2-a-ri-ik",
+      "total_animals": 4,
+      "source_office": "",
+      "receiver_office": "DeadAnimals-Kitchen"
+    },
+    "100997": {
+      "designation": "AnOr 01, 006",
+      "transaction_type": "delivery",
+      "source": "na-sa6",
+      "receiver": "",
+      "total_animals": 6,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "100998": {
+      "designation": "AnOr 01, 007",
+      "transaction_type": "receipt",
+      "source": "a-hu-ni",
+      "receiver": "ur-nigar{gar}",
+      "total_animals": 2,
+      "source_office": "Disbursal-NakabtumA",
+      "receiver_office": "DeadAnimals-Kitchen"
+    },
+    "101000": {
+      "designation": "AnOr 01, 009",
+      "transaction_type": "receipt",
+      "source": "en-dingir-mu",
+      "receiver": "ur-nigar{gar}",
+      "total_animals": 1,
+      "source_office": "",
+      "receiver_office": "DeadAnimals-Kitchen"
+    },
+    "101015": {
+      "designation": "AnOr 01, 024",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "a2-bi2-li2-a",
+      "total_animals": 5,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101296": {
+      "designation": "AnOr 07, 001",
+      "transaction_type": "transfer",
+      "source": "na-ra-am-i3-li2",
+      "receiver": "bar-bar",
+      "total_animals": 4,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101297": {
+      "designation": "AnOr 07, 002",
+      "transaction_type": "transfer",
+      "source": "lugal",
+      "receiver": "be-li2-du10",
+      "total_animals": 76,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101298": {
+      "designation": "AnOr 07, 003",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "a2-bi2-li2-a",
+      "total_animals": 6,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101301": {
+      "designation": "AnOr 07, 006",
+      "transaction_type": "transfer",
+      "source": "na-ra-am-i3-li2",
+      "receiver": "lugal-an-na-ab-tum2",
+      "total_animals": 8,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101302": {
+      "designation": "AnOr 07, 007",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "a2-bi2-la-tum",
+      "total_animals": 15,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101303": {
+      "designation": "AnOr 07, 008",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "a2-bi2-la-tum",
+      "total_animals": 200,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101304": {
+      "designation": "AnOr 07, 009",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "ur-{d}lugal-edin-ka",
+      "total_animals": 0,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101305": {
+      "designation": "AnOr 07, 010",
+      "transaction_type": "transfer",
+      "source": "a-hu-ni",
+      "receiver": "na-sa6",
+      "total_animals": 6,
+      "source_office": "Disbursal-NakabtumA",
+      "receiver_office": "Chief Official"
+    },
+    "101306": {
+      "designation": "AnOr 07, 011",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "ur-{d}lugal-edin-ka",
+      "total_animals": 4,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101307": {
+      "designation": "AnOr 07, 012",
+      "transaction_type": "transfer",
+      "source": "na-sa6",
+      "receiver": "lu2-dingir-ra",
+      "total_animals": 229,
+      "source_office": "Chief Official",
+      "receiver_office": "Disbursal-NakabtumB"
+    },
+    "101308": {
+      "designation": "AnOr 07, 013",
+      "transaction_type": "transfer",
+      "source": "na-lu",
+      "receiver": "na-sa6",
+      "total_animals": 40,
+      "source_office": "Disbursal-Tummal",
+      "receiver_office": "Chief Official"
+    },
+    "101309": {
+      "designation": "AnOr 07, 014",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "{d}szul-gi-i3-li2",
+      "total_animals": 1,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101310": {
+      "designation": "AnOr 07, 015",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "{d}szul-gi-i3-li2",
+      "total_animals": 6,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101311": {
+      "designation": "AnOr 07, 016",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "ur-{d}lugal-edin-ka",
+      "total_animals": 2,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101312": {
+      "designation": "AnOr 07, 017",
+      "transaction_type": "transfer",
+      "source": "na-sa6",
+      "receiver": "na-lu",
+      "total_animals": 253,
+      "source_office": "Chief Official",
+      "receiver_office": "Disbursal-Tummal"
+    },
+    "101335": {
+      "designation": "AnOr 07, 040",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "a2-bi2-li2-a",
+      "total_animals": 21,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101337": {
+      "designation": "AnOr 07, 042",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "a2-bi2-li2-a",
+      "total_animals": 28,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101347": {
+      "designation": "AnOr 07, 052",
+      "transaction_type": "expenditure",
+      "source": "",
+      "receiver": "",
+      "total_animals": 10,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101348": {
+      "designation": "AnOr 07, 053",
+      "transaction_type": "expenditure",
+      "source": "a-hi-ma",
+      "receiver": "",
+      "total_animals": 15,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101349": {
+      "designation": "AnOr 07, 054",
+      "transaction_type": "expenditure",
+      "source": "didli",
+      "receiver": "",
+      "total_animals": 282,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101350": {
+      "designation": "AnOr 07, 055",
+      "transaction_type": "expenditure",
+      "source": "",
+      "receiver": "",
+      "total_animals": 6,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101351": {
+      "designation": "AnOr 07, 056",
+      "transaction_type": "expenditure",
+      "source": "sza3 uri5{ki}-ma",
+      "receiver": "",
+      "total_animals": 5,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101352": {
+      "designation": "AnOr 07, 057",
+      "transaction_type": "expenditure",
+      "source": "be-li2-du10",
+      "receiver": "",
+      "total_animals": 7,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101353": {
+      "designation": "AnOr 07, 058",
+      "transaction_type": "expenditure",
+      "source": "",
+      "receiver": "",
+      "total_animals": 6,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "100222": {
+      "designation": "Aegyptus 17, 059 156",
+      "transaction_type": "transfer",
+      "source": "lugal-ku3-zu ensi2 esz3-nun-na{ki}",
+      "receiver": "in-ta-e3-a",
+      "total_animals": 537,
+      "source_office": "",
+      "receiver_office": "Chief Official"
+    },
+    "100227": {
+      "designation": "Aegyptus 19, 236 05",
+      "transaction_type": "expenditure",
+      "source": "ur-ku3-nun-na",
+      "receiver": "puzur4-{d}en-lil2  ur-gi7-ra-ke4",
+      "total_animals": 30,
+      "source_office": "Shepherds-LuNingirsu",
+      "receiver_office": ""
+    },
+    "100229": {
+      "designation": "Aegyptus 19, 237 07",
+      "transaction_type": "expenditure",
+      "source": "in-ta-e3-a",
+      "receiver": "",
+      "total_animals": 4,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "100287": {
+      "designation": "AfO 24, 120, pl. 19 Dring 1",
+      "transaction_type": "expenditure",
+      "source": "du11-ga",
+      "receiver": "",
+      "total_animals": 76,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "100317": {
+      "designation": "AJSL 29, 135, no. 6",
+      "transaction_type": "receipt",
+      "source": "ur-{d}gu-la-ma",
+      "receiver": "ur-{d}...",
+      "total_animals": 5,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "100328": {
+      "designation": "Akkadica 021, 48",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "in-ta-e3-a",
+      "total_animals": 81,
+      "source_office": "",
+      "receiver_office": "Chief Official"
+    },
+    "100332": {
+      "designation": "Akkadica 078, 13",
+      "transaction_type": "expenditure",
+      "source": "puzur4-{d}en-lil2",
+      "receiver": "",
+      "total_animals": 46,
+      "source_office": "Disbursal-NakabtumA",
+      "receiver_office": ""
+    },
+    "100838": {
+      "designation": "AoN 9-17, p. 8, no. 17",
+      "transaction_type": "receipt",
+      "source": "",
+      "receiver": "da-da gala",
+      "total_animals": 0,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "100985": {
+      "designation": "Amorites 20",
+      "transaction_type": "expenditure",
+      "source": "ur-ku3-nun-na",
+      "receiver": "",
+      "total_animals": 10,
+      "source_office": "Shepherds-LuNingirsu",
+      "receiver_office": ""
+    },
+    "100986": {
+      "designation": "Amorites 21",
+      "transaction_type": "expenditure",
+      "source": "a-ba-{d}en-lil2-gin7",
+      "receiver": "",
+      "total_animals": 46,
+      "source_office": "Disbursal-NippurUr",
+      "receiver_office": ""
+    },
+    "101017": {
+      "designation": "AnOr 01, 026",
+      "transaction_type": "transfer",
+      "source": "zu2-ga-li",
+      "receiver": "ur-ku3-nun-na",
+      "total_animals": 40,
+      "source_office": "",
+      "receiver_office": "Shepherds-LuNingirsu"
+    },
+    "101322": {
+      "designation": "AnOr 07, 027",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "in-ta-e3-a",
+      "total_animals": 1202,
+      "source_office": "Shepherds",
+      "receiver_office": "Chief Official"
+    },
+    "101323": {
+      "designation": "AnOr 07, 028",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "du11-ga",
+      "total_animals": 4,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101325": {
+      "designation": "AnOr 07, 030",
+      "transaction_type": "transfer",
+      "source": "ka5-a-mu",
+      "receiver": "du11-ga",
+      "total_animals": 8,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101326": {
+      "designation": "AnOr 07, 031",
+      "transaction_type": "transfer",
+      "source": "in-ta-e3-a",
+      "receiver": "du11-ga",
+      "total_animals": 11,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "101327": {
+      "designation": "AnOr 07, 032",
+      "transaction_type": "transfer",
+      "source": "du11-ga",
+      "receiver": "{d}en-lil2-la2",
+      "total_animals": 36,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101328": {
+      "designation": "AnOr 07, 033",
+      "transaction_type": "transfer",
+      "source": "ka5-a-mu",
+      "receiver": "du11-ga",
+      "total_animals": 12,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101329": {
+      "designation": "AnOr 07, 034",
+      "transaction_type": "transfer",
+      "source": "in-ta-e3-a",
+      "receiver": "du11-ga",
+      "total_animals": 6,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "101330": {
+      "designation": "AnOr 07, 035",
+      "transaction_type": "transfer",
+      "source": "in-ta-e3-a",
+      "receiver": "du11-ga",
+      "total_animals": 15,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "101331": {
+      "designation": "AnOr 07, 036",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "...",
+      "total_animals": 21,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101332": {
+      "designation": "AnOr 07, 037",
+      "transaction_type": "transfer",
+      "source": "in-ta-e3-a",
+      "receiver": "du11-ga",
+      "total_animals": 3,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "101333": {
+      "designation": "AnOr 07, 038",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "in-ta-e3-a",
+      "total_animals": 1,
+      "source_office": "",
+      "receiver_office": "Chief Official"
+    },
+    "101336": {
+      "designation": "AnOr 07, 041",
+      "transaction_type": "transfer",
+      "source": "in-ta-e3-a",
+      "receiver": "du-u2-du",
+      "total_animals": 287,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "101338": {
+      "designation": "AnOr 07, 043",
+      "transaction_type": "transfer",
+      "source": "in-ta-e3-a",
+      "receiver": "ku3-{d}nanna",
+      "total_animals": 120,
+      "source_office": "Chief Official",
+      "receiver_office": ""
+    },
+    "101339": {
+      "designation": "AnOr 07, 044",
+      "transaction_type": "transfer",
+      "source": "",
+      "receiver": "in-ta-e3-a",
+      "total_animals": 119,
+      "source_office": "",
+      "receiver_office": "Chief Official"
+    },
+    "101340": {
+      "designation": "AnOr 07, 045",
+      "transaction_type": "transfer",
+      "source": "a-ba-{d}en-lil2-gin7",
+      "receiver": "ur-ku3-nun-na",
+      "total_animals": 2,
+      "source_office": "Disbursal-NippurUr",
+      "receiver_office": "Shepherds-LuNingirsu"
+    },
+    "101342": {
+      "designation": "AnOr 07, 047",
+      "transaction_type": "transfer",
+      "source": "in-ta-e3-a",
+      "receiver": "ur-ku3-nun-na",
+      "total_animals": 4,
+      "source_office": "Chief Official",
+      "receiver_office": "Shepherds-LuNingirsu"
+    },
+    "101346": {
+      "designation": "AnOr 07, 051",
+      "transaction_type": "transfer",
+      "source": "ur-{d}ig-alim",
+      "receiver": "ur-ku3-nun-na",
+      "total_animals": 1,
+      "source_office": "",
+      "receiver_office": "Shepherds-LuNingirsu"
+    },
+    "101396": {
+      "designation": "AnOr 07, 101",
+      "transaction_type": "expenditure",
+      "source": "ur-mes",
+      "receiver": "",
+      "total_animals": 134,
+      "source_office": "Shepherds",
+      "receiver_office": ""
+    },
+    "101397": {
+      "designation": "AnOr 07, 102",
+      "transaction_type": "expenditure",
+      "source": "in-ta-e3-a",
+      "receiver": "{d}szul-gi-iri-mu",
+      "total_animals": 15,
+      "source_office": "Chief Official",
+      "receiver_office": "DeadAnimals-Kitchen"
+    },
+    "101398": {
+      "designation": "AnOr 07, 103",
+      "transaction_type": "expenditure",
+      "source": "ur-mes",
+      "receiver": "",
+      "total_animals": 1,
+      "source_office": "Shepherds",
+      "receiver_office": ""
+    },
+    "101399": {
+      "designation": "AnOr 07, 104",
+      "transaction_type": "expenditure",
+      "source": "x x",
+      "receiver": "",
+      "total_animals": 71,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101400": {
+      "designation": "AnOr 07, 105",
+      "transaction_type": "expenditure",
+      "source": "sza-x-e2",
+      "receiver": "",
+      "total_animals": 18,
+      "source_office": "",
+      "receiver_office": ""
+    },
+    "101402": {
+      "designation": "AnOr 07, 107",
+      "transaction_type": "expenditure",
+      "source": "puzur4-{d}en-lil2",
+      "receiver": "",
+      "total_animals": 3,
+      "source_office": "Disbursal-NakabtumA",
+      "receiver_office": ""
+    }
+  }
+}

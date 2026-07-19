@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drehem"
+version = "0.1.0"
+description = "Data pipeline for the animal administration of Puzriš-Dagan (Ur III period): parses ~16,800 CDLI tablet transliterations into structured records"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Patrick Averschoor" }]
+# The core pipeline (parse, extract, link) is deliberately stdlib-only;
+# heavier dependencies are opt-in extras below.
+dependencies = []
+
+[project.optional-dependencies]
+# Thesis figure scripts (scripts/figures/) and the seasonality permutation test
+figures = [
+    "matplotlib==3.9.2",
+    "numpy==2.0.2",
+    "fonttools==4.53.1",
+]
+dev = [
+    "pytest==8.3.3",
+    "ruff==0.6.9",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
