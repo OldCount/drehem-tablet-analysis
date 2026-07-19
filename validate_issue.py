@@ -151,7 +151,7 @@ def append_known_issue(tablet_id: str | None, description: str) -> None:
         f"- **Ground truth entry added**: No\n"
     )
 
-    with open(ISSUES, "a") as f:
+    with open(ISSUES, "a", encoding="utf-8") as f:
         f.write(entry)
 
     print(f"\n  ✓ Issue appended to {ISSUES.relative_to(HERE)}")

@@ -46,12 +46,12 @@ from drehem_extract import extract_tablet
 # ---------------------------------------------------------------------------
 
 def load_db() -> dict:
-    with open(DATA_JSON) as f:
+    with open(DATA_JSON, encoding="utf-8") as f:
         return json.load(f)
 
 
 def load_ground_truth() -> dict:
-    with open(GROUND_TRUTH) as f:
+    with open(GROUND_TRUTH, encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -288,7 +288,7 @@ def build_regression_snapshot(db: dict, sample_size: int = 200) -> dict:
             "receiver_office":  result.receiver_office,
         }
 
-    with open(SNAPSHOT_FILE, "w") as f:
+    with open(SNAPSHOT_FILE, "w", encoding="utf-8") as f:
         json.dump({"generated": datetime.date.today().isoformat(),
                    "sample_size": len(snapshot),
                    "tablets": snapshot}, f, indent=2)
@@ -309,7 +309,7 @@ def run_regression_suite(db: dict, verbose: bool, sample_size: int = 200) -> lis
         print(f"  → Baseline established. Re-run to compare against it.")
         return []
 
-    with open(SNAPSHOT_FILE) as f:
+    with open(SNAPSHOT_FILE, encoding="utf-8") as f:
         snap_data = json.load(f)
 
     snapshot    = snap_data["tablets"]
@@ -483,7 +483,7 @@ def write_json_report(gt_results: list[dict], reg_results: list[dict]):
             "reg_total": len(reg_results),
         }
     }
-    with open(path, "w") as f:
+    with open(path, "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2)
     print(f"\n  Report written → {path.name}")
 
