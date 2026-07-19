@@ -103,6 +103,37 @@ def cmd_extract(args) -> int:
     return 0
 
 
+def cmd_load(args) -> int:
+    from drehem import db
+
+    if args.sample:
+        extracted, linked, db_path = (config.SAMPLE_EXTRACTED_CSV,
+                                      config.SAMPLE_LINKED_RECORDS_CSV,
+                                      config.SAMPLE_DB_PATH)
+    else:
+        extracted, linked, db_path = (config.EXTRACTED_CSV,
+                                      config.LINKED_RECORDS_CSV,
+                                      config.DB_PATH)
+    if not extracted.exists():
+        log.error("Extracted records not found: %s — run `drehem extract%s` first",
+                  extracted, " --sample" if args.sample else "")
+        return 1
+    db.load(extracted, linked, db_path)
+    return 0
+
+
+def cmd_stats(args) -> int:
+    from drehem import db
+
+    db_path = config.SAMPLE_DB_PATH if args.sample else config.DB_PATH
+    if not db_path.exists():
+        log.error("Database not found: %s — run `drehem load%s` first",
+                  db_path, " --sample" if args.sample else "")
+        return 1
+    db.stats(db_path)
+    return 0
+
+
 def cmd_dashboard(args) -> int:
     from drehem import dashboard
 
@@ -159,19 +190,24 @@ def cmd_mobile(args) -> int:
 
 def cmd_run_all(args) -> int:
     if args.sample:
-        log.info("=== Stage 1/3: name dictionary (sample mode: using bundled sample) ===")
+        log.info("=== Stage 1/4: name dictionary (sample mode: using bundled sample) ===")
     else:
-        log.info("=== Stage 1/3: name dictionary ===")
+        log.info("=== Stage 1/4: name dictionary ===")
         rc = cmd_dict(argparse.Namespace(force=args.force))
         if rc != 0:
             return rc
 
-    log.info("=== Stage 2/3: extraction ===")
+    log.info("=== Stage 2/4: extraction ===")
     rc = cmd_extract(argparse.Namespace(sample=args.sample, input=None, output=None))
     if rc != 0:
         return rc
 
-    log.info("=== Stage 3/3: dashboard ===")
+    log.info("=== Stage 3/4: database load ===")
+    rc = cmd_load(argparse.Namespace(sample=args.sample))
+    if rc != 0:
+        return rc
+
+    log.info("=== Stage 4/4: dashboard ===")
     rc = cmd_dashboard(argparse.Namespace(sample=args.sample, open=False))
     if rc != 0:
         return rc
@@ -204,6 +240,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--input", help="override the input database CSV")
     p.add_argument("--output", help="override the output CSV")
     p.set_defaults(func=cmd_extract)
+
+    p = sub.add_parser("load", help="load extracted records into the SQLite database")
+    p.add_argument("--sample", action="store_true", help="load the sample extraction output")
+    p.set_defaults(func=cmd_load)
+
+    p = sub.add_parser("stats", help="dataset health report (counts, quarantine, coverage)")
+    p.add_argument("--sample", action="store_true", help="report on the sample database")
+    p.set_defaults(func=cmd_stats)
 
     p = sub.add_parser("dashboard", help="build the self-contained HTML dashboard")
     p.add_argument("--sample", action="store_true", help="use the sample extraction output")

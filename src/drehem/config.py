@@ -43,6 +43,8 @@ GLOSSARY_JSON = DATA_DIR / "oracc_glossary.json"
 # ── Pipeline outputs ───────────────────────────────────────────────────────
 EXTRACTED_CSV = DATA_DIR / "drehem_extracted.csv"
 LINKED_RECORDS_CSV = DATA_DIR / "drehem_linked_records.csv"
+DB_PATH = DATA_DIR / "drehem.db"
+SAMPLE_DB_PATH = DATA_DIR / "drehem_sample.db"
 
 # Pre-tokenized transliterations for the visualizer and the test suite.
 TABLET_DATA_JSON = DATA_DIR / "tablet_data.json"
