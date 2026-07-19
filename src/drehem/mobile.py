@@ -11,15 +11,12 @@ Usage:
     python build_mobile.py --skip-tablets   # rebuild everything except tablet chunks
 """
 
-import csv
 import json
 import os
 import shutil
-import sys
 import time
 import argparse
 from collections import defaultdict
-from pathlib import Path
 
 from drehem import config
 from drehem.visualizer import (
@@ -60,7 +57,7 @@ def build_tablets(tablets):
             )
             data["designation"] = row.get("designation", "")
             data["date_of_origin"] = row.get("dates_referenced", "")
-        except Exception as e:
+        except Exception:
             errors += 1
             continue
 

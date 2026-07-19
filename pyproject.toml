@@ -37,3 +37,11 @@ testpaths = ["tests"]
 [tool.ruff]
 line-length = 100
 target-version = "py310"
+
+[tool.ruff.lint.per-file-ignores]
+# The visualizer and calendar are large research tools written in a
+# compact one-statement-per-line style. They are linted for correctness
+# rules; reformatting ~2,000 working lines for E701/E702/E731 would
+# bury their history under style churn.
+"src/drehem/visualizer.py" = ["E701", "E702", "E731", "E741"]
+"src/drehem/ur3_calendar.py" = ["E701", "E702", "E741"]

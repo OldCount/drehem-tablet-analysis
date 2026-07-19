@@ -13,13 +13,11 @@ Usage:
 
 import csv
 import json
-import math
 import re
 import statistics
 import sys
 import webbrowser
 from collections import Counter, defaultdict
-from pathlib import Path
 
 from drehem import config
 
@@ -419,22 +417,9 @@ def compute_aggregations(tablets, input_path=None):
             })
 
         # -- Global niga per category --
-        niga_by_cat = Counter()
-        regular_by_cat = Counter()
-        for t in data:
-            for n, raw, c, is_niga in parse_animals(
-                    ";".join(f"{v}x{k}" for k, v in t["by_cat"].items())
-                    if False else ""):
-                pass
-        # Recompute from raw detail more efficiently: just sum from tablets
+        # cat_niga is filled further down; the per-category breakdown comes
+        # from the second pass over the raw CSV later in this function
         cat_niga = Counter()
-        cat_regular = Counter()
-        for t in data:
-            # We already have niga/regular counts but not per-cat
-            # Use a simple approach: iterate parse once
-            pass
-        # Actually, let's re-parse animals_detail for niga per cat
-        # We'll do this from the raw CSV data in a second pass
         agg["global_niga_by_cat"] = {}  # will be filled below
 
         # -- Bureau analysis --

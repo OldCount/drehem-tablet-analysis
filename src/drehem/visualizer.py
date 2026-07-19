@@ -14,13 +14,11 @@ import json
 import re
 import argparse
 from http.server import HTTPServer, SimpleHTTPRequestHandler
-from pathlib import Path
 
 from drehem.extract import (
-    extract_tablet, extract_content_lines, detect_issues,
+    extract_tablet, detect_issues,
     strip_atf_damage, parse_numeral, compute_extraction_score,
-    ANIMAL_TERMS, MEASURE_TERMS, NON_ANIMAL_LINE_MARKERS,
-    NUMERAL_PATTERN, OFFICIALS_TO_OFFICE, MONTH_NAMES,
+    ANIMAL_TERMS, MEASURE_TERMS, NUMERAL_PATTERN, OFFICIALS_TO_OFFICE, MONTH_NAMES,
     _extract_edge_total,
 )
 from drehem import config
@@ -170,7 +168,6 @@ TRANSLATIONS = {
     # Common non-animal terms
     "ensi2": ("governor", "gouverneur"),
     "sukkal": ("minister", "minister"),
-    "szagina": ("general", "generaal"),
     "lugal": ("king", "koning"),
     "e2": ("house/temple", "geen vertaling"),
     "dingir": ("god", "god"),
@@ -1341,7 +1338,7 @@ def compute_timeline_data():
     per phase (e.g. Intaea S → C), each tracked independently with its
     own date range and edges.
     """
-    from collections import defaultdict, Counter
+    from collections import Counter
 
     OFFICE_LABELS = {
         "C": "Chief Official",

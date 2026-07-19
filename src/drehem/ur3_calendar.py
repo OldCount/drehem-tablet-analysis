@@ -35,7 +35,6 @@ Gebruik:
 import json
 import re
 import sys
-from pathlib import Path
 
 # ---------------------------------------------------------------------------
 # Rijkskalender (Reichskalender), Drehem. Maandnummer is exact; namen en

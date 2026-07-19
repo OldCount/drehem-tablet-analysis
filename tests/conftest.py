@@ -82,7 +82,10 @@ def compare_field(got, expected) -> tuple[bool, str]:
 
     if isinstance(expected, list):
         got_list = got if isinstance(got, list) else ([] if not got else [got])
-        norm = lambda lst: sorted(str(x).lower().strip() for x in lst)
+
+        def norm(lst):
+            return sorted(str(x).lower().strip() for x in lst)
+
         ok = norm(got_list) == norm(expected)
         return ok, "ok" if ok else f"got {got_list!r}, expected {expected!r}"
 

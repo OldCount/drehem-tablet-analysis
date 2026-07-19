@@ -17,6 +17,8 @@ import logging
 from pathlib import Path
 from dataclasses import dataclass, field
 
+from drehem import config
+
 logger = logging.getLogger(__name__)
 
 # ORACC name normalization — auto-loads the dictionary on first use.
@@ -26,8 +28,6 @@ try:
     _HAS_NAME_DICT = True
 except ImportError:
     _HAS_NAME_DICT = False
-
-from drehem import config
 
 
 
@@ -860,7 +860,7 @@ def extract_transaction_type(lines: list[str], transliteration: str = "") -> str
                 return tx_type
 
     # Secondary patterns: document types that don't use the standard keywords
-    full_text = " ".join(strip_atf_damage(l) for l in lines)
+    full_text = " ".join(strip_atf_damage(line) for line in lines)
     for marker, tx_type in (("sza3-bi-ta", "sub_disbursement"), ("zi-ga", "expenditure"),
                             ("sa2-du11", "regular_offering"), ("nig2-ka9", "running_account"),
                             ("la2-ia3", "deficit_account"), ("u3-tu-da", "birth_record")):
@@ -885,7 +885,8 @@ def extract_transaction_type(lines: list[str], transliteration: str = "") -> str
     # ki PN-ta without explicit ba-zi: expenditure when combined with divine
     # recipients or destination markers (common in offering disbursements)
     has_ki_ta = bool(re.search(r"ki\s+.+-ta(?:\s|$)", full_text))
-    has_divine = any("{d}" in l for l in lines if not re.match(r"^(mu|iti)\s", strip_atf_damage(l)))
+    has_divine = any("{d}" in line for line in lines
+                     if not re.match(r"^(mu|iti)\s", strip_atf_damage(line)))
     if has_ki_ta and has_divine:
         return "expenditure"
 
@@ -934,7 +935,6 @@ def split_title(text: str) -> tuple[str, str]:
 def extract_persons(lines: list[str]) -> list[Person]:
     """Extract persons and their administrative roles from tablet lines."""
     persons = []
-    full_text = " || ".join(lines)
 
     for i, line in enumerate(lines):
         cleaned = strip_atf_damage(line)
@@ -1065,7 +1065,7 @@ def extract_persons(lines: list[str]) -> list[Person]:
     # Multi-deliverer pattern: in delivery tablets, lines with PN + professional
     # title (but no role marker) between animal entries are implicit deliverers.
     # E.g. "20 small birds / ur-{d}ba-ba6 muszen-du3 / 20 small birds / ..."
-    is_delivery = any("mu-kux" in strip_atf_damage(l) for l in lines)
+    is_delivery = any("mu-kux" in strip_atf_damage(line) for line in lines)
     if is_delivery:
         existing_names = {p.name for p in persons}
         for i, line in enumerate(lines):
@@ -1727,7 +1727,7 @@ def _deity_recipients_on_line(cleaned: str, person_names: set[str]) -> list[tupl
         # theophoric prefix: only line start, whitespace, or temple/shrine
         # compounds (e2-{d}, ezem-{d}, sza3-{d}) may precede
         before = cleaned[:idx]
-        if before and not before[-1] in (" ", "\t") \
+        if before and before[-1] not in (" ", "\t") \
                 and not before.endswith(("e2-", "ezem-", "sza3-")):
             continue
         # "en {d}inanna", "nin-dingir {d}suen", "szabra {d}nin-urta": cult
@@ -2716,7 +2716,7 @@ def detect_issues(
 
     # Person-role markers present but no persons extracted
     if not extraction.persons and lines:
-        cl = [strip_atf_damage(l) for l in lines]
+        cl = [strip_atf_damage(line) for line in lines]
         has_source = any(re.search(r"ki\s+\S+-ta", c) for c in cl)
         has_szu = any("szu ba-ti" in c for c in cl)
         has_dab = any("i3-dab5" in c for c in cl)
@@ -2737,8 +2737,9 @@ def detect_issues(
                 pass
             else:
                 summary_is_damaged = any(
-                    has_damage(l) and ("szu-nigin" in (c := strip_atf_damage(l)) or "szunigin" in c)
-                    for l in lines
+                    has_damage(line)
+                    and ("szu-nigin" in (c := strip_atf_damage(line)) or "szunigin" in c)
+                    for line in lines
                 )
                 if not summary_is_damaged:
                     diff = abs(extraction.edge_total - extraction.total_animals)

@@ -459,12 +459,12 @@ def print_summary(dictionary: dict) -> None:
         total_attestations += entry["attestations"]
 
     print(f"\n{'='*60}")
-    print(f"ORACC NAME DICTIONARY SUMMARY")
+    print("ORACC NAME DICTIONARY SUMMARY")
     print(f"{'='*60}")
     print(f"  Total unique forms:     {len(dictionary):,}")
     print(f"  Total attestations:     {total_attestations:,}")
     print()
-    print(f"  By category:")
+    print("  By category:")
     for cat in POS_TAGS_OF_INTEREST.values():
         count = by_category.get(cat, 0)
         if count > 0:
@@ -477,7 +477,7 @@ def print_summary(dictionary: dict) -> None:
     ]
     pn_entries.sort(key=lambda x: x[1]["attestations"], reverse=True)
 
-    print(f"\n  Top 20 most-attested personal names:")
+    print("\n  Top 20 most-attested personal names:")
     print(f"  {'Transliteration':<30} {'Canonical':<25} {'Count':>6}")
     print(f"  {'-'*30} {'-'*25} {'-'*6}")
     for form, entry in pn_entries[:20]:
@@ -491,7 +491,7 @@ def print_summary(dictionary: dict) -> None:
     gn_entries.sort(key=lambda x: x[1]["attestations"], reverse=True)
 
     if gn_entries:
-        print(f"\n  Top 10 geographic names:")
+        print("\n  Top 10 geographic names:")
         print(f"  {'Transliteration':<30} {'Canonical':<25} {'Count':>6}")
         print(f"  {'-'*30} {'-'*25} {'-'*6}")
         for form, entry in gn_entries[:10]:
