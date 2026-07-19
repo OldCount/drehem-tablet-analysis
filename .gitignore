@@ -7,7 +7,7 @@ data/thesis/*
 !data/thesis/README.md
 
 # Generated web pages (rebuilt by drehem.dashboard / drehem.ur3_calendar)
-web/thesis_dashboard.html
+web/thesis_dashboard*.html
 web/drehem_calendar.html
 web/mobile/data/
 

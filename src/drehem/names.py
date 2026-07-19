@@ -372,6 +372,16 @@ def load_dictionary(path: Path | None = None) -> dict:
 _LOADED_DICT: dict | None = None
 
 
+def use_dictionary(path) -> None:
+    """Preload the name dictionary from an explicit path.
+
+    Used by `--sample` pipeline runs to work from the small bundled
+    dictionary instead of the full ORACC build.
+    """
+    global _LOADED_DICT
+    _LOADED_DICT = load_dictionary(Path(path))
+
+
 def normalize_name(
     transliterated_name: str,
     dictionary: dict | None = None,

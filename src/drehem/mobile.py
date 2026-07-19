@@ -119,11 +119,11 @@ def copy_frontend():
             print(f"  {name}")
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--skip-tablets", action="store_true",
                         help="Skip the slow tablet annotation step")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     MOBILE_DIR.mkdir(parents=True, exist_ok=True)
     DATA_DIR.mkdir(parents=True, exist_ok=True)

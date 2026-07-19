@@ -174,10 +174,10 @@ def safe_float(val, default=0.0):
 
 # ── Load and process ─────────────────────────────────────────────────────────
 
-def load_data():
+def load_data(path=None):
     """Load CSV and return list of processed tablet records."""
     tablets = []
-    with open(EXTRACTED, "r", encoding="utf-8") as f:
+    with open(path or EXTRACTED, "r", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             ruler = norm_ruler((r.get("ruler") or "").strip())
             try:
@@ -2378,9 +2378,14 @@ renderAll();
 
 # ── Main ─────────────────────────────────────────────────────────────────────
 
-def main():
-    print("Loading data from", EXTRACTED)
-    tablets = load_data()
+def main(input_path=None, output_path=None, open_browser=None):
+    input_path = input_path or EXTRACTED
+    output_path = output_path or OUTPUT
+    if open_browser is None:
+        open_browser = "--open" in sys.argv
+
+    print("Loading data from", input_path)
+    tablets = load_data(input_path)
     print(f"  Loaded {len(tablets)} tablet records")
 
     print("Computing aggregations...")
@@ -2390,12 +2395,12 @@ def main():
 
     print("Generating HTML dashboard...")
     html = generate_html(agg)
-    OUTPUT.write_text(html, encoding="utf-8")
-    print(f"  Written to {OUTPUT}")
-    print(f"  File size: {OUTPUT.stat().st_size / 1024:.0f} KB")
+    output_path.write_text(html, encoding="utf-8")
+    print(f"  Written to {output_path}")
+    print(f"  File size: {output_path.stat().st_size / 1024:.0f} KB")
 
-    if "--open" in sys.argv:
-        webbrowser.open(f"file://{OUTPUT}")
+    if open_browser:
+        webbrowser.open(f"file://{output_path}")
         print("  Opened in browser")
 
 

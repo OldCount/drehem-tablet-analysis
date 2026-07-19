@@ -13,6 +13,9 @@ authors = [{ name = "Patrick Averschoor" }]
 # heavier dependencies are opt-in extras below.
 dependencies = []
 
+[project.scripts]
+drehem = "drehem.cli:main"
+
 [project.optional-dependencies]
 # Thesis figure scripts (scripts/figures/) and the seasonality permutation test
 figures = [

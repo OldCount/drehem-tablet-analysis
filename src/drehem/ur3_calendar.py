@@ -518,8 +518,8 @@ render();
 </script></body></html>"""
 
 
-def main():
-    args = sys.argv[1:]
+def main(argv=None):
+    args = sys.argv[1:] if argv is None else list(argv)
     if args and args[0] in ("--html", "-html", "html"):
         from drehem import config
         out = config.WEB_DIR / "drehem_calendar.html"

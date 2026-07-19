@@ -24,6 +24,12 @@ DATABASE_CSV = DATA_DIR / "drehem_database.csv"
 # Bundled sample of the above, small enough to commit; used by tests
 # and by `--sample` pipeline runs.
 SAMPLE_DATABASE_CSV = DATA_DIR / "sample" / "drehem_database_sample.csv"
+# Name dictionary filtered down to the sample tablets, so `--sample`
+# runs produce normalized names without the ORACC download.
+SAMPLE_NAME_DICT_JSON = DATA_DIR / "sample" / "oracc_name_dictionary_sample.json"
+# Outputs of `--sample` runs (kept apart from the full-corpus outputs)
+SAMPLE_EXTRACTED_CSV = DATA_DIR / "drehem_extracted_sample.csv"
+SAMPLE_LINKED_RECORDS_CSV = DATA_DIR / "drehem_linked_records_sample.csv"
 
 # ── ORACC name dictionary (built by drehem.names) ─────────────────────────
 ORACC_ZIP_URLS = [
