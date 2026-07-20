@@ -44,7 +44,7 @@ def parse_alloc(field):
             except ValueError: pass
     return out
 
-clean = clean_daily_dieren(list(csv.DictReader(open(NIEUW))))
+clean = clean_daily_dieren(list(csv.DictReader(open(NIEUW, encoding="utf-8"))))
 
 # bijdragende offer-tabletten per godheid [(maand, dieren)] + maandverdeling dagcorpus
 contrib = {atf: [] for atf, _ in DEITIES}
