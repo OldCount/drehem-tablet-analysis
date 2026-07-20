@@ -2,18 +2,20 @@
 
 [![CI](https://github.com/OldCount/drehem-tablet-analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/OldCount/drehem-tablet-analysis/actions/workflows/ci.yml)
 
-A data pipeline that turns ~16,800 cuneiform tablet transliterations from
-Puzriš-Dagan (Drehem, Ur III period, ~2050 BC) into a structured dataset of
-animal transactions: who delivered which animals, who received them, for
-which deity or destination, and when. It powered my BA thesis on the animal
-administration of the Ur III state (graded 9/10, results cited in an
-upcoming dissertation), and every headline number in that thesis can be
-recomputed from this repository.
+This is the pipeline I built for my BA thesis on the animal
+administration of the Ur III state. It reads roughly 16,800
+transliterated cuneiform tablets from Puzriš-Dagan (modern Drehem,
+around 2050 BC) and works out who handed over which animals, how many,
+who received them, for which deity or destination, and on what date.
+Every headline number in the thesis can be recomputed from this
+repository.
 
-The raw material is the [CDLI](https://cdli.mpiwg-berlin.mpg.de/) catalogue
-of administrative tablets — 4,000-year-old receipts written in Sumerian —
-which the pipeline parses with a rule-based extractor built on the ATF
-transliteration format.
+The tablets are 4,000-year-old administrative receipts written in
+Sumerian. The transliterations come from the
+[CDLI](https://cdli.mpiwg-berlin.mpg.de/) catalogue in ATF format, and
+the parser is rule-based. It leans on long word lists I collected while
+writing the thesis, covering animal terms, officials, month names and
+transaction formulae.
 
 ## Architecture
 
@@ -31,10 +33,15 @@ flowchart LR
     REC --> FIG[scripts/figures\nthesis figures]
 ```
 
-Stages are subcommands of one CLI (`drehem dict | extract | dashboard |
-visualize | calendar | mobile | run-all`), each with its own logging and
-exit code. The parsing core is pure standard library; matplotlib and
-friends are an optional extra.
+Each stage is a subcommand of one CLI (`drehem dict | extract | load |
+stats | dashboard | visualize | calendar | mobile | run-all`) with its
+own logging and exit code. The parsing core uses only the standard
+library. I considered pandas and concluded the rule-based parsing would
+not get any simpler with it, so `csv`, `re` and `dataclasses` do the
+work, and matplotlib only comes in as an optional extra for rebuilding
+the thesis figures. All paths live in `drehem/config.py`; setting
+`DREHEM_DATA_DIR` points the pipeline at a different data directory,
+which is how the tests simulate a fresh clone.
 
 ## Quickstart
 
@@ -44,16 +51,14 @@ cd drehem-tablet-analysis
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 
-pytest                        # ~500 tests, ~3 s, no network needed
+pytest                        # ~500 tests, ~3 s
 drehem run-all --sample       # full pipeline on the bundled 69-tablet sample
 drehem stats --sample         # dataset health report
 ```
 
-The sample run extracts structured records from `data/sample/`, loads
-them into a validated SQLite database, and writes an interactive
-dashboard to `web/thesis_dashboard_sample.html`. Everything works
-offline: the repo bundles a 69-tablet sample of the corpus plus a
-matching slice of the name dictionary.
+The sample run extracts structured records from the 69 tablets bundled
+in `data/sample/`, loads them into an SQLite database and writes an
+interactive dashboard to `web/thesis_dashboard_sample.html`.
 
 ### Docker
 
@@ -65,8 +70,8 @@ docker run --rm -v /path/to/data:/app/data drehem drehem run-all   # full corpus
 
 ### Running on the full corpus
 
-The full 14 MB CDLI export is not distributed with the repo (it is not
-mine to redistribute). Export the Puzriš-Dagan corpus from the
+The full 14 MB CDLI export is not part of the repo, since that data is
+not mine to redistribute. Export the Puzriš-Dagan corpus from the
 [CDLI catalogue](https://cdli.mpiwg-berlin.mpg.de/) (provenience
 "Puzriš-Dagan", with transliterations) as `data/drehem_database.csv`,
 then:
@@ -81,21 +86,19 @@ drehem dashboard
 
 ## Example output
 
-Seasonality of offerings per deity — the thesis's central figure. Festival
-months predicted from the cultic calendar (boxed cells) show offering
-peaks confirmed by a permutation test:
+The thesis's central figure shows how offerings to each deity move with
+the seasons. Boxed cells are festival months predicted from the cultic
+calendar, and a permutation test confirms the peaks.
 
 ![Seasonality heatmap: offerings per deity per month](docs/img/seasonality_heatmap.png)
 
 ## Database schema
 
-`drehem load` validates the extracted records and loads them into
-SQLite (plain portable SQL — swapping in PostgreSQL is a driver change,
-not a redesign). Validation never drops data silently: rows that fail
-hard checks (missing/duplicate id) and field values that fail range
-checks (impossible months, regnal years beyond a ruler's reign, junk
-ruler labels) land in a `quarantine` table with the reason, visible in
-`drehem stats`.
+`drehem load` checks the extracted records and loads them into SQLite.
+A value that fails a sanity check ends up in the `quarantine` table
+together with the reason, so `drehem stats` can show exactly what was
+set aside. Think of a 14th month, a regnal year the king never reached,
+or a junk ruler label like `00`.
 
 ```mermaid
 erDiagram
@@ -144,10 +147,9 @@ erDiagram
     }
 ```
 
-On the full corpus, `drehem stats` reports 16,848/16,848 rows loaded
-with 480 field values quarantined (475 junk ruler labels such as `00`,
-2 impossible days, 2 impossible months, 1 regnal year outside the
-ruler's reign).
+On the full corpus all 16,848 rows load, with 480 quarantined field
+values. Most of those are junk ruler labels and a few are impossible
+dates.
 
 ## Data model (extraction CSV)
 
@@ -159,24 +161,32 @@ important ones:
 | Identity | `tablet_id`, `designation` | CDLI P-number and publication |
 | Date | `ruler`, `regnal_year`, `month_number`, `month_span`, `day` | Ur III regnal calendar |
 | Transaction | `transaction_type` | delivery (mu-kux), transfer (i₃-dab₅), expenditure (ba-zi), receipt (šu ba-ti), … |
-| People | `source`, `receiver`, `intermediary`, `commissioner` + `*_normalized`, `*_office` | roles from formulae; offices via a 53-official mapping (Tsouparopoulou) |
-| Animals | `animals_detail`, `total_animals`, `total_animals_certain` / `_uncertain` / `_resolved` | damage-aware counting; imputation is always flagged, never silent |
+| People | `source`, `receiver`, `intermediary`, `commissioner` + `*_normalized`, `*_office` | roles from the formulae; offices via a 53-official mapping (Tsouparopoulou) |
+| Animals | `animals_detail`, `total_animals`, `total_animals_certain` / `_uncertain` / `_resolved` | counting that accounts for tablet damage; imputed counts carry a flag |
 | Cult | `divine_recipients`, `deity_animals`, `deity_offerings`, `place_animals` | per-deity animal allocation with certainty tracking |
-| Quality | `extraction_score`, `preservation_score`, `has_transliteration` | filter before analysis; nothing is dropped silently |
+| Quality | `extraction_score`, `preservation_score`, `has_transliteration` | quality scores to filter on before analysis |
 
 ## Testing and reproducibility
 
-- **Gold standard** — 24 hand-verified tablets, every expected field is a
-  test case; the two known extractor misses are strict `xfail`s pointing
-  at [docs/known_issues.md](docs/known_issues.md).
-- **Regression** — a frozen snapshot pins seven fields for 200
-  high-confidence tablets; 52 of them are bundled so the check runs on
-  every clone.
-- **Determinism** — two runs of the pipeline produce byte-identical
-  output (verified by sha256).
-- **Thesis reproduction** — `scripts/reproduce_thesis/` recomputes every
-  headline number in the thesis from frozen thesis-era outputs and exits
-  non-zero if any of them drifts.
+The whole suite runs on the bundled sample, so `pytest` works on a
+fresh clone in a few seconds.
+
+While writing the thesis I checked about fifty tablets by hand against
+the published editions. The 24 trickiest ones became the ground truth
+for the test suite, with every verified field as a test case. The
+extractor still gets two of those fields wrong. Those two tests are
+marked as expected failures so they stay on the radar, and
+[docs/known_issues.md](docs/known_issues.md) describes them. A second
+set of tests compares seven fields on 200 high-confidence tablets
+against a frozen snapshot, which catches accidental behavior changes.
+The pipeline is deterministic.
+
+The thesis numbers are pinned separately, because they should stay
+checkable while the parser keeps improving. The exact CSVs they were
+computed from are kept under `data/thesis/`, with a README that
+explains each file, and the scripts in `scripts/reproduce_thesis/`
+recompute every headline number from them. Each script exits non-zero
+if a number stops matching the thesis.
 
 ## Repository layout
 
@@ -189,26 +199,12 @@ web/              static assets for the visualizer, name search, mobile PWA
 docs/             reports, known-issues log, README images
 ```
 
-## Design decisions
+## Sources and credit
 
-- **Stdlib-only core.** The parser processes 16,848 tablets in ~90 s with
-  `csv` + `re` + `dataclasses`; pandas would add a dependency without
-  making the rule-based extraction simpler. Heavy libraries are opt-in
-  extras (`pip install -e ".[figures]"`).
-- **src layout + one config module.** Every path and endpoint lives in
-  `drehem/config.py`; `DREHEM_DATA_DIR` relocates all data (used by the
-  tests to simulate a fresh clone).
-- **Frozen thesis outputs.** The exact CSVs behind the thesis live under
-  `data/thesis/` (documented provenance, rebuildable from git history),
-  so the pipeline can keep evolving without touching what the thesis
-  claims.
-- **Known failures are visible.** Extractor shortcomings are strict
-  expected-failure tests, not deleted assertions: the suite fails the day
-  they silently start passing.
-
-## Data sources
-
-Transliterations: [CDLI](https://cdli.mpiwg-berlin.mpg.de/). Lemmatization
-data: [ORACC epsd2/admin/ur3](http://oracc.org/epsd2/u3adm) (CC BY-SA).
-Office attributions follow Tsouparopoulou, *The Ur III Administration at
-Drehem* (2013). Code is MIT-licensed; the data keeps its own terms.
+The transliterations come from the public catalogue of the
+[Cuneiform Digital Library Initiative (CDLI)](https://cdli.mpiwg-berlin.mpg.de/).
+Name normalization uses [ORACC epsd2/admin/ur3](http://oracc.org/epsd2/u3adm)
+(CC BY-SA). The office attributions follow Tsouparopoulou, *The Ur III
+Administration at Drehem* (2013). The code is MIT-licensed. The CDLI
+and ORACC data stay under their own licenses. The interpretation and
+any mistakes in here are mine.
