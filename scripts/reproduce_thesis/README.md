@@ -35,9 +35,9 @@ Een aantal cijfers wordt al door bestaande scripts gereproduceerd:
 
 | Scriptie | Script | Wat het doet |
 |----------|--------|--------------|
-| §3.1 marges (aanvoer 11–28 %, intern 37–62 %) | `../analysis/check_feedback_robustness.py` | onder-/bovengrenzen bij tabletten met meer dan één transactieformule |
-| §3.1 dubbeltellingsfactor (1,7 gepaard; 1,20–1,25 corpusbreed) | `../analysis/verify_double_counting_factor.py` | gepaarde tabletten en corpusbrede herboeking |
-| §2.3 betrouwbaarheid extractie | `../../tests/test_extraction_accuracy.py` | toetst de extractie tegen handmatig gecontroleerde tabletten (`tests/data/ground_truth.json`) |
+| §3.1 marges (aanvoer 10–26 %, intern 45–67 %) | `../analysis/check_feedback_robustness.py` | onder-/bovengrenzen bij tabletten met meer dan één transactieformule |
+| §3.1 dubbeltellingsfactor (rond 1,7 gepaard; corpusbreed 1,15 à 1,20 als ondergrens) | `../analysis/verify_double_counting_factor.py` | gepaarde tabletten en het aandeel aantoonbare herboekingen (15,9 % → 1,19) |
+| §2.3 betrouwbaarheid extractie | `pytest tests/test_gold_standard.py` | toetst de extractie tegen handmatig gecontroleerde tabletten (`tests/data/ground_truth.json`) |
 | figuren 2–7 | `../figures/figv3_figuur2..7_*.py` | tekenen elke figuur en drukken hun eigen controlewaarden af |
 
 De extractie zelf, met alle hierboven getelde regels, staat in
